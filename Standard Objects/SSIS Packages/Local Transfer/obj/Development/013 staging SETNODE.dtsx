@@ -1,0 +1,733 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{8E5F8F49-A593-4E84-87D4-77DEDB21AD17}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="013 staging SETNODE"
+  DTS:PackageType="5"
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{8737FF8D-92DC-471D-AAD9-BC60658AFBCE}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy SETNODE From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9B969078-B214-45B2-B957-14CB03140F5C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy SETNODE From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging SETNODE"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[SETNODE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETCLASS]"
+                      length="4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETCLASS]"
+                      name="SETCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBCLASS]"
+                      length="12"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBCLASS]"
+                      name="SUBCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETNAME]"
+                      length="24"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETNAME]"
+                      name="SETNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETNODEID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETNODEID]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETNODEID]"
+                      name="SETNODEID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LINEID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[LINEID]"
+                      length="10"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LINEID]"
+                      name="LINEID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETCLS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETCLS]"
+                      length="4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETCLS]"
+                      name="SUBSETCLS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETSCLS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETSCLS]"
+                      length="12"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETSCLS]"
+                      name="SUBSETSCLS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETNAME]"
+                      length="24"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETNAME]"
+                      name="SUBSETNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SEQNR]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SEQNR]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SEQNR]"
+                      name="SEQNR"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SETNODEID]"
+                      dataType="i8"
+                      name="SETNODEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      name="LINEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SUBSETCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBSETSCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SUBSETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].ExternalColumns[SEQNR]"
+                      dataType="i4"
+                      name="SEQNR" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETNODEID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETNODEID]"
+                      name="SETNODEID" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETCLASS]"
+                      name="SETCLASS" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBCLASS]"
+                      name="SUBCLASS" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SETNAME]"
+                      name="SETNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[LINEID]"
+                      name="LINEID" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETCLS]"
+                      name="SUBSETCLS" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETSCLS]"
+                      name="SUBSETSCLS" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SUBSETNAME]"
+                      name="SUBSETNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SEQNR]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[SEQNR]"
+                      name="SEQNR" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy SETNODE From Private Cloud\Local SETNODE"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Local SETNODE"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[SETNODE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SETCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SETCLASS"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SETCLASS]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETCLASS]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SUBCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SUBCLASS"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBCLASS]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBCLASS]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SETNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SETNAME"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SETNAME]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SETNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[LINEID]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="LINEID"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[LINEID]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[LINEID]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SUBSETCLS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SUBSETCLS"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETCLS]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETCLS]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SUBSETSCLS]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SUBSETSCLS"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETSCLS]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETSCLS]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SUBSETNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SUBSETNAME"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETNAME]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SUBSETNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].Columns[SEQNR]"
+                      cachedDataType="i4"
+                      cachedName="SEQNR"
+                      externalMetadataColumnId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SEQNR]"
+                      lineageId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output].Columns[SEQNR]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SETNODEID]"
+                      dataType="i8"
+                      name="SETNODEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      name="LINEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SUBSETCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBSETSCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SUBSETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[SEQNR]"
+                      dataType="i4"
+                      name="SEQNR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy SETNODE From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy SETNODE From Private Cloud\Local SETNODE.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table SETNODE"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{17609736-2026-47B7-8025-9F8BAFF9CA03}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table SETNODE"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.SETNODE" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{3468982F-12A5-4E95-BAF9-4D8AFB5A5441}"
+      DTS:From="Package\Truncate Local Table SETNODE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy SETNODE From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244,41.6"
+          Id="Package\Copy SETNODE From Private Cloud"
+          TopLeft="37.8571435018462,95.5882366347066" />
+        <NodeLayout
+          Size="225.6,41.6"
+          Id="Package\Truncate Local Table SETNODE"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="148.514286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.3428571793498,24.9294126977558"
+              Start="0,0"
+              End="11.3428571793498,17.4294126977558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.4647063488779"
+                    Point2="0,12.4647063488779"
+                    Point3="4,12.4647063488779" />
+                  <mssgle:LineSegment
+                    End="7.34285717934981,12.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.34285717934981,12.4647063488779"
+                    Point2="11.3428571793498,12.4647063488779"
+                    Point3="11.3428571793498,16.4647063488779" />
+                  <mssgle:LineSegment
+                    End="11.3428571793498,17.4294126977558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy SETNODE From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="217.6,41.6"
+          Id="Package\Copy SETNODE From Private Cloud\Local SETNODE"
+          TopLeft="48.5714293985951,111.647060389337" />
+        <EdgeLayout
+          Id="Package\Copy SETNODE From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="157.12857226182,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.8117659177748"
+              Start="0,0"
+              End="0,37.3117659177748">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.3117659177748" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SETNODE From Private Cloud\JHBQDDV02 staging SETNODE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SETNODE From Private Cloud\Local SETNODE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

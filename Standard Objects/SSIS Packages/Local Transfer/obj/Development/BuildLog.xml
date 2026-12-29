@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<BuildLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ProjectInfo>
+    <Name>LocalTransfer</Name>
+    <LastWriteTime>2026-10-15T19:10:23.5426702Z</LastWriteTime>
+    <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+  </ProjectInfo>
+  <LastBuildInfos>
+    <ProjectBuildItemInfo>
+      <Name>001 staging COBK.dtsx</Name>
+      <LastWriteTime>2026-10-12T07:58:48.3895027Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Table List For Each Loop.dtsx</Name>
+      <LastWriteTime>2026-10-09T09:43:53.8870242Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>002 staging COEJ.dtsx</Name>
+      <LastWriteTime>2026-10-12T09:44:59.6271486Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>003 staging COEP.dtsx</Name>
+      <LastWriteTime>2026-10-13T09:55:55.4735256Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>004 staging COSP_VTYPE.dtsx</Name>
+      <LastWriteTime>2026-10-13T19:58:23.0126491Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>005 staging COVP.dtsx</Name>
+      <LastWriteTime>2026-10-15T01:43:08.7461166Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>006 staging CSKA.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:02:50.6567969Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>007 staging CSKB.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:04:39.0607887Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>008 staging CSKS.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:06:25.0025365Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>009 staging CSKT.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:08:16.7316275Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>010 staging CSKU.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:10:06.8620555Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>011 staging SETHEADER.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:12:30.7816075Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>012 staging SETHEADERT.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:14:24.8087955Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>013 staging SETNODE.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:16:48.9377556Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>014 staging SETLEAF.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:18:30.3552118Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>015 staging TKA09.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:20:39.0344772Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>SAP Ingestion.dtsx</Name>
+      <LastWriteTime>2026-10-13T21:12:23.0827986Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>016 staging COSP.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:52:05.3877206Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>017 staging COSS.dtsx</Name>
+      <LastWriteTime>2026-10-13T20:53:51.2680159Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>zz 2026 staging COEP.dtsx</Name>
+      <LastWriteTime>2026-10-13T21:49:47.8532592Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>zz 2026 staging COEJ.dtsx</Name>
+      <LastWriteTime>2026-10-13T21:56:43.5064473Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>fact QualitiesTranDOM.dtsx</Name>
+      <LastWriteTime>2026-10-15T18:57:28.244544Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>fact ProductionTranMAF.dtsx</Name>
+      <LastWriteTime>2026-10-15T19:02:39.9702217Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>fact SafetyTran.dtsx</Name>
+      <LastWriteTime>2026-10-15T19:07:25.1853776Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>fact SalesTranACT.dtsx</Name>
+      <LastWriteTime>2026-10-15T19:11:34.6685153Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+  </LastBuildInfos>
+</BuildLog>

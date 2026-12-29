@@ -1,0 +1,672 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{8F699799-E709-4DCF-AE68-1A7CF47284B9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="010 staging CSKU"
+  DTS:PackageType="5"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{9821092A-D180-43B6-B3FB-AA2DA1E4B138}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy CSKU From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{43CB634C-14AA-4E06-B3E8-DBC702FF76DD}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy CSKU From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging CSKU"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CSKU]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[SPRAS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[SPRAS]"
+                      length="1"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[SPRAS]"
+                      name="SPRAS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTEXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KTEXT]"
+                      length="20"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTEXT]"
+                      name="KTEXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LTEXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[LTEXT]"
+                      length="40"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LTEXT]"
+                      name="LTEXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MCTXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[MCTXT]"
+                      length="20"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MCTXT]"
+                      name="MCTXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[CSKUID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[CSKUID]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[CSKUID]"
+                      name="CSKUID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KTOPL]"
+                      length="4"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTOPL]"
+                      name="KTOPL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KSTAR]"
+                      length="10"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KSTAR]"
+                      name="KSTAR"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      name="SPRAS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="KTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      name="LTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="MCTXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[CSKUID]"
+                      dataType="i8"
+                      name="CSKUID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[CSKUID]"
+                      dataType="i8"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[CSKUID]"
+                      name="CSKUID" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[SPRAS]"
+                      name="SPRAS" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KTOPL]"
+                      name="KTOPL" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KSTAR]"
+                      name="KSTAR" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[KTEXT]"
+                      name="KTEXT" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[LTEXT]"
+                      name="LTEXT" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[MCTXT]"
+                      name="MCTXT" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy CSKU From Private Cloud\Local CSKU"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Local CSKU"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CSKU]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy CSKU From Private Cloud\Local CSKU.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[SPRAS]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="SPRAS"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[SPRAS]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[SPRAS]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[KTEXT]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="KTEXT"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KTEXT]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTEXT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[LTEXT]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LTEXT"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[LTEXT]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[LTEXT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[MCTXT]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="MCTXT"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[MCTXT]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[MCTXT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[KTOPL]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="KTOPL"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KTOPL]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KTOPL]" />
+                    <inputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].Columns[KSTAR]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KSTAR"
+                      externalMetadataColumnId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KSTAR]"
+                      lineageId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output].Columns[KSTAR]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[CSKUID]"
+                      dataType="i8"
+                      name="CSKUID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      name="SPRAS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="KTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      name="LTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="MCTXT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy CSKU From Private Cloud\Local CSKU.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKU From Private Cloud\Local CSKU.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy CSKU From Private Cloud\Local CSKU.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKU From Private Cloud\Local CSKU.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy CSKU From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy CSKU From Private Cloud\Local CSKU.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table CSKU"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{98A08CDC-7566-446B-85DA-3A386FC701F0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table CSKU"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.CSKU" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{AAFFDE30-F920-4C52-B59D-E0898D0302B9}"
+      DTS:From="Package\Truncate Local Table CSKU"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy CSKU From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="224,41.6"
+          Id="Package\Copy CSKU From Private Cloud"
+          TopLeft="37.8571435018462,95.5882366347066" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Truncate Local Table CSKU"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="138.514286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.3428571793498,24.9294126977558"
+              Start="0,0"
+              End="11.3428571793498,17.4294126977558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.4647063488779"
+                    Point2="0,12.4647063488779"
+                    Point3="4,12.4647063488779" />
+                  <mssgle:LineSegment
+                    End="7.34285717934981,12.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.34285717934981,12.4647063488779"
+                    Point2="11.3428571793498,12.4647063488779"
+                    Point3="11.3428571793498,16.4647063488779" />
+                  <mssgle:LineSegment
+                    End="11.3428571793498,17.4294126977558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy CSKU From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="196,41.6"
+          Id="Package\Copy CSKU From Private Cloud\Local CSKU"
+          TopLeft="49.285715125045,104.764707351638" />
+        <EdgeLayout
+          Id="Package\Copy CSKU From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="146.885715125045,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.9294128800759"
+              Start="0,0"
+              End="0,30.4294128800759">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.4294128800759" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy CSKU From Private Cloud\JHBQDDV02 staging CSKU">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy CSKU From Private Cloud\Local CSKU">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

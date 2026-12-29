@@ -1,0 +1,804 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{5C774896-2332-417F-B2C3-F5EA57B8445E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="015 staging TKA09"
+  DTS:PackageType="5"
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{50BB2513-96FF-4619-B030-179393E501BA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy TKA09 From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E1F20673-73F5-4D71-B3B4-B15FF55498ED}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy TKA09 From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging TKA09"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[TKA09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[TKA09ID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[TKA09ID]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[TKA09ID]"
+                      name="TKA09ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[KOKRS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[KOKRS]"
+                      length="4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[KOKRS]"
+                      name="KOKRS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VERSN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[VERSN]"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VERSN]"
+                      name="VERSN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ACTUAL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[ACTUAL]"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ACTUAL]"
+                      name="ACTUAL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[PLANNING]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[PLANNING]"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[PLANNING]"
+                      name="PLANNING"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[BRGRU]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[BRGRU]"
+                      length="4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[BRGRU]"
+                      name="BRGRU"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[REFVS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[REFVS]"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[REFVS]"
+                      name="REFVS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[EXUVS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[EXUVS]"
+                      length="2"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[EXUVS]"
+                      name="EXUVS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VALUTYP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[VALUTYP]"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VALUTYP]"
+                      name="VALUTYP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[WIPDF]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[WIPDF]"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[WIPDF]"
+                      name="WIPDF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ABWDF]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[ABWDF]"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ABWDF]"
+                      name="ABWDF"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[TKA09ID]"
+                      dataType="i8"
+                      name="TKA09ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      name="KOKRS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[VERSN]"
+                      dataType="wstr"
+                      length="3"
+                      name="VERSN" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[ACTUAL]"
+                      dataType="wstr"
+                      length="1"
+                      name="ACTUAL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[PLANNING]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLANNING" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[BRGRU]"
+                      dataType="wstr"
+                      length="4"
+                      name="BRGRU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[REFVS]"
+                      dataType="wstr"
+                      length="3"
+                      name="REFVS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[EXUVS]"
+                      dataType="wstr"
+                      length="2"
+                      name="EXUVS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[VALUTYP]"
+                      dataType="wstr"
+                      length="1"
+                      name="VALUTYP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[WIPDF]"
+                      dataType="wstr"
+                      length="1"
+                      name="WIPDF" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].ExternalColumns[ABWDF]"
+                      dataType="wstr"
+                      length="1"
+                      name="ABWDF" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[TKA09ID]"
+                      dataType="i8"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[TKA09ID]"
+                      name="TKA09ID" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[KOKRS]"
+                      name="KOKRS" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[VERSN]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[VERSN]"
+                      name="VERSN" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ACTUAL]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ACTUAL]"
+                      name="ACTUAL" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[PLANNING]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[PLANNING]"
+                      name="PLANNING" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[BRGRU]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[BRGRU]"
+                      name="BRGRU" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[REFVS]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[REFVS]"
+                      name="REFVS" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[EXUVS]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[EXUVS]"
+                      name="EXUVS" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[VALUTYP]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[VALUTYP]"
+                      name="VALUTYP" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[WIPDF]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[WIPDF]"
+                      name="WIPDF" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ABWDF]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ABWDF]"
+                      name="ABWDF" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy TKA09 From Private Cloud\Local TKA09"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Local TKA09"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[TKA09]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[KOKRS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="KOKRS"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[KOKRS]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[KOKRS]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[VERSN]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="VERSN"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[VERSN]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VERSN]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[ACTUAL]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="ACTUAL"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[ACTUAL]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ACTUAL]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[PLANNING]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="PLANNING"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[PLANNING]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[PLANNING]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[BRGRU]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="BRGRU"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[BRGRU]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[BRGRU]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[REFVS]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="REFVS"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[REFVS]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[REFVS]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[EXUVS]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="EXUVS"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[EXUVS]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[EXUVS]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[VALUTYP]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="VALUTYP"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[VALUTYP]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[VALUTYP]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[WIPDF]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="WIPDF"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[WIPDF]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[WIPDF]" />
+                    <inputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].Columns[ABWDF]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="ABWDF"
+                      externalMetadataColumnId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[ABWDF]"
+                      lineageId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output].Columns[ABWDF]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[TKA09ID]"
+                      dataType="i8"
+                      name="TKA09ID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      name="KOKRS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[VERSN]"
+                      dataType="wstr"
+                      length="3"
+                      name="VERSN" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[ACTUAL]"
+                      dataType="wstr"
+                      length="1"
+                      name="ACTUAL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[PLANNING]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLANNING" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[BRGRU]"
+                      dataType="wstr"
+                      length="4"
+                      name="BRGRU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[REFVS]"
+                      dataType="wstr"
+                      length="3"
+                      name="REFVS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[EXUVS]"
+                      dataType="wstr"
+                      length="2"
+                      name="EXUVS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[VALUTYP]"
+                      dataType="wstr"
+                      length="1"
+                      name="VALUTYP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[WIPDF]"
+                      dataType="wstr"
+                      length="1"
+                      name="WIPDF" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[ABWDF]"
+                      dataType="wstr"
+                      length="1"
+                      name="ABWDF" />
+                    <externalMetadataColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\Local TKA09.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy TKA09 From Private Cloud\Local TKA09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy TKA09 From Private Cloud\Local TKA09.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy TKA09 From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy TKA09 From Private Cloud\Local TKA09.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table TKA09"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{09847556-1E88-4485-94A6-3B38386DFEC3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table TKA09"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.TKA09" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1BEEF43A-8E5E-49C8-A27D-C0CC2F1099EA}"
+      DTS:From="Package\Truncate Local Table TKA09"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy TKA09 From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="228.8,41.6"
+          Id="Package\Copy TKA09 From Private Cloud"
+          TopLeft="37.8571435018462,95.5882366347066" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Truncate Local Table TKA09"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="140.914286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="11.3428571793498,24.9294126977558"
+              Start="0,0"
+              End="11.3428571793498,17.4294126977558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.4647063488779"
+                    Point2="0,12.4647063488779"
+                    Point3="4,12.4647063488779" />
+                  <mssgle:LineSegment
+                    End="7.34285717934981,12.4647063488779" />
+                  <mssgle:CubicBezierSegment
+                    Point1="7.34285717934981,12.4647063488779"
+                    Point2="11.3428571793498,12.4647063488779"
+                    Point3="11.3428571793498,16.4647063488779" />
+                  <mssgle:LineSegment
+                    End="11.3428571793498,17.4294126977558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy TKA09 From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Copy TKA09 From Private Cloud\Local TKA09"
+          TopLeft="47.1428579456953,111.647060389337" />
+        <EdgeLayout
+          Id="Package\Copy TKA09 From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="148.81428653537,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.8117659177748"
+              Start="0,0"
+              End="0,37.3117659177748">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.3117659177748" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy TKA09 From Private Cloud\JHBQDDV02 staging TKA09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy TKA09 From Private Cloud\Local TKA09">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

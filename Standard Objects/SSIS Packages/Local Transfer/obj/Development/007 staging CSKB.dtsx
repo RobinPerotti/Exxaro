@@ -1,0 +1,1056 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{0C44A2CD-328D-4C0F-818C-3AC2A156B634}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="007 staging CSKB"
+  DTS:PackageType="5"
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{8B1BFC78-C96C-4D64-A516-FE64B0E0913F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy CSKB From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{3A6A677F-B77F-4809-A92C-0CBBF08D1591}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy CSKB From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging CSKB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CSKB]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KSTAR]"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KSTAR]"
+                      name="KSTAR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[USNAM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[USNAM]"
+                      length="12"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[USNAM]"
+                      name="USNAM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[ERSDA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[ERSDA]"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[ERSDA]"
+                      name="ERSDA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[CSKBID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[CSKBID]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[CSKBID]"
+                      name="CSKBID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOKRS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KOKRS]"
+                      length="4"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOKRS]"
+                      name="KOKRS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATBI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DATBI]"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATBI]"
+                      name="DATBI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATAB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DATAB]"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATAB]"
+                      name="DATAB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KATYP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KATYP]"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KATYP]"
+                      name="KATYP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[EIGEN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[EIGEN]"
+                      length="8"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[EIGEN]"
+                      name="EIGEN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAZU]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAZU]"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAZU]"
+                      name="PLAZU"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAOR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAOR]"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAOR]"
+                      name="PLAOR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAUS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAUS]"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAUS]"
+                      name="PLAUS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOSTL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KOSTL]"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOSTL]"
+                      name="KOSTL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[AUFNR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[AUFNR]"
+                      length="12"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[AUFNR]"
+                      name="AUFNR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MGEFL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MGEFL]"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MGEFL]"
+                      name="MGEFL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MSEHI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MSEHI]"
+                      length="3"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MSEHI]"
+                      name="MSEHI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DEAKT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DEAKT]"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DEAKT]"
+                      name="DEAKT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOEVM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[LOEVM]"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOEVM]"
+                      name="LOEVM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[RECID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[RECID]"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[RECID]"
+                      name="RECID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      name="USNAM" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      name="ERSDA" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[CSKBID]"
+                      dataType="i8"
+                      name="CSKBID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      name="KOKRS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DATBI]"
+                      dataType="wstr"
+                      length="10"
+                      name="DATBI" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DATAB]"
+                      dataType="wstr"
+                      length="10"
+                      name="DATAB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KATYP]"
+                      dataType="wstr"
+                      length="2"
+                      name="KATYP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[EIGEN]"
+                      dataType="wstr"
+                      length="8"
+                      name="EIGEN" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAZU]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLAZU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAOR]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLAOR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[PLAUS]"
+                      dataType="wstr"
+                      length="2"
+                      name="PLAUS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[KOSTL]"
+                      dataType="wstr"
+                      length="10"
+                      name="KOSTL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[AUFNR]"
+                      dataType="wstr"
+                      length="12"
+                      name="AUFNR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MGEFL]"
+                      dataType="wstr"
+                      length="1"
+                      name="MGEFL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[MSEHI]"
+                      dataType="wstr"
+                      length="3"
+                      name="MSEHI" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[DEAKT]"
+                      dataType="wstr"
+                      length="1"
+                      name="DEAKT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[LOEVM]"
+                      dataType="wstr"
+                      length="1"
+                      name="LOEVM" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].ExternalColumns[RECID]"
+                      dataType="wstr"
+                      length="2"
+                      name="RECID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[CSKBID]"
+                      dataType="i8"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[CSKBID]"
+                      name="CSKBID" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KOKRS]"
+                      name="KOKRS" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KSTAR]"
+                      name="KSTAR" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DATBI]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DATBI]"
+                      name="DATBI" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DATAB]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DATAB]"
+                      name="DATAB" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KATYP]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KATYP]"
+                      name="KATYP" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ERSDA]"
+                      name="ERSDA" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[USNAM]"
+                      name="USNAM" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[EIGEN]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[EIGEN]"
+                      name="EIGEN" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAZU]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAZU]"
+                      name="PLAZU" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAOR]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAOR]"
+                      name="PLAOR" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAUS]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[PLAUS]"
+                      name="PLAUS" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KOSTL]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[KOSTL]"
+                      name="KOSTL" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[AUFNR]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[AUFNR]"
+                      name="AUFNR" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MGEFL]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MGEFL]"
+                      name="MGEFL" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MSEHI]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[MSEHI]"
+                      name="MSEHI" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DEAKT]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[DEAKT]"
+                      name="DEAKT" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[LOEVM]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[LOEVM]"
+                      name="LOEVM" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[RECID]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[RECID]"
+                      name="RECID" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy CSKB From Private Cloud\Local CSKB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Local CSKB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CSKB]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy CSKB From Private Cloud\Local CSKB.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[KSTAR]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KSTAR"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KSTAR]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KSTAR]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[USNAM]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="USNAM"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[USNAM]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[USNAM]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[ERSDA]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ERSDA"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[ERSDA]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[ERSDA]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[KOKRS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="KOKRS"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KOKRS]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOKRS]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[DATBI]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DATBI"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DATBI]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATBI]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[DATAB]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="DATAB"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DATAB]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DATAB]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[KATYP]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="KATYP"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KATYP]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KATYP]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[EIGEN]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="EIGEN"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[EIGEN]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[EIGEN]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[PLAZU]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="PLAZU"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAZU]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAZU]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[PLAOR]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="PLAOR"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAOR]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAOR]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[PLAUS]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="PLAUS"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAUS]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[PLAUS]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[KOSTL]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KOSTL"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KOSTL]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[KOSTL]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[AUFNR]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="AUFNR"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[AUFNR]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[AUFNR]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[MGEFL]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="MGEFL"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MGEFL]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MGEFL]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[MSEHI]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MSEHI"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MSEHI]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[MSEHI]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[DEAKT]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="DEAKT"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DEAKT]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[DEAKT]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[LOEVM]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="LOEVM"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[LOEVM]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[LOEVM]" />
+                    <inputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].Columns[RECID]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="RECID"
+                      externalMetadataColumnId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[RECID]"
+                      lineageId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output].Columns[RECID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[CSKBID]"
+                      dataType="i8"
+                      name="CSKBID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KOKRS]"
+                      dataType="wstr"
+                      length="4"
+                      name="KOKRS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DATBI]"
+                      dataType="wstr"
+                      length="10"
+                      name="DATBI" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DATAB]"
+                      dataType="wstr"
+                      length="10"
+                      name="DATAB" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KATYP]"
+                      dataType="wstr"
+                      length="2"
+                      name="KATYP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      name="ERSDA" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      name="USNAM" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[EIGEN]"
+                      dataType="wstr"
+                      length="8"
+                      name="EIGEN" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAZU]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLAZU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAOR]"
+                      dataType="wstr"
+                      length="1"
+                      name="PLAOR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[PLAUS]"
+                      dataType="wstr"
+                      length="2"
+                      name="PLAUS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[KOSTL]"
+                      dataType="wstr"
+                      length="10"
+                      name="KOSTL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[AUFNR]"
+                      dataType="wstr"
+                      length="12"
+                      name="AUFNR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MGEFL]"
+                      dataType="wstr"
+                      length="1"
+                      name="MGEFL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[MSEHI]"
+                      dataType="wstr"
+                      length="3"
+                      name="MSEHI" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[DEAKT]"
+                      dataType="wstr"
+                      length="1"
+                      name="DEAKT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[LOEVM]"
+                      dataType="wstr"
+                      length="1"
+                      name="LOEVM" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[RECID]"
+                      dataType="wstr"
+                      length="2"
+                      name="RECID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy CSKB From Private Cloud\Local CSKB.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKB From Private Cloud\Local CSKB.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy CSKB From Private Cloud\Local CSKB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy CSKB From Private Cloud\Local CSKB.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy CSKB From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy CSKB From Private Cloud\Local CSKB.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table CSKB"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5820549B-7003-4EB1-897A-468257584ACD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table CSKB"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.CSKB" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{2A30CE09-5ACC-4737-A453-ADCE8EDCB089}"
+      DTS:From="Package\Truncate Local Table CSKB"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy CSKB From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\Copy CSKB From Private Cloud"
+          TopLeft="37.8571435018462,94.8235307416289" />
+        <NodeLayout
+          Size="224,41.6"
+          Id="Package\Truncate Local Table CSKB"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="148.585714912171,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.1647068046781"
+              Start="0,0"
+              End="0,16.6647068046781">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6647068046781" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy CSKB From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="198.4,41.6"
+          Id="Package\Copy CSKB From Private Cloud\Local CSKB"
+          TopLeft="47.1428579456952,102.470589672405" />
+        <EdgeLayout
+          Id="Package\Copy CSKB From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="146.41428653537,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.6352952008429"
+              Start="0,0"
+              End="0,28.1352952008429">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.1352952008429" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy CSKB From Private Cloud\JHBQDDV02 staging CSKB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy CSKB From Private Cloud\Local CSKB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

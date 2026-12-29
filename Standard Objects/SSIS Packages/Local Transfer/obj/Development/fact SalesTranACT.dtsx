@@ -1,0 +1,1325 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{821D1311-121C-4569-9CB3-52D120E92D52}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="fact SalesTranACT"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{EC62B5A5-21E8-42B6-95D8-16A60D9EC814}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy SalesTranACT From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{14A4A90D-E72B-4193-AD4A-DC443B1C78BF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy SalesTranACT From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging SalesTranACT"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[fact].[SalesTranACT]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[TranDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[TranDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[TranDate]"
+                      name="TranDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[BusinessUnitID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[BusinessUnitID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[BusinessUnitID]"
+                      name="BusinessUnitID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceLoadDateTime]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceLoadDateTime]"
+                      length="23"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceLoadDateTime]"
+                      name="SourceLoadDateTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SalesTranACTID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SalesTranACTID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SalesTranACTID]"
+                      name="SalesTranACTID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDate]"
+                      name="SourceTransactionDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDate]"
+                      name="DestinationTransactionDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CompanyID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CompanyID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CompanyID]"
+                      name="CompanyID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ScenarioID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[ScenarioID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ScenarioID]"
+                      name="ScenarioID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Trader]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Trader]"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Trader]"
+                      name="Trader"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Market]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Market]"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Market]"
+                      name="Market"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketAlias]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketAlias]"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketAlias]"
+                      name="MarketAlias"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentation]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentation]"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentation]"
+                      name="MarketSegmentation"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentCustomerAlias]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentCustomerAlias]"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentCustomerAlias]"
+                      name="MarketSegmentCustomerAlias"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByTrader]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentationByTrader]"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByTrader]"
+                      name="MarketSegmentationByTrader"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByCustomerOrProduct]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentationByCustomerOrProduct]"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByCustomerOrProduct]"
+                      name="MarketSegmentationByCustomerOrProduct"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Customer]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Customer]"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Customer]"
+                      name="Customer"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CargoMovementType]"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementType]"
+                      name="CargoMovementType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CargoMovementName]"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementName]"
+                      name="CargoMovementName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ProductName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[ProductName]"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ProductName]"
+                      name="ProductName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[NominalProductName]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[NominalProductName]"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[NominalProductName]"
+                      name="NominalProductName"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[IsDomestic]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[IsDomestic]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[IsDomestic]"
+                      name="IsDomestic"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Siding]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Siding]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Siding]"
+                      name="Siding"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Port]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Port]"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Port]"
+                      name="Port"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Incoterms]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Incoterms]"
+                      length="10"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Incoterms]"
+                      name="Incoterms"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationStockpile]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationStockpile]"
+                      length="150"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationStockpile]"
+                      name="DestinationStockpile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionQuantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionQuantity]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionQuantity]"
+                      name="SourceTransactionQuantity"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDryTons]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionDryTons]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDryTons]"
+                      name="SourceTransactionDryTons"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionQuantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionQuantity]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionQuantity]"
+                      name="DestinationTransactionQuantity"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDryTons]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionDryTons]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDryTons]"
+                      name="DestinationTransactionDryTons"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[TranDate]"
+                      dataType="dbTimeStamp"
+                      name="TranDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[BusinessUnitID]"
+                      dataType="i8"
+                      name="BusinessUnitID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceLoadDateTime]"
+                      dataType="dbTimeStamp"
+                      name="SourceLoadDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SalesTranACTID]"
+                      dataType="i8"
+                      name="SalesTranACTID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionDate]"
+                      dataType="dbTimeStamp"
+                      name="SourceTransactionDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionDate]"
+                      dataType="dbTimeStamp"
+                      name="DestinationTransactionDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CompanyID]"
+                      dataType="i8"
+                      name="CompanyID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[ScenarioID]"
+                      dataType="i8"
+                      name="ScenarioID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Trader]"
+                      dataType="wstr"
+                      length="100"
+                      name="Trader" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Market]"
+                      dataType="wstr"
+                      length="50"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketAlias]"
+                      dataType="wstr"
+                      length="50"
+                      name="MarketAlias" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentation]"
+                      dataType="wstr"
+                      length="100"
+                      name="MarketSegmentation" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentCustomerAlias]"
+                      dataType="wstr"
+                      length="50"
+                      name="MarketSegmentCustomerAlias" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentationByTrader]"
+                      dataType="wstr"
+                      length="255"
+                      name="MarketSegmentationByTrader" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[MarketSegmentationByCustomerOrProduct]"
+                      dataType="wstr"
+                      length="255"
+                      name="MarketSegmentationByCustomerOrProduct" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Customer]"
+                      dataType="wstr"
+                      length="255"
+                      name="Customer" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CargoMovementType]"
+                      dataType="wstr"
+                      length="50"
+                      name="CargoMovementType" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[CargoMovementName]"
+                      dataType="wstr"
+                      length="255"
+                      name="CargoMovementName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[ProductName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProductName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[NominalProductName]"
+                      dataType="wstr"
+                      length="100"
+                      name="NominalProductName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[IsDomestic]"
+                      dataType="bool"
+                      name="IsDomestic" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Siding]"
+                      dataType="i4"
+                      name="Siding" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Port]"
+                      dataType="wstr"
+                      length="50"
+                      name="Port" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[Incoterms]"
+                      dataType="wstr"
+                      length="10"
+                      name="Incoterms" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationStockpile]"
+                      dataType="wstr"
+                      length="150"
+                      name="DestinationStockpile" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionQuantity]"
+                      dataType="numeric"
+                      name="SourceTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[SourceTransactionDryTons]"
+                      dataType="numeric"
+                      name="SourceTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionQuantity]"
+                      dataType="numeric"
+                      name="DestinationTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].ExternalColumns[DestinationTransactionDryTons]"
+                      dataType="numeric"
+                      name="DestinationTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SalesTranACTID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SalesTranACTID]"
+                      name="SalesTranACTID" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[TranDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[TranDate]"
+                      name="TranDate" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionDate]"
+                      name="SourceTransactionDate" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionDate]"
+                      name="DestinationTransactionDate" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CompanyID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CompanyID]"
+                      name="CompanyID" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[BusinessUnitID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[BusinessUnitID]"
+                      name="BusinessUnitID" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ScenarioID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ScenarioID]"
+                      name="ScenarioID" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Trader]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Trader]"
+                      name="Trader" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Market]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Market]"
+                      name="Market" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketAlias]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketAlias]"
+                      name="MarketAlias" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentation]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentation]"
+                      name="MarketSegmentation" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentCustomerAlias]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentCustomerAlias]"
+                      name="MarketSegmentCustomerAlias" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentationByTrader]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentationByTrader]"
+                      name="MarketSegmentationByTrader" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentationByCustomerOrProduct]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[MarketSegmentationByCustomerOrProduct]"
+                      name="MarketSegmentationByCustomerOrProduct" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Customer]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Customer]"
+                      name="Customer" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CargoMovementType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CargoMovementType]"
+                      name="CargoMovementType" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CargoMovementName]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[CargoMovementName]"
+                      name="CargoMovementName" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ProductName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ProductName]"
+                      name="ProductName" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[NominalProductName]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[NominalProductName]"
+                      name="NominalProductName" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[IsDomestic]"
+                      dataType="bool"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[IsDomestic]"
+                      name="IsDomestic" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Siding]"
+                      dataType="i4"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Siding]"
+                      name="Siding" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Port]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Port]"
+                      name="Port" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Incoterms]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[Incoterms]"
+                      name="Incoterms" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationStockpile]"
+                      dataType="wstr"
+                      length="150"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationStockpile]"
+                      name="DestinationStockpile" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionQuantity]"
+                      dataType="numeric"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionQuantity]"
+                      name="SourceTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionDryTons]"
+                      dataType="numeric"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceTransactionDryTons]"
+                      name="SourceTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionQuantity]"
+                      dataType="numeric"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionQuantity]"
+                      name="DestinationTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionDryTons]"
+                      dataType="numeric"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[DestinationTransactionDryTons]"
+                      name="DestinationTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceLoadDateTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[SourceLoadDateTime]"
+                      name="SourceLoadDateTime" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[fact].[SalesTranACT]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TranDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="TranDate"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TranDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[TranDate]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BusinessUnitID]"
+                      cachedDataType="i8"
+                      cachedName="BusinessUnitID"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BusinessUnitID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[BusinessUnitID]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadDate"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[LoadDate]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceLoadDateTime]"
+                      cachedDataType="wstr"
+                      cachedLength="23"
+                      cachedName="SourceLoadDateTime"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceLoadDateTime]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceLoadDateTime]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceTransactionDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="SourceTransactionDate"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDate]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DestinationTransactionDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DestinationTransactionDate"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionDate]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDate]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CompanyID]"
+                      cachedDataType="i8"
+                      cachedName="CompanyID"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CompanyID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CompanyID]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ScenarioID]"
+                      cachedDataType="i8"
+                      cachedName="ScenarioID"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioID]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ScenarioID]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Trader]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Trader"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trader]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Trader]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Market]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Market"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Market]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Market]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MarketAlias]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="MarketAlias"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketAlias]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketAlias]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MarketSegmentation]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="MarketSegmentation"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentation]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentation]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MarketSegmentCustomerAlias]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="MarketSegmentCustomerAlias"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentCustomerAlias]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentCustomerAlias]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MarketSegmentationByTrader]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MarketSegmentationByTrader"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentationByTrader]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByTrader]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[MarketSegmentationByCustomerOrProduct]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="MarketSegmentationByCustomerOrProduct"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentationByCustomerOrProduct]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[MarketSegmentationByCustomerOrProduct]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Customer]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Customer"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Customer]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CargoMovementType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CargoMovementType"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CargoMovementType]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementType]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CargoMovementName]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="CargoMovementName"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CargoMovementName]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[CargoMovementName]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ProductName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ProductName"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[ProductName]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NominalProductName]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="NominalProductName"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NominalProductName]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[NominalProductName]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsDomestic]"
+                      cachedDataType="bool"
+                      cachedName="IsDomestic"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsDomestic]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[IsDomestic]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Siding]"
+                      cachedDataType="i4"
+                      cachedName="Siding"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Siding]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Siding]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Port]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Port"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Port]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Port]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Incoterms]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="Incoterms"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Incoterms]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[Incoterms]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DestinationStockpile]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="DestinationStockpile"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationStockpile]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationStockpile]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceTransactionQuantity]"
+                      cachedDataType="numeric"
+                      cachedName="SourceTransactionQuantity"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionQuantity]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionQuantity]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceTransactionDryTons]"
+                      cachedDataType="numeric"
+                      cachedName="SourceTransactionDryTons"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionDryTons]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[SourceTransactionDryTons]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DestinationTransactionQuantity]"
+                      cachedDataType="numeric"
+                      cachedName="DestinationTransactionQuantity"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionQuantity]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionQuantity]" />
+                    <inputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DestinationTransactionDryTons]"
+                      cachedDataType="numeric"
+                      cachedName="DestinationTransactionDryTons"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionDryTons]"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output].Columns[DestinationTransactionDryTons]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SalesTranACTID]"
+                      dataType="i8"
+                      name="SalesTranACTID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TranDate]"
+                      dataType="dbTimeStamp"
+                      name="TranDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionDate]"
+                      dataType="dbTimeStamp"
+                      name="SourceTransactionDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionDate]"
+                      dataType="dbTimeStamp"
+                      name="DestinationTransactionDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CompanyID]"
+                      dataType="i8"
+                      name="CompanyID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BusinessUnitID]"
+                      dataType="i8"
+                      name="BusinessUnitID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioID]"
+                      dataType="i8"
+                      name="ScenarioID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trader]"
+                      dataType="wstr"
+                      length="100"
+                      name="Trader" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Market]"
+                      dataType="wstr"
+                      length="50"
+                      name="Market" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketAlias]"
+                      dataType="wstr"
+                      length="50"
+                      name="MarketAlias" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentation]"
+                      dataType="wstr"
+                      length="100"
+                      name="MarketSegmentation" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentCustomerAlias]"
+                      dataType="wstr"
+                      length="50"
+                      name="MarketSegmentCustomerAlias" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentationByTrader]"
+                      dataType="wstr"
+                      length="255"
+                      name="MarketSegmentationByTrader" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[MarketSegmentationByCustomerOrProduct]"
+                      dataType="wstr"
+                      length="255"
+                      name="MarketSegmentationByCustomerOrProduct" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Customer]"
+                      dataType="wstr"
+                      length="255"
+                      name="Customer" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CargoMovementType]"
+                      dataType="wstr"
+                      length="50"
+                      name="CargoMovementType" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CargoMovementName]"
+                      dataType="wstr"
+                      length="255"
+                      name="CargoMovementName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductName]"
+                      dataType="wstr"
+                      length="100"
+                      name="ProductName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NominalProductName]"
+                      dataType="wstr"
+                      length="100"
+                      name="NominalProductName" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsDomestic]"
+                      dataType="bool"
+                      name="IsDomestic" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Siding]"
+                      dataType="i4"
+                      name="Siding" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Port]"
+                      dataType="wstr"
+                      length="50"
+                      name="Port" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Incoterms]"
+                      dataType="wstr"
+                      length="10"
+                      name="Incoterms" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationStockpile]"
+                      dataType="wstr"
+                      length="150"
+                      name="DestinationStockpile" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionQuantity]"
+                      dataType="numeric"
+                      name="SourceTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceTransactionDryTons]"
+                      dataType="numeric"
+                      name="SourceTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionQuantity]"
+                      dataType="numeric"
+                      name="DestinationTransactionQuantity"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DestinationTransactionDryTons]"
+                      dataType="numeric"
+                      name="DestinationTransactionDryTons"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceLoadDateTime]"
+                      dataType="dbTimeStamp"
+                      name="SourceLoadDateTime" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy SalesTranACT From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table fact SalesTranACT"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B0D4C629-F341-41CF-B812-B0D9616D1B71}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table fact SalesTranACT"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="Truncate table fact.SalesTranACT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A31F687F-3A83-4E15-AB40-AA43C67F2B3C}"
+      DTS:From="Package\Truncate Local Table fact SalesTranACT"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy SalesTranACT From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="263.2,41.6"
+          Id="Package\Copy SalesTranACT From Private Cloud"
+          TopLeft="35.7142863224964,95.5882366347065" />
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Truncate Local Table fact SalesTranACT"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="167.914286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.9294126977557"
+              Start="0,0"
+              End="0,17.4294126977557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.4294126977557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy SalesTranACT From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="242.4,41.6"
+          Id="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination"
+          TopLeft="76.4285727301423,141.470590219366" />
+        <EdgeLayout
+          Id="Package\Copy SalesTranACT From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="164.057143927594,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,74.6352957478032"
+              Start="0,0"
+              End="0,67.1352957478032">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.1352957478032" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SalesTranACT From Private Cloud\JHBQDDV02 staging SalesTranACT">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SalesTranACT From Private Cloud\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
