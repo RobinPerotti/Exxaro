@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="003 RDM_SAP_BW.exxace"
+  DTS:DTSID="{CAAE79BE-31BF-4B37-87F0-123BEF181AB1}"
+  DTS:CreationName="ODBC">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;">
+      <DTS:Password
+        DTS:Name="pwd"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAACAAAAAAADZgAAwAAAABAAAADkc87bi/hF9c1N9IrjV+3aAAAAAASAAACgAAAAEAAAAJX+WyjvlczIs4hLuH1VprNwAAAAh8H+Azn2aAljhQxGDmZliQ/cXIdfejxc74gkt3d1lYL0XMBMaiM36ALb6FyfnuOxqmDGhz8Qjga66MtczLIJIHkvTFzllJA5ZlXadthwL7WJKTt5w2vkx4GyuAWC+/UkgLGMa8Mrwd7ltWAwbwcM8hQAAAAWqbpvm18qSsN9aAl98R3C1p7eFw==</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Dev RDM_Finance"
+  DTS:DTSID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-RDM_COST-{FCF11016-C6D3-41F7-B295-D642BDFC59E4}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAACAAAAAAADZgAAwAAAABAAAAB+IVJkh0Kt+sGqz0Lz9VNrAAAAAASAAACgAAAAEAAAAAR55NpJE2yfv976CF52i954AAAAYAHGGzohZVNb4t2f3rL8y4AhAzoTFLKK+JWwS1L+XAwImMO3AOMya333KS1b/Jurq86IZ2ERiJgtfaWXVMjVuGzH1vGa7KLSVSqaJDUN7wpurWZ+B5EKVQne4Nv/LDMA0eE2+bHaro/PHdkvjPrT317jp3aHM+rbFAAAAB1G/y6i4J4IGJ3q+TMZEt4Ih9mu</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

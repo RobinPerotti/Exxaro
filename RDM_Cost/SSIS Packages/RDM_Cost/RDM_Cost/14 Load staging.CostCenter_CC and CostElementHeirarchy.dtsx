@@ -1,0 +1,254 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{68BDA60A-6AB4-4115-8A0F-D6A193493FF1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="14 Load staging CostCenter_CC and CostElementHeirarchy"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{6B224856-9DC3-4D1F-A56E-DECF827C474D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{6551B340-DD7F-40D5-B643-F950498048C8}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAD6QSzE06sBpzQ1Vc8GXPCuAAAAAASAAACgAAAAEAAAAG3Ubk7miRHNV5gy05NqDCIYAAAAidb747cdBNiwJ7gcdJ439WmT5ZnS132TFAAAAE4lShKv0lJrU2EiHtmF5Q2BZQ8l</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{4DFB6FEC-5EDF-43F1-BE2C-3251E26D9BD4}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACR4mDpTFy63jd6KWP1mchIAAAAAASAAACgAAAAEAAAAONjFKkn0mBFFED3bLX7wuUYAAAA4lrj46IDyJfoByGSFcManhiQ1/7EaIX/FAAAAFJvOar24/Ab4oAjgSObtjRID6sd</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{1D3A11E2-EE7B-458B-A41A-A246D1135206}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACawL6qgcvjuOM/sGlpukQrAAAAAASAAACgAAAAEAAAAG8OmE32LaAoKWDEODP3UCwYAAAAKa2mUEo1BVA/KmcDqOP4hL7Pb10Dc7egFAAAAIXPXZc4UlzijokE/Vf+h+9I5Mat</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{282DB7DF-F0EC-40F8-8321-73BD796D0A56}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABj6PiZHnJOnbHtwtV8UI7BAAAAAASAAACgAAAAEAAAACzEgBKFLsYeQlHK2pVkr9kYAAAA2nTWD5tE/Up0gD9aBQyQrldeBU68TTUIFAAAAAV4hNGVNS44wvXAxlHSDowFhR0A</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{0A3425E3-8F9C-4E61-A3FB-D79B503818CA}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABBC7xr13v3BIJZ46SBhkS/AAAAAASAAACgAAAAEAAAACqVhHa9/S4v/HoVAKmIK0QYAAAApEsnbRgQKR6qg3TdZ810iwRzWXyARJ9pFAAAAKHhO7QHR9igUV4r0+NHT2EbYpUG</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{0E0436B0-6909-4B9E-B75C-5D1A09207D5C}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{0E0436B0-6909-4B9E-B75C-5D1A09207D5C}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAAloVJoCSf6+E7Z36o96x1yAAAAAASAAACgAAAAEAAAAFtgH3fgswRqXXCWan0ngtcYAAAA6LAhNrXlTycKEBfROsM50rSXRmcToXSVFAAAAGJ4EqsiMX72MU6aAmZ6g6aODAns</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load staging CostCenter_CC"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{88fd8234-d3dc-42dc-a04d-c44529ad6f58}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging CostCenter_CC"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4DFB6FEC-5EDF-43F1-BE2C-3251E26D9BD4}"
+          SQLTask:SqlStatementSource="Insert into [staging].[CostCenter_CC]&#xA;exec [staging].[LoadCostCenter]&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load staging CostElement"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{42e18fd4-c688-452f-8dd9-e32dc611b56b}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging CostElement"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4DFB6FEC-5EDF-43F1-BE2C-3251E26D9BD4}"
+          SQLTask:SqlStatementSource="exec [staging].[LoadCostElement]&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging CostCenter_CC on RDM_Finance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{BACFD718-7A18-472C-A069-918F09373017}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging CostCenter_CC on RDM_Finance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{4DFB6FEC-5EDF-43F1-BE2C-3251E26D9BD4}"
+          SQLTask:SqlStatementSource="truncate table staging.CostCenter_CC" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{8A6BAE19-F4BA-4C92-8AF1-50A28DC09BFF}"
+      DTS:From="Package\Truncate staging CostCenter_CC on RDM_Finance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load staging CostCenter_CC" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7B220CED-97B6-4DFB-8BF8-D0889D0DC7C2}"
+      DTS:From="Package\Load staging CostCenter_CC"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load staging CostElement" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="314.4,41.6"
+          Id="Package\Load staging CostCenter_CC"
+          TopLeft="72.4999971191089,143.399999524752" />
+        <NodeLayout
+          Size="309.6,41.6"
+          Id="Package\Load staging CostElement"
+          TopLeft="72.4999971191089,244.999999524752" />
+        <NodeLayout
+          Size="315.2,41.6"
+          Id="Package\Truncate staging CostCenter_CC on RDM_Finance"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="229.899997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,63.6666658883626"
+              Start="0,0"
+              End="0,56.1666658883626">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,56.1666658883626" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="228.499997119109,184.999999524752">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

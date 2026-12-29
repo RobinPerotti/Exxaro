@@ -1,0 +1,852 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{422DAE76-505A-4500-8B66-6E4B3112169F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Delta Load Staging 04 - CSKA"
+  DTS:PackageType="5"
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{BD403B92-F697-4075-878C-804D4F204665}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{41AE78D1-3A08-4FE2-BF67-E32B98B58B16}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAA4YX3o28/WURR8HM6rOvmuAAAAAASAAACgAAAAEAAAADZBNUAL1IbSBji5PJGa4IYYAAAAirxS3/IejMmhlL4pTQXnzUrOoZ9hqHmOFAAAAAPJD2I7d5r1GFla2xB6d6WJDHPB</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{C718795A-5837-400A-8D91-9B535BB85682}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACrFxFHRUAYKVHqiPR58as4AAAAAASAAACgAAAAEAAAABxaO+cr3pF2bKBE0drRmVYYAAAAdceK2QgW8KwpkPlAkXRZXF67INxqAZTgFAAAALAwHosqQfnFx7n07NNj8tOSjgg8</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{DFAAB5E5-2A45-4B3E-9F82-84D2ABA51452}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAAe4HjMgwmw+MHyDpjGh1RSAAAAAASAAACgAAAAEAAAAANDKVpVOZ0ZmnGEAE3XoOkYAAAAgawxJSUMQNXEVlhVUX9o20bJen4HJSnXFAAAAB0GQ59qm3Rai+yxVINgsj5zALfu</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{5E0F90F3-4AFF-421A-B1F2-5A046EDF85EE}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAA1th0pIJ1PRqbHjcA6x25pAAAAAASAAACgAAAAEAAAACdxT8iYD/b48Eet+kdADpIYAAAATflNjz1ZgO/Wea5sFEPjPeSRs9A0DW8TFAAAAA98AfSKdl0Ozj8gjvozxbmUTzs+</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{73A69900-49AB-4A15-8B13-381770572C8F}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAADqqYVDmqVmf8Qu4W5y3MeQAAAAAASAAACgAAAAEAAAAGGekqKRy7CkDdwfDm6f1JcYAAAA2B+gF5ckS5rGZbA5GUNuOIOhi/iu8cyNFAAAAMiTVa9voK/+/fzF/7X2R8LgJlFm</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{A458D316-D226-4A63-B8FA-2EFE36ACBAF4}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{A458D316-D226-4A63-B8FA-2EFE36ACBAF4}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACscVCDocCYv/+MOI4esqGeAAAAAASAAACgAAAAEAAAAMHKdEVwDEN9f8c6YzDd3EsYAAAAfxUCPsTHk7c3ANxfYtqaQ5p2P8wavDbKFAAAAPx9ueWabBzv9US6KvCuk86i9yUL</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load staging CSKA from LAKE_SAP_ECC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2FB2EADF-C67D-45F1-92F9-F9595968FFDE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging CSKA from LAKE_SAP_ECC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Create Column LOAD_DATE_STAGING"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      name="LOAD_DATE_STAGING"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Load CSKA from LAKE_SAP_ECC"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from dbo.CSKA</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."CSKS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Connections[IDbConnection]"
+                  connectionManagerID="{2BBFBB3E-1B02-4B04-BA0D-3C1204ECF88B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Prod LAKE_SAP_ECC]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTOPL]"
+                      length="4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]"
+                      name="KTOPL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTAR]"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]"
+                      name="KSTAR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ERSDA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[ERSDA]"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ERSDA]"
+                      name="ERSDA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[USNAM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[USNAM]"
+                      length="12"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[USNAM]"
+                      name="USNAM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[STEKZ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[STEKZ]"
+                      length="1"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[STEKZ]"
+                      name="STEKZ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ZAHKZ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[ZAHKZ]"
+                      length="1"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ZAHKZ]"
+                      name="ZAHKZ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTSN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTSN]"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTSN]"
+                      name="KSTSN"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[FUNC_AREA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[FUNC_AREA]"
+                      length="16"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[FUNC_AREA]"
+                      name="FUNC_AREA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      name="ERSDA" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      name="USNAM" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[STEKZ]"
+                      dataType="wstr"
+                      length="1"
+                      name="STEKZ" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[ZAHKZ]"
+                      dataType="wstr"
+                      length="1"
+                      name="ZAHKZ" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTSN]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTSN" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[FUNC_AREA]"
+                      dataType="wstr"
+                      length="16"
+                      name="FUNC_AREA" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTOPL]"
+                      name="KTOPL" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTAR]"
+                      name="KSTAR" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ERSDA]"
+                      name="ERSDA" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[USNAM]"
+                      name="USNAM" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[STEKZ]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[STEKZ]"
+                      name="STEKZ" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ZAHKZ]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ZAHKZ]"
+                      name="ZAHKZ" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTSN]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTSN]"
+                      name="KSTSN" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[FUNC_AREA]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[FUNC_AREA]"
+                      name="FUNC_AREA" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Load Into Staging CSKA"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"staging"."CSKA"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">88888888</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Connections[IDbConnection]"
+                  connectionManagerID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dev RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[KTOPL]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="KTOPL"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KTOPL]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[KSTAR]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KSTAR"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KSTAR]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[ERSDA]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="ERSDA"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[ERSDA]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ERSDA]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[USNAM]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="USNAM"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[USNAM]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[USNAM]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[STEKZ]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="STEKZ"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[STEKZ]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[STEKZ]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[ZAHKZ]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="ZAHKZ"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[ZAHKZ]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[ZAHKZ]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[KSTSN]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KSTSN"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KSTSN]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTSN]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[FUNC_AREA]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="FUNC_AREA"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[FUNC_AREA]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[FUNC_AREA]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].Columns[LOAD_DATE_STAGING]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOAD_DATE_STAGING"
+                      externalMetadataColumnId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[ERSDA]"
+                      dataType="wstr"
+                      length="10"
+                      name="ERSDA" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[USNAM]"
+                      dataType="wstr"
+                      length="12"
+                      name="USNAM" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[STEKZ]"
+                      dataType="wstr"
+                      length="1"
+                      name="STEKZ" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[ZAHKZ]"
+                      dataType="wstr"
+                      length="1"
+                      name="ZAHKZ" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[KSTSN]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTSN" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[FUNC_AREA]"
+                      dataType="wstr"
+                      length="16"
+                      name="FUNC_AREA" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load staging CSKA from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+              endId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+              name="ADO NET Source Output"
+              startId="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\Load staging CSKA from LAKE_SAP_ECC.Paths[Derived Column Output]"
+              endId="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA.Inputs[ADO NET Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging Table CSKA"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{335B72AD-30D6-4A9D-A463-18B92C5371A3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging Table CSKA"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{C718795A-5837-400A-8D91-9B535BB85682}"
+          SQLTask:SqlStatementSource="truncate table staging.CSKA" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E83A4E35-DB48-4BA3-B187-3EF4E54993B8}"
+      DTS:From="Package\Truncate staging Table CSKA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load staging CSKA from LAKE_SAP_ECC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="276,41.6"
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC"
+          TopLeft="72.4999971191089,139.73333363639" />
+        <NodeLayout
+          Size="280,41.6"
+          Id="Package\Truncate staging Table CSKA"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="211.499997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load staging CSKA from LAKE_SAP_ECC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="259.2,41.6"
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA"
+          TopLeft="108.333333598243,233.400000495911" />
+        <NodeLayout
+          Size="264.8,41.6"
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC"
+          TopLeft="109,62" />
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+          TopLeft="109.166662328773,145.600001157125" />
+        <EdgeLayout
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC.Paths[Derived Column Output]"
+          TopLeft="239.949997963508,187.200001157125">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.199999338786"
+              Start="0,0"
+              End="0,38.699999338786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.699999338786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load staging CSKA from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+          TopLeft="241.683331164387,103.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.000001157125"
+              Start="0,0"
+              End="0,34.500001157125">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.500001157125" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging CSKA from LAKE_SAP_ECC\Load Into Staging CSKA">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging CSKA from LAKE_SAP_ECC\Load CSKA from LAKE_SAP_ECC">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="JHBQDDV01.LAKE_SAP_ECC"
+  DTS:DTSID="{5BDB89B5-779E-4F32-B6DA-1E2C1DCD565A}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=JHBQDDV01;Initial Catalog=LAKE_SAP_ECC;Integrated Security=True;Application Name=SSIS-RDM_COST-{5BDB89B5-779E-4F32-B6DA-1E2C1DCD565A}JHBQDDV01.LAKE_SAP_ECC;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

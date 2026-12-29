@@ -1,0 +1,14 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Prod LAKE_SAP_ECC"
+  DTS:DTSID="{2BBFBB3E-1B02-4B04-BA0D-3C1204ECF88B}"
+  DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAACAAAAAAADZgAAwAAAABAAAABS+ErsPrLXzogNyJq89aU0AAAAAASAAACgAAAAEAAAANSEBvpPZIiHNTgn/Wo3Hr14AAAAquTXRpidee9L71WdKS87u5x9F6+6Y2j++XatW7YjE127aPPgYps40vxh0pqgQSDlfzLBkACwmJn2UH6j7VX8ZswDXGs4cuwWpEGKyQi9mFO3CtZ/iDClu0xIqadY5mwjJ4pulMR5/1R7YWcvF1oACPkCavq/oI/tFAAAABd5FTdjghQeKuWGHekq64ardV2O</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

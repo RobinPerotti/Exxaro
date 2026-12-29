@@ -1,0 +1,1248 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{D48663FF-00FE-4F26-B541-2E476CD13488}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="18 Load dim CostElementHierarchy"
+  DTS:PackageType="5"
+  DTS:VersionBuild="15"
+  DTS:VersionGUID="{8E9C3C70-18B6-4E87-8BAE-F8EAB23EDFBA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{77279E5C-1AFC-4770-AEEA-24FF87E3421B}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABpU9kCgnXaR6/gMoo0vaZSAAAAAASAAACgAAAAEAAAAA8uBZ0AJ+AO3EUU3iEGBbgYAAAAIOY0NLgJS8A9kAovnVydg8j3HKZWt64IFAAAAC6/tACAea6xDY8IURxu8f/wUmR9</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{1A5AD445-3099-4FB7-98A6-1DDBE7533B59}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAArpeTOKwHmQy8LL3vrHWYBAAAAAASAAACgAAAAEAAAALq847zIMGW4k9VbbpF3aMYYAAAAqfPF2bglicV7vBUstr10m7eq+poyNOmXFAAAAGYRrG47q81CyERFUhg3zAaeOhlj</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{190A56A3-99E6-49A2-BACC-BE439A79D1BD}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACqbPCdY7AiBtCoRH7KbBgOAAAAAASAAACgAAAAEAAAALFjSP/7kX/lFGk4mtISIzwYAAAAadSWfplD/gBxI9Qg07g1Y7Dkzq3TCuSPFAAAAEJUNF34hl5EIMA/3Ns6sSvZ5SXT</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{51283A6A-2BE5-46C4-B991-484F248412FE}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAABR+8j4J0s2wJHf+d6ZTfVAAAAAASAAACgAAAAEAAAAFnewbTxWjVnsXFz9LUkTQUYAAAALlkUBSH+WfEVV4bI46uhNZLoORu3wi5TFAAAABXm8VKwkXY7qA9Ccg1cDWq/ORET</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{850572C5-7893-4C52-8DB1-C0A7621B8032}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAC8qRIkYgOKfbRNU4VJje3TAAAAAASAAACgAAAAEAAAAFQAbXr4DmAyteLcvVTM/IQYAAAAtCLiquhpp1/wo98CIt2ikO7MnWjiA+dnFAAAAPuGt1zF/JRpd4y9xwc7gNd9Q5YG</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{DCB4D5FB-2281-44D0-9BF7-E246CDE57BD0}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{DCB4D5FB-2281-44D0-9BF7-E246CDE57BD0}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAADmSmdKVHC1DrgRMRLpchm9AAAAAASAAACgAAAAEAAAAKmcCnGMWlV6fOTt6ogZ03gYAAAAtxEIFl0YJUDWJlc+wdMK4hya0itRNeqkFAAAAIQhj2vUZq+ZlRhWpMzK9vBhMExp</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load from Cost Element Details to Build Heirarchy"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{D78F8AC6-2FF5-48AE-9DEE-A3813F476C25}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load from Cost Element Details to Build Heirarchy"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Load Cost Element Heirarchy from ConstructCostElementHeirarchy"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">exec [dim].[ConstructCostElementHeirarchy]</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."CSKS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Connections[IDbConnection]"
+                  connectionManagerID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dev RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[CONTROLLING_AREA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[CONTROLLING_AREA]"
+                      length="256"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[CONTROLLING_AREA]"
+                      name="CONTROLLING_AREA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL_NODE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL_NODE]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL_NODE]"
+                      name="LEVEL_NODE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL1]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1]"
+                      name="LEVEL1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL1_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1_DESCRIPTION]"
+                      name="LEVEL1_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL2]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2]"
+                      name="LEVEL2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL2_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2_DESCRIPTION]"
+                      name="LEVEL2_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL3]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3]"
+                      name="LEVEL3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL3_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3_DESCRIPTION]"
+                      name="LEVEL3_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL4]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4]"
+                      name="LEVEL4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL4_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4_DESCRIPTION]"
+                      name="LEVEL4_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL5]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5]"
+                      name="LEVEL5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL5_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5_DESCRIPTION]"
+                      name="LEVEL5_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL6]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6]"
+                      name="LEVEL6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL6_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6_DESCRIPTION]"
+                      name="LEVEL6_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL7]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7]"
+                      name="LEVEL7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL7_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7_DESCRIPTION]"
+                      name="LEVEL7_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL8]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8]"
+                      name="LEVEL8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL8_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8_DESCRIPTION]"
+                      name="LEVEL8_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL9]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9]"
+                      name="LEVEL9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL9_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9_DESCRIPTION]"
+                      name="LEVEL9_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL10]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10]"
+                      name="LEVEL10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL10_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10_DESCRIPTION]"
+                      name="LEVEL10_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL11]"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11]"
+                      name="LEVEL11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11_DESCRIPTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL11_DESCRIPTION]"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11_DESCRIPTION]"
+                      name="LEVEL11_DESCRIPTION"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[CONTROLLING_AREA]"
+                      dataType="wstr"
+                      length="256"
+                      name="CONTROLLING_AREA" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL_NODE]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL_NODE" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL1]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL1" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL1_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL1_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL2]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL2" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL2_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL2_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL3]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL3" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL3_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL3_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL4]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL4" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL4_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL4_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL5]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL5" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL5_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL5_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL6]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL6" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL6_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL6_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL7]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL7" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL7_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL7_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL8]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL8" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL8_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL8_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL9]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL9" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL9_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL9_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL10]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL10" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL10_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL10_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL11]"
+                      dataType="wstr"
+                      length="30"
+                      name="LEVEL11" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].ExternalColumns[LEVEL11_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="LEVEL11_DESCRIPTION" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[CONTROLLING_AREA]"
+                      dataType="wstr"
+                      length="256"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[CONTROLLING_AREA]"
+                      name="CONTROLLING_AREA" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL_NODE]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL_NODE]"
+                      name="LEVEL_NODE" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL1]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL1]"
+                      name="LEVEL1" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL1_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL1_DESCRIPTION]"
+                      name="LEVEL1_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL2]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL2]"
+                      name="LEVEL2" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL2_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL2_DESCRIPTION]"
+                      name="LEVEL2_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL3]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL3]"
+                      name="LEVEL3" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL3_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL3_DESCRIPTION]"
+                      name="LEVEL3_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL4]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL4]"
+                      name="LEVEL4" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL4_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL4_DESCRIPTION]"
+                      name="LEVEL4_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL5]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL5]"
+                      name="LEVEL5" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL5_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL5_DESCRIPTION]"
+                      name="LEVEL5_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL6]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL6]"
+                      name="LEVEL6" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL6_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL6_DESCRIPTION]"
+                      name="LEVEL6_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL7]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL7]"
+                      name="LEVEL7" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL7_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL7_DESCRIPTION]"
+                      name="LEVEL7_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL8]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL8]"
+                      name="LEVEL8" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL8_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL8_DESCRIPTION]"
+                      name="LEVEL8_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL9]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL9]"
+                      name="LEVEL9" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL9_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL9_DESCRIPTION]"
+                      name="LEVEL9_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL10]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL10]"
+                      name="LEVEL10" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL10_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL10_DESCRIPTION]"
+                      name="LEVEL10_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL11]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL11]"
+                      name="LEVEL11" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL11_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[LEVEL11_DESCRIPTION]"
+                      name="LEVEL11_DESCRIPTION" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Load Into dimension Cost Element Heirarchy"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dim"."CostElementHierarchy"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">88888888</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Connections[IDbConnection]"
+                  connectionManagerID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dev RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[CONTROLLING_AREA]"
+                      cachedDataType="wstr"
+                      cachedLength="256"
+                      cachedName="CONTROLLING_AREA"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CONTROLLING_AREA]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[CONTROLLING_AREA]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL_NODE]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL_NODE"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL_NODE]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL_NODE]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL1]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL1"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL1]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL1_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL1_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL1_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL1_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL2]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL2"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL2]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL2_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL2_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL2_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL2_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL3]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL3"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL3]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL3_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL3_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL3_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL3_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL4]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL4"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL4]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL4_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL4_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL4_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL4_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL5]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL5"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL5]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL5_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL5_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL5_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL5_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL6]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL6"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL6]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL6_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL6_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL6_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL6_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL7]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL7"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL7]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL7_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL7_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL7_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL7_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL8]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL8"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL8]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL8_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL8_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL8_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL8_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL9]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL9"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL9]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL9_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL9_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL9_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL9_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL10]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL10"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL10]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL10_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL10_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL10_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL10_DESCRIPTION]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL11]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="LEVEL11"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL11]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11]" />
+                    <inputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].Columns[LEVEL11_DESCRIPTION]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LEVEL11_DESCRIPTION"
+                      externalMetadataColumnId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL11_DESCRIPTION]"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output].Columns[LEVEL11_DESCRIPTION]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CONTROLLING_AREA]"
+                      dataType="wstr"
+                      length="256"
+                      name="CONTROLLING_AREA" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL_NODE]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL_NODE" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL1]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL1" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL1_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL1_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL2]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL2" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL2_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL2_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL3]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL3" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL3_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL3_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL4]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL4" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL4_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL4_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL5]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL5" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL5_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL5_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL6]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL6" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL6_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL6_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL7]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL7" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL7_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL7_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL8]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL8" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL8_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL8_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL9]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL9" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL9_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL9_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL10]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL10" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL10_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL10_DESCRIPTION" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL11]"
+                      dataType="wstr"
+                      length="30"
+                      name="CE_LEVEL11" />
+                    <externalMetadataColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input].ExternalColumns[CE_LEVEL11_DESCRIPTION]"
+                      dataType="wstr"
+                      length="40"
+                      name="CE_LEVEL11_DESCRIPTION" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load from Cost Element Details to Build Heirarchy.Paths[ADO NET Source Output]"
+              endId="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy.Inputs[ADO NET Destination Input]"
+              name="ADO NET Source Output"
+              startId="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy.Outputs[ADO NET Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate dimension CostElementHierarchy on RDM_Finance"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8810B29B-3065-45A6-B3B5-70FBF01BF36A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate dimension CostElementHierarchy on RDM_Finance"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1A5AD445-3099-4FB7-98A6-1DDBE7533B59}"
+          SQLTask:SqlStatementSource="truncate table [dim].[CostElementHierarchy]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{AD88D45B-50F9-46E0-B4E4-4607B59E47D8}"
+      DTS:From="Package\Truncate dimension CostElementHierarchy on RDM_Finance"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load from Cost Element Details to Build Heirarchy" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="357.6,41.6"
+          Id="Package\Load from Cost Element Details to Build Heirarchy"
+          TopLeft="72.4999971191089,139.73333363639" />
+        <NodeLayout
+          Size="360,41.6"
+          Id="Package\Truncate dimension CostElementHierarchy on RDM_Finance"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="251.899997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load from Cost Element Details to Build Heirarchy">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="388.8,41.6"
+          Id="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy"
+          TopLeft="109,62" />
+        <NodeLayout
+          Size="388.8,41.6"
+          Id="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy"
+          TopLeft="108.333333598243,232.533333822357" />
+        <EdgeLayout
+          Id="Package\Load from Cost Element Details to Build Heirarchy.Paths[ADO NET Source Output]"
+          TopLeft="303.066666799121,103.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,128.933333822357"
+              Start="0,0"
+              End="0,121.433333822357">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,121.433333822357" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load from Cost Element Details to Build Heirarchy\Load Into dimension Cost Element Heirarchy">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load from Cost Element Details to Build Heirarchy\Load Cost Element Heirarchy from ConstructCostElementHeirarchy">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
