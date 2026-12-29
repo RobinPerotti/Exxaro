@@ -1,0 +1,3639 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1200,
+  "model": {
+    "culture": "en-ZA",
+    "dataSources": [
+      {
+        "name": "JHBQDDV02",
+        "connectionString": "Provider=SQLOLEDB;Data Source=JHBQDDV02;Initial Catalog=RDM_Finance;User ID=exx-srv-acoeprdmart;Persist Security Info=true",
+        "impersonationMode": "impersonateServiceAccount",
+        "annotations": [
+          {
+            "name": "ConnectionEditUISource",
+            "value": "SqlServer"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Allocation",
+        "columns": [
+          {
+            "name": "AllocationID",
+            "dataType": "int64",
+            "sourceColumn": "AllocationID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Allocation",
+            "dataType": "string",
+            "sourceColumn": "Allocation",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "FixVar",
+            "dataType": "string",
+            "sourceColumn": "FixVar",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FixVarName",
+            "dataType": "string",
+            "sourceColumn": "FixVarName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Allocation",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Allocation].*   FROM [dim].[Allocation] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Allocation].*   FROM [dim].[Allocation] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Allocation"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "BusinessUnit",
+        "columns": [
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnit",
+            "dataType": "string",
+            "sourceColumn": "BusinessUnit",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BusinessUnitName",
+            "dataType": "string",
+            "sourceColumn": "BusinessUnitName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CompanyCode",
+            "dataType": "string",
+            "sourceColumn": "CompanyCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "BusinessUnit",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[BusinessUnit].*   FROM [dim].[BusinessUnit] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[BusinessUnit].*   FROM [dim].[BusinessUnit] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "BusinessUnit"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "CalendarID",
+            "dataType": "int64",
+            "sourceColumn": "CalendarID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "Date",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "DateAsInt",
+            "dataType": "int64",
+            "sourceColumn": "DateAsInt",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Day",
+            "dataType": "int64",
+            "sourceColumn": "Day",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "DaySuffix",
+            "dataType": "string",
+            "sourceColumn": "DaySuffix",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "int64",
+            "sourceColumn": "Weekday",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "WeekDayName",
+            "dataType": "string",
+            "sourceColumn": "WeekDayName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "WeekDayNameShort",
+            "dataType": "string",
+            "sourceColumn": "WeekDayNameShort",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "WeekDayNameFirstLetter",
+            "dataType": "string",
+            "sourceColumn": "WeekDayNameFirstLetter",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DOWInMonth",
+            "dataType": "int64",
+            "sourceColumn": "DOWInMonth",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "DayOfYear",
+            "dataType": "int64",
+            "sourceColumn": "DayOfYear",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "WeekOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "WeekOfMonth",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "WeekOfYear",
+            "dataType": "int64",
+            "sourceColumn": "WeekOfYear",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MonthNameShort",
+            "dataType": "string",
+            "sourceColumn": "MonthNameShort",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MonthNameFirstLetter",
+            "dataType": "string",
+            "sourceColumn": "MonthNameFirstLetter",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MonthID",
+            "dataType": "int64",
+            "sourceColumn": "MonthID",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "PeriodRef",
+            "dataType": "int64",
+            "sourceColumn": "PeriodRef",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "Quarter",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "QuarterName",
+            "dataType": "string",
+            "sourceColumn": "QuarterName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "SixMonthShort",
+            "dataType": "string",
+            "sourceColumn": "SixMonthShort",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "SixMonthLong",
+            "dataType": "string",
+            "sourceColumn": "SixMonthLong",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MMYYYY",
+            "dataType": "string",
+            "sourceColumn": "MMYYYY",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "YYYY MMM",
+            "dataType": "string",
+            "sourceColumn": "YYYY MMM",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "boolean",
+            "sourceColumn": "IsWeekend",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "IsHoliday",
+            "dataType": "boolean",
+            "sourceColumn": "IsHoliday",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "sourceProviderType": "Boolean"
+          },
+          {
+            "name": "HolidayName",
+            "dataType": "string",
+            "sourceColumn": "HolidayName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "SpecialDays",
+            "dataType": "string",
+            "sourceColumn": "SpecialDays",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FinYear",
+            "dataType": "int64",
+            "sourceColumn": "FinYear",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "FinYearTxt",
+            "dataType": "string",
+            "sourceColumn": "FinYearTxt",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FinQuarter",
+            "dataType": "int64",
+            "sourceColumn": "FinQuarter",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "FinQuarterTxt",
+            "dataType": "string",
+            "sourceColumn": "FinQuarterTxt",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "QShort",
+            "dataType": "string",
+            "sourceColumn": "QShort",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "QuarterLong",
+            "dataType": "string",
+            "sourceColumn": "QuarterLong",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "QuarterWords",
+            "dataType": "string",
+            "sourceColumn": "QuarterWords",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FinPeriod",
+            "dataType": "int64",
+            "sourceColumn": "FinPeriod",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "FinPeriodTxt",
+            "dataType": "string",
+            "sourceColumn": "FinPeriodTxt",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "YearStartDate",
+            "dataType": "dateTime",
+            "sourceColumn": "YearStartDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "YearEndDate",
+            "dataType": "dateTime",
+            "sourceColumn": "YearEndDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "QuarterStartDate",
+            "dataType": "dateTime",
+            "sourceColumn": "QuarterStartDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "QuarterEndDate",
+            "dataType": "dateTime",
+            "sourceColumn": "QuarterEndDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "MonthStartDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStartDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "MonthEndDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthEndDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "SixMonthStartDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SixMonthStartDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "SixMonthEndDate",
+            "dataType": "dateTime",
+            "sourceColumn": "SixMonthEndDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "FirstDateofWeek",
+            "dataType": "dateTime",
+            "sourceColumn": "FirstDateofWeek",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "LastDateofWeek",
+            "dataType": "dateTime",
+            "sourceColumn": "LastDateofWeek",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Calendar].*   FROM [dim].[Calendar] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Calendar].*   FROM [dim].[Calendar] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Calendar"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "Company",
+        "columns": [
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Company",
+            "dataType": "string",
+            "sourceColumn": "Company",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CompanyCode",
+            "dataType": "string",
+            "sourceColumn": "CompanyCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CompanyName",
+            "dataType": "string",
+            "sourceColumn": "CompanyName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BusinessUnit",
+            "dataType": "string",
+            "sourceColumn": "BusinessUnit",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Company",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Company].*   FROM [dim].[Company] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Company].*   FROM [dim].[Company] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Company"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "ConsumableItem",
+        "columns": [
+          {
+            "name": "ConsumableItemID",
+            "dataType": "int64",
+            "sourceColumn": "ConsumableItemID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ConsumableCode",
+            "dataType": "string",
+            "sourceColumn": "ConsumableCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ConsumableName",
+            "dataType": "string",
+            "sourceColumn": "ConsumableName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ConsumableItem",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[ConsumableItem].*   FROM [dim].[ConsumableItem] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[ConsumableItem].*   FROM [dim].[ConsumableItem] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "ConsumableItem"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "ConsumableItemCE",
+        "columns": [
+          {
+            "name": "ConsumableItemCEID",
+            "dataType": "int64",
+            "sourceColumn": "ConsumableItemCEID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ConsumableItemID",
+            "dataType": "int64",
+            "sourceColumn": "ConsumableItemID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ConsumableCode",
+            "dataType": "string",
+            "sourceColumn": "ConsumableCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ConsumableName",
+            "dataType": "string",
+            "sourceColumn": "ConsumableName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ConsumableItemCE",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[ConsumableItemCE].*   FROM [dim].[ConsumableItemCE] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[ConsumableItemCE].*   FROM [dim].[ConsumableItemCE] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "ConsumableItemCE"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "CostCentre",
+        "columns": [
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentre",
+            "dataType": "string",
+            "sourceColumn": "CostCentre",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostCentreName",
+            "dataType": "string",
+            "sourceColumn": "CostCentreName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Node",
+            "dataType": "string",
+            "sourceColumn": "CC_Node",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level1",
+            "dataType": "string",
+            "sourceColumn": "CC_Level1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level1_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level1_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level2",
+            "dataType": "string",
+            "sourceColumn": "CC_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level3",
+            "dataType": "string",
+            "sourceColumn": "CC_Level3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level3_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level3_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level4",
+            "dataType": "string",
+            "sourceColumn": "CC_Level4",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level4_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level4_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level5",
+            "dataType": "string",
+            "sourceColumn": "CC_Level5",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level5_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level5_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level6",
+            "dataType": "string",
+            "sourceColumn": "CC_Level6",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level6_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level6_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level7",
+            "dataType": "string",
+            "sourceColumn": "CC_Level7",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level7_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level7_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level8",
+            "dataType": "string",
+            "sourceColumn": "CC_Level8",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level8_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level8_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level9",
+            "dataType": "string",
+            "sourceColumn": "CC_Level9",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level9_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level9_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level10",
+            "dataType": "string",
+            "sourceColumn": "CC_Level10",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level10_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level10_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level11",
+            "dataType": "string",
+            "sourceColumn": "CC_Level11",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level11_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level11_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostCentre",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[CostCentre].*   FROM [dim].[CostCentre] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[CostCentre].*   FROM [dim].[CostCentre] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "CostCentre"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "CostCentreElement",
+        "columns": [
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CC_Node",
+            "dataType": "string",
+            "sourceColumn": "CC_Node",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level1",
+            "dataType": "string",
+            "sourceColumn": "CC_Level1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level1_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level1_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level2",
+            "dataType": "string",
+            "sourceColumn": "CC_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level3",
+            "dataType": "string",
+            "sourceColumn": "CC_Level3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level3_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level3_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level4",
+            "dataType": "string",
+            "sourceColumn": "CC_Level4",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level4_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level4_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level5",
+            "dataType": "string",
+            "sourceColumn": "CC_Level5",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level5_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level5_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level6",
+            "dataType": "string",
+            "sourceColumn": "CC_Level6",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level6_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level6_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level7",
+            "dataType": "string",
+            "sourceColumn": "CC_Level7",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level7_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level7_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level8",
+            "dataType": "string",
+            "sourceColumn": "CC_Level8",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level8_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level8_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level9",
+            "dataType": "string",
+            "sourceColumn": "CC_Level9",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level9_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level9_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level10",
+            "dataType": "string",
+            "sourceColumn": "CC_Level10",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level10_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level10_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level11",
+            "dataType": "string",
+            "sourceColumn": "CC_Level11",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_Level11_Name",
+            "dataType": "string",
+            "sourceColumn": "CC_Level11_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CE_Node",
+            "dataType": "string",
+            "sourceColumn": "CE_Node",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level1",
+            "dataType": "string",
+            "sourceColumn": "CE_Level1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level1_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level1_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level2",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level3",
+            "dataType": "string",
+            "sourceColumn": "CE_Level3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level3_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level3_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level4",
+            "dataType": "string",
+            "sourceColumn": "CE_Level4",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level4_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level4_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level5",
+            "dataType": "string",
+            "sourceColumn": "CE_Level5",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level5_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level5_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level6",
+            "dataType": "string",
+            "sourceColumn": "CE_Level6",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level6_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level6_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level7",
+            "dataType": "string",
+            "sourceColumn": "CE_Level7",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level7_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level7_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level8",
+            "dataType": "string",
+            "sourceColumn": "CE_Level8",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level8_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level8_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level9",
+            "dataType": "string",
+            "sourceColumn": "CE_Level9",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level9_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level9_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level10",
+            "dataType": "string",
+            "sourceColumn": "CE_Level10",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level10_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level10_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level11",
+            "dataType": "string",
+            "sourceColumn": "CE_Level11",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level11_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level11_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostCentreElement",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[CostCentreElement].*   FROM [dim].[CostCentreElement] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[CostCentreElement].*   FROM [dim].[CostCentreElement] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "CostCentreElement"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "CostElement",
+        "columns": [
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElement",
+            "dataType": "string",
+            "sourceColumn": "CostElement",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostElementName",
+            "dataType": "string",
+            "sourceColumn": "CostElementName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Node",
+            "dataType": "string",
+            "sourceColumn": "CE_Node",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level1",
+            "dataType": "string",
+            "sourceColumn": "CE_Level1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level1_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level1_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level2",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level3",
+            "dataType": "string",
+            "sourceColumn": "CE_Level3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level3_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level3_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level4",
+            "dataType": "string",
+            "sourceColumn": "CE_Level4",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level4_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level4_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level5",
+            "dataType": "string",
+            "sourceColumn": "CE_Level5",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level5_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level5_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level6",
+            "dataType": "string",
+            "sourceColumn": "CE_Level6",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level6_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level6_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level7",
+            "dataType": "string",
+            "sourceColumn": "CE_Level7",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level7_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level7_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level8",
+            "dataType": "string",
+            "sourceColumn": "CE_Level8",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level8_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level8_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level9",
+            "dataType": "string",
+            "sourceColumn": "CE_Level9",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level9_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level9_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level10",
+            "dataType": "string",
+            "sourceColumn": "CE_Level10",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level10_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level10_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level11",
+            "dataType": "string",
+            "sourceColumn": "CE_Level11",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level11_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level11_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostElement",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[CostElement].*   FROM [dim].[CostElement] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[CostElement].*   FROM [dim].[CostElement] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "CostElement"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "GL_CostElement",
+        "columns": [
+          {
+            "name": "GLCostElementID",
+            "dataType": "int64",
+            "sourceColumn": "GLCostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CE_Level2",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CE_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "CE_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "GL_CostElement",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[GL_CostElement].*   FROM [dim].[GL_CostElement] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[GL_CostElement].*   FROM [dim].[GL_CostElement] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "GL_CostElement"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "GL_Groups",
+        "columns": [
+          {
+            "name": "GLGroupID",
+            "dataType": "int64",
+            "sourceColumn": "GLGroupID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "GroupCode",
+            "dataType": "string",
+            "sourceColumn": "GroupCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "GroupName",
+            "dataType": "string",
+            "sourceColumn": "GroupName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "GL_Group_Name",
+            "dataType": "string",
+            "sourceColumn": "GL_Group_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "GL_Groups",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[GL_Groups].*   FROM [dim].[GL_Groups] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[GL_Groups].*   FROM [dim].[GL_Groups] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "GL_Groups"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "KPI_Selector",
+        "columns": [
+          {
+            "name": "KPI_SelectorID",
+            "dataType": "int64",
+            "sourceColumn": "KPI_SelectorID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "KPICode",
+            "dataType": "string",
+            "sourceColumn": "KPICode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPIName",
+            "dataType": "string",
+            "sourceColumn": "KPIName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KPI_Selector",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[KPI_Selector].*   FROM [dim].[KPI_Selector] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[KPI_Selector].*   FROM [dim].[KPI_Selector] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "KPI_Selector"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "KPI_Tree_Selector",
+        "columns": [
+          {
+            "name": "KPI_Tree_SelectorID",
+            "dataType": "int64",
+            "sourceColumn": "KPI_Tree_SelectorID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "KPI_Level1",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPI_Level1_Name",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level1_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPI_Level2",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPI_Level2_Name",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level2_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPI_Level3",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPI_Level3_Name",
+            "dataType": "string",
+            "sourceColumn": "KPI_Level3_Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KPI_Tree_Selector",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[KPI_Tree_Selector].*   FROM [dim].[KPI_Tree_Selector] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[KPI_Tree_Selector].*   FROM [dim].[KPI_Tree_Selector] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "KPI_Tree_Selector"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "KPIMaster",
+        "columns": [
+          {
+            "name": "KPIMasterID",
+            "dataType": "int64",
+            "sourceColumn": "KPIMasterID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "KPIMasterType",
+            "dataType": "string",
+            "sourceColumn": "KPIMasterType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPIMasterName",
+            "dataType": "string",
+            "sourceColumn": "KPIMasterName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPIMasterSortSequence",
+            "dataType": "int64",
+            "sourceColumn": "KPIMasterSortSequence",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "TableName",
+            "dataType": "string",
+            "sourceColumn": "TableName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ColumnName",
+            "dataType": "string",
+            "sourceColumn": "ColumnName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CustomName",
+            "dataType": "string",
+            "sourceColumn": "CustomName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CustomCode",
+            "dataType": "string",
+            "sourceColumn": "CustomCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CustomSortSequence",
+            "dataType": "int64",
+            "sourceColumn": "CustomSortSequence",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "HasCalculation",
+            "dataType": "int64",
+            "sourceColumn": "HasCalculation",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Formula",
+            "dataType": "string",
+            "sourceColumn": "Formula",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Factor",
+            "dataType": "double",
+            "sourceColumn": "Factor",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "KPILevel1",
+            "dataType": "string",
+            "sourceColumn": "KPILevel1",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPILevel2",
+            "dataType": "string",
+            "sourceColumn": "KPILevel2",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPILevel3",
+            "dataType": "string",
+            "sourceColumn": "KPILevel3",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPILevel4",
+            "dataType": "string",
+            "sourceColumn": "KPILevel4",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "KPILevel5",
+            "dataType": "string",
+            "sourceColumn": "KPILevel5",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "KPIMaster",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[KPIMaster].*   FROM [dim].[KPIMaster] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[KPIMaster].*   FROM [dim].[KPIMaster] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "KPIMaster"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "Scenario",
+        "columns": [
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "sourceColumn": "Scenario",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ScenarioDisplay",
+            "dataType": "string",
+            "sourceColumn": "ScenarioDisplay",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ScenarioCode",
+            "dataType": "string",
+            "sourceColumn": "ScenarioCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ScenarioShort",
+            "dataType": "string",
+            "sourceColumn": "ScenarioShort",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ScenarioAbbr",
+            "dataType": "string",
+            "sourceColumn": "ScenarioAbbr",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Scenario",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Scenario].*   FROM [dim].[Scenario] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Scenario].*   FROM [dim].[Scenario] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Scenario"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "UnitOfMeasure",
+        "columns": [
+          {
+            "name": "UnitOfMeasureID",
+            "dataType": "int64",
+            "sourceColumn": "UnitOfMeasureID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "UnitOfMeasureCode",
+            "dataType": "string",
+            "sourceColumn": "UnitOfMeasureCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "UnitOfMeasure",
+            "dataType": "string",
+            "sourceColumn": "UnitOfMeasure",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "UnitOfMeasure",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[UnitOfMeasure].*   FROM [dim].[UnitOfMeasure] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[UnitOfMeasure].*   FROM [dim].[UnitOfMeasure] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "UnitOfMeasure"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "ConsumptionTran",
+        "columns": [
+          {
+            "name": "ConsumptionTranID",
+            "dataType": "int64",
+            "sourceColumn": "ConsumptionTranID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Name",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentNumber",
+            "dataType": "string",
+            "sourceColumn": "DocumentNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DocumentDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "PostingDate",
+            "dataType": "dateTime",
+            "sourceColumn": "PostingDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "PurchasingDocumentNumber",
+            "dataType": "string",
+            "sourceColumn": "PurchasingDocumentNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ControllingArea",
+            "dataType": "string",
+            "sourceColumn": "ControllingArea",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CurrencyID",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "UnitOfMeasureID",
+            "dataType": "int64",
+            "sourceColumn": "UnitOfMeasureID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "PostedUnitOfMeasureID",
+            "dataType": "int64",
+            "sourceColumn": "PostedUnitOfMeasureID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ConsumableItemID",
+            "dataType": "int64",
+            "sourceColumn": "ConsumableItemID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "MaterialNumber",
+            "dataType": "string",
+            "sourceColumn": "MaterialNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "double",
+            "sourceColumn": "Quantity",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "MartLoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MartLoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "MartUpdateDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MartUpdateDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ConsumptionTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[ConsumptionTran].*   FROM [fact].[ConsumptionTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ConsumableActual",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(ConsumptionTran[Amount]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "ConsumableActualQty",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(ConsumptionTran[Quantity]), Scenario[Scenario] = \"Actual\")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[ConsumptionTran].*   FROM [fact].[ConsumptionTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "ConsumptionTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      },
+      {
+        "name": "CostTran",
+        "columns": [
+          {
+            "name": "CostTranID",
+            "dataType": "int64",
+            "sourceColumn": "CostTranID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DocumentID",
+            "dataType": "int64",
+            "sourceColumn": "DocumentID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DocumentNumber",
+            "dataType": "string",
+            "sourceColumn": "DocumentNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ObjectNumber",
+            "dataType": "string",
+            "sourceColumn": "ObjectNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DocumentDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "UnitOfMeasureID",
+            "dataType": "int64",
+            "sourceColumn": "UnitOfMeasureID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CurrencyID",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Narration",
+            "dataType": "string",
+            "sourceColumn": "Narration",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "double",
+            "sourceColumn": "Quantity",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CostTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[CostTran].*   FROM [fact].[CostTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ActualCost",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(CostTran[Amount]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "ActualCostQuantity",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(CostTran[Quantity]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "BudgetCost",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(CostTran[Amount]), Scenario[Scenario] = \"Budget\")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[CostTran].*   FROM [fact].[CostTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "CostTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      },
+      {
+        "name": "DistributionTran",
+        "columns": [
+          {
+            "name": "DistributionTranID",
+            "dataType": "int64",
+            "sourceColumn": "DistributionTranID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Name",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentNumber",
+            "dataType": "string",
+            "sourceColumn": "DocumentNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DocumentDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "PostingDate",
+            "dataType": "dateTime",
+            "sourceColumn": "PostingDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ObjectNumber",
+            "dataType": "string",
+            "sourceColumn": "ObjectNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ControllingArea",
+            "dataType": "string",
+            "sourceColumn": "ControllingArea",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CurrencyID",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "double",
+            "sourceColumn": "Quantity",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "MartLoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MartLoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "MartUpdateDate",
+            "dataType": "dateTime",
+            "sourceColumn": "MartUpdateDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DistributionTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[DistributionTran].*   FROM [fact].[DistributionTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "DistributionActual",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(DistributionTran[Amount]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "DistributionActualQty",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(DistributionTran[Quantity]), Scenario[Scenario] = \"Actual\")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[DistributionTran].*   FROM [fact].[DistributionTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DistributionTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      },
+      {
+        "name": "DocumentTran",
+        "columns": [
+          {
+            "name": "DocumentID",
+            "dataType": "int64",
+            "sourceColumn": "DocumentID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DocumentNumber",
+            "dataType": "string",
+            "sourceColumn": "DocumentNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DocumentDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DocumentDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "Client",
+            "dataType": "string",
+            "sourceColumn": "Client",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ControllingArea",
+            "dataType": "string",
+            "sourceColumn": "ControllingArea",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LedgerNumber",
+            "dataType": "string",
+            "sourceColumn": "LedgerNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FunctionalArea",
+            "dataType": "string",
+            "sourceColumn": "FunctionalArea",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ValueTypeCode",
+            "dataType": "string",
+            "sourceColumn": "ValueTypeCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "TranDetVersion",
+            "dataType": "string",
+            "sourceColumn": "TranDetVersion",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BusinessTransaction",
+            "dataType": "string",
+            "sourceColumn": "BusinessTransaction",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ValueTypeReporting",
+            "dataType": "string",
+            "sourceColumn": "ValueTypeReporting",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "MeasureTypeReporting",
+            "dataType": "string",
+            "sourceColumn": "MeasureTypeReporting",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ValueTypeDetailReporting",
+            "dataType": "string",
+            "sourceColumn": "ValueTypeDetailReporting",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "StatisticsID",
+            "dataType": "string",
+            "sourceColumn": "StatisticsID",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ValuationView",
+            "dataType": "string",
+            "sourceColumn": "ValuationView",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DebitCredit",
+            "dataType": "string",
+            "sourceColumn": "DebitCredit",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DebitType",
+            "dataType": "string",
+            "sourceColumn": "DebitType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Fund",
+            "dataType": "string",
+            "sourceColumn": "Fund",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Grant",
+            "dataType": "string",
+            "sourceColumn": "Grant",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BudgetPeriod",
+            "dataType": "string",
+            "sourceColumn": "BudgetPeriod",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "PeriodBlock",
+            "dataType": "int64",
+            "sourceColumn": "PeriodBlock",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "GLAccount",
+            "dataType": "string",
+            "sourceColumn": "GLAccount",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "ProcessingDate",
+            "dataType": "string",
+            "sourceColumn": "ProcessingDate",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "SystemDate",
+            "dataType": "string",
+            "sourceColumn": "SystemDate",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DocumentTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[DocumentTran].*   FROM [fact].[DocumentTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[DocumentTran].*   FROM [fact].[DocumentTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DocumentTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      },
+      {
+        "name": "Currency",
+        "columns": [
+          {
+            "name": "CurrencyID",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CurrencyCode",
+            "dataType": "string",
+            "sourceColumn": "CurrencyCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CurrencyDescription",
+            "dataType": "string",
+            "sourceColumn": "CurrencyDescription",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CurrencySymbol",
+            "dataType": "string",
+            "sourceColumn": "CurrencySymbol",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Currency",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Currency].*   FROM [dim].[Currency] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Currency].*   FROM [dim].[Currency] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Currency"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "Department",
+        "columns": [
+          {
+            "name": "DepartmentID",
+            "dataType": "int64",
+            "sourceColumn": "DepartmentID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "DepartmentCode",
+            "dataType": "string",
+            "sourceColumn": "DepartmentCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DepartmentName",
+            "dataType": "string",
+            "sourceColumn": "DepartmentName",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Department",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [dim].[Department].*   FROM [dim].[Department] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [dim].[Department].*   FROM [dim].[Department] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Department"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "dim"
+          }
+        ]
+      },
+      {
+        "name": "ForecastTran",
+        "columns": [
+          {
+            "name": "ForecastTranID",
+            "dataType": "int64",
+            "sourceColumn": "ForecastTranID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "Version",
+            "dataType": "string",
+            "sourceColumn": "Version",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "int64",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CurrencyID",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "ForecastDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ForecastDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ForecastNumber",
+            "dataType": "int64",
+            "sourceColumn": "ForecastNumber",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "Amount",
+            "dataType": "double",
+            "sourceColumn": "Amount",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Type",
+            "dataType": "string",
+            "sourceColumn": "Type",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Load_date",
+            "dataType": "dateTime",
+            "sourceColumn": "Load_date",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ForecastTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[ForecastTran].*   FROM [fact].[ForecastTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ForecastAmount",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(ForecastTran[Amount]), Scenario[Scenario] = \"Forecast\")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[ForecastTran].*   FROM [fact].[ForecastTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "ForecastTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      },
+      {
+        "name": "DieselTran",
+        "columns": [
+          {
+            "name": "DieselTranID",
+            "dataType": "int64",
+            "sourceColumn": "DieselTranID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "TransactionID",
+            "dataType": "int64",
+            "sourceColumn": "TransactionID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyID",
+            "dataType": "int64",
+            "sourceColumn": "CompanyID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CompanyCode",
+            "dataType": "string",
+            "sourceColumn": "CompanyCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Company",
+            "dataType": "string",
+            "sourceColumn": "Company",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BusinessUnitID",
+            "dataType": "int64",
+            "sourceColumn": "BusinessUnitID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "BusinessUnitCode",
+            "dataType": "string",
+            "sourceColumn": "BusinessUnitCode",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "BusinessUnit",
+            "dataType": "string",
+            "sourceColumn": "BusinessUnit",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DieselTranDate",
+            "dataType": "dateTime",
+            "sourceColumn": "DieselTranDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "TransactionStartDatetime",
+            "dataType": "dateTime",
+            "sourceColumn": "TransactionStartDatetime",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "TransactionEndDatetime",
+            "dataType": "dateTime",
+            "sourceColumn": "TransactionEndDatetime",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "YearTxt",
+            "dataType": "string",
+            "sourceColumn": "YearTxt",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "Month",
+            "sourceProviderType": "Integer"
+          },
+          {
+            "name": "MonthTxt",
+            "dataType": "string",
+            "sourceColumn": "MonthTxt",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CC_CE_ID",
+            "dataType": "string",
+            "sourceColumn": "CC_CE_ID",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostCentre",
+            "dataType": "string",
+            "sourceColumn": "CostCentre",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "CostElement",
+            "dataType": "string",
+            "sourceColumn": "CostElement",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "AssetFleetOwner",
+            "dataType": "string",
+            "sourceColumn": "AssetFleetOwner",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "FleetOwnerType",
+            "dataType": "string",
+            "sourceColumn": "FleetOwnerType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "AssetType",
+            "dataType": "string",
+            "sourceColumn": "AssetType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "AssetDescription",
+            "dataType": "string",
+            "sourceColumn": "AssetDescription",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "AssetTag",
+            "dataType": "string",
+            "sourceColumn": "AssetTag",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Location",
+            "dataType": "string",
+            "sourceColumn": "Location",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "AssetFunction",
+            "dataType": "string",
+            "sourceColumn": "AssetFunction",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "RegistrationNumber",
+            "dataType": "string",
+            "sourceColumn": "RegistrationNumber",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Manufacturer",
+            "dataType": "string",
+            "sourceColumn": "Manufacturer",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Controller",
+            "dataType": "string",
+            "sourceColumn": "Controller",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Model",
+            "dataType": "string",
+            "sourceColumn": "Model",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "UnitOfMeasureID",
+            "dataType": "string",
+            "sourceColumn": "UnitOfMeasureID",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "UnitOfMeasure",
+            "dataType": "string",
+            "sourceColumn": "UnitOfMeasure",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "Operator",
+            "dataType": "string",
+            "sourceColumn": "Operator",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "PersonnelType",
+            "dataType": "string",
+            "sourceColumn": "PersonnelType",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "UserTag",
+            "dataType": "string",
+            "sourceColumn": "UserTag",
+            "sourceProviderType": "WChar"
+          },
+          {
+            "name": "DieselPrice(R)",
+            "dataType": "double",
+            "sourceColumn": "DieselPrice(R)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "StartOdometer",
+            "dataType": "double",
+            "sourceColumn": "StartOdometer",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "EndOdometer",
+            "dataType": "double",
+            "sourceColumn": "EndOdometer",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "KilometersTravelled",
+            "dataType": "double",
+            "sourceColumn": "KilometersTravelled",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "HoursOperated",
+            "dataType": "double",
+            "sourceColumn": "HoursOperated",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "ReceiptVolume",
+            "dataType": "double",
+            "sourceColumn": "ReceiptVolume",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "DispenseVolume",
+            "dataType": "double",
+            "sourceColumn": "DispenseVolume",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "FillingVolume",
+            "dataType": "double",
+            "sourceColumn": "FillingVolume",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "DieselBurnRatePerKm(l/km)",
+            "dataType": "double",
+            "sourceColumn": "DieselBurnRatePerKm(l/km)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "FuelEfficiency(km/l)",
+            "dataType": "double",
+            "sourceColumn": "FuelEfficiency(km/l)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "DieselBurnRate(L/hr)",
+            "dataType": "double",
+            "sourceColumn": "DieselBurnRate(L/hr)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "FuelEfficiency(hr/L)",
+            "dataType": "double",
+            "sourceColumn": "FuelEfficiency(hr/L)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Total(R)",
+            "dataType": "double",
+            "sourceColumn": "Total(R)",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "Litres",
+            "dataType": "double",
+            "sourceColumn": "Litres",
+            "sourceProviderType": "Numeric"
+          },
+          {
+            "name": "LoadDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LoadDate",
+            "formatString": "General Date",
+            "sourceProviderType": "DBTimeStamp"
+          },
+          {
+            "name": "ScenarioID",
+            "dataType": "int64",
+            "sourceColumn": "ScenarioID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostCentreID",
+            "dataType": "int64",
+            "sourceColumn": "CostCentreID",
+            "sourceProviderType": "BigInt"
+          },
+          {
+            "name": "CostElementID",
+            "dataType": "int64",
+            "sourceColumn": "CostElementID",
+            "sourceProviderType": "BigInt"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DieselTran",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": " \t\t\t\tSELECT [fact].[DieselTran].*   FROM [fact].[DieselTran] ",
+              "dataSource": "JHBQDDV02"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "ActualLitres",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(DieselTran[Litres]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "DieselActual",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(DieselTran[Total(R)]), Scenario[Scenario] = \"Actual\")"
+            ]
+          },
+          {
+            "name": "KmTravelDieselActual",
+            "expression": [
+              "",
+              "",
+              "    CALCULATE(SUM(DieselTran[KilometersTravelled]), Scenario[Scenario] = \"Actual\")"
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": " \t\t\t\tSELECT [fact].[DieselTran].*   FROM [fact].[DieselTran] "
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "DieselTran"
+          },
+          {
+            "name": "_TM_ExtProp_DbSchemaName",
+            "value": "fact"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "e1ff2cd9-a1af-4ea7-af1d-94f615eb2d23",
+        "fromTable": "CostTran",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "8beb57ec-7f3c-40d8-96b1-0b28acf37793",
+        "fromTable": "CostTran",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "0a1b3f9a-a63e-4a9e-a7b6-2e04f079d592",
+        "fromTable": "CostTran",
+        "fromColumn": "DocumentDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "cc2d9147-ee15-48ec-8576-6f6dddff1539",
+        "fromTable": "CostCentreElement",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "d2e1d6f9-c7f3-4fab-a883-635dfa281a57",
+        "fromTable": "CostCentreElement",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "d8a0fff2-0bd9-407b-b877-ff3ed25b8dac",
+        "fromTable": "CostTran",
+        "fromColumn": "BusinessUnitID",
+        "toTable": "BusinessUnit",
+        "toColumn": "BusinessUnitID"
+      },
+      {
+        "name": "0472cfdf-5d07-4676-98c6-81bb698ddf2b",
+        "fromTable": "Allocation",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "09b24d16-fb6c-47ab-83aa-4161e57ff21d",
+        "fromTable": "Allocation",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "7f78fb12-0dfb-448e-8452-24f54c9ae878",
+        "fromTable": "CostTran",
+        "fromColumn": "CompanyID",
+        "toTable": "Company",
+        "toColumn": "CompanyID"
+      },
+      {
+        "name": "41dc5c02-abf5-469d-8305-ea8f4ce5506d",
+        "fromTable": "ConsumableItemCE",
+        "fromColumn": "ConsumableItemID",
+        "toTable": "ConsumableItem",
+        "toColumn": "ConsumableItemID"
+      },
+      {
+        "name": "7924ba4f-9d37-45d6-ae10-fe605617b0a2",
+        "fromCardinality": "one",
+        "fromTable": "CostElement",
+        "fromColumn": "CostElementID",
+        "toTable": "GL_CostElement",
+        "toColumn": "CostElementID",
+        "crossFilteringBehavior": "bothDirections"
+      },
+      {
+        "name": "e9992bde-7f07-41c4-8139-2ba23f4bd13a",
+        "fromTable": "ConsumableItemCE",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "5f2e11b1-7cc6-4910-98de-39e0c5293fd5",
+        "fromTable": "CostTran",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      },
+      {
+        "name": "c95ef938-5dc0-4db8-9f74-002d2fe5caae",
+        "fromTable": "CostTran",
+        "fromColumn": "DocumentID",
+        "toTable": "DocumentTran",
+        "toColumn": "DocumentID"
+      },
+      {
+        "name": "0f134e84-8387-4f3e-8e4e-8794e0907fb7",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "DocumentDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "78f8b03f-1825-4be8-a9c6-624c64b16abc",
+        "fromTable": "DistributionTran",
+        "fromColumn": "DocumentDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "73c982b1-5978-41f4-8211-f98e3aa937e2",
+        "fromTable": "DocumentTran",
+        "fromColumn": "DocumentDate",
+        "toTable": "Calendar",
+        "toColumn": "Date",
+        "isActive": false
+      },
+      {
+        "name": "19456ad0-0df0-4043-a4c1-75359003578c",
+        "fromTable": "DistributionTran",
+        "fromColumn": "CompanyID",
+        "toTable": "Company",
+        "toColumn": "CompanyID"
+      },
+      {
+        "name": "4d2d2bfc-94a3-4f50-89d0-1c56829dbc7c",
+        "fromTable": "DistributionTran",
+        "fromColumn": "BusinessUnitID",
+        "toTable": "BusinessUnit",
+        "toColumn": "BusinessUnitID"
+      },
+      {
+        "name": "1e636357-7e49-4498-b0de-db7f88eb3c75",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "UnitOfMeasureID",
+        "toTable": "UnitOfMeasure",
+        "toColumn": "UnitOfMeasureID"
+      },
+      {
+        "name": "3bebec52-ccda-412f-8a6c-b56c824b78ce",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "CompanyID",
+        "toTable": "Company",
+        "toColumn": "CompanyID"
+      },
+      {
+        "name": "80dd8b51-c149-4c25-88e1-7acff99c9367",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "BusinessUnitID",
+        "toTable": "BusinessUnit",
+        "toColumn": "BusinessUnitID"
+      },
+      {
+        "name": "163e930d-d6a3-4a06-8aa5-85cbdcd0b31f",
+        "fromTable": "DistributionTran",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "b32f8fbc-b8a9-480f-9539-8aa4ddcdd7aa",
+        "fromTable": "DistributionTran",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "deea6487-5af1-4eb0-b448-27bbd31d2049",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      },
+      {
+        "name": "5f1b16c4-b98f-4154-86d9-111ebbbe1905",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "ConsumableItemID",
+        "toTable": "ConsumableItem",
+        "toColumn": "ConsumableItemID"
+      },
+      {
+        "name": "0de86c13-b866-45d6-9d84-b3c8dc305e75",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "e616cde4-3c93-48a1-8b21-3ba236ebd1b7",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "bcff93d7-cdfd-4abc-9d1c-ab043409b336",
+        "fromTable": "DistributionTran",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      },
+      {
+        "name": "8860f7da-b584-486b-a1fc-71080245733e",
+        "fromTable": "ForecastTran",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "c3712a54-1f5d-4822-b872-5c9d04373bec",
+        "fromTable": "ForecastTran",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "6c7df1a4-ac61-4001-add7-4d7627666e0d",
+        "fromTable": "ForecastTran",
+        "fromColumn": "CurrencyID",
+        "toTable": "Currency",
+        "toColumn": "CurrencyID"
+      },
+      {
+        "name": "1a7bd61f-b1a0-46ed-a448-14281194709e",
+        "fromTable": "ForecastTran",
+        "fromColumn": "BusinessUnitID",
+        "toTable": "BusinessUnit",
+        "toColumn": "BusinessUnitID"
+      },
+      {
+        "name": "e3839988-8a23-4c51-842c-e8318e3e5fc8",
+        "fromTable": "ForecastTran",
+        "fromColumn": "CompanyID",
+        "toTable": "Company",
+        "toColumn": "CompanyID"
+      },
+      {
+        "name": "d865e6d7-eb9d-4916-a451-f6f74b3294e4",
+        "fromTable": "DistributionTran",
+        "fromColumn": "CurrencyID",
+        "toTable": "Currency",
+        "toColumn": "CurrencyID"
+      },
+      {
+        "name": "03a1885a-dab2-42aa-8349-2a359c25c9e1",
+        "fromTable": "ConsumptionTran",
+        "fromColumn": "DepartmentID",
+        "toTable": "Department",
+        "toColumn": "DepartmentID"
+      },
+      {
+        "name": "dce0e086-512b-48f4-aa99-092d7816f255",
+        "fromTable": "ForecastTran",
+        "fromColumn": "ForecastDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "558fe726-a5b5-426b-932f-4f5641828429",
+        "fromTable": "CostTran",
+        "fromColumn": "CurrencyID",
+        "toTable": "Currency",
+        "toColumn": "CurrencyID"
+      },
+      {
+        "name": "d1b5eba4-ce95-439b-8881-dcbef3c0b966",
+        "fromTable": "ForecastTran",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      },
+      {
+        "name": "92281610-20dc-4af9-be22-5ead3b3c4713",
+        "fromTable": "CostTran",
+        "fromColumn": "UnitOfMeasureID",
+        "toTable": "UnitOfMeasure",
+        "toColumn": "UnitOfMeasureID"
+      },
+      {
+        "name": "a127fa04-6648-40f1-be22-3dcf0967a4c2",
+        "fromTable": "DieselTran",
+        "fromColumn": "UnitOfMeasureID",
+        "toTable": "UnitOfMeasure",
+        "toColumn": "UnitOfMeasureID"
+      },
+      {
+        "name": "da0eb24b-e46c-4ace-89f8-2974f7d78b92",
+        "fromTable": "DieselTran",
+        "fromColumn": "ScenarioID",
+        "toTable": "Scenario",
+        "toColumn": "ScenarioID"
+      },
+      {
+        "name": "0c402805-e954-4d2b-b2ae-317e6b25bb3b",
+        "fromTable": "DieselTran",
+        "fromColumn": "CostElementID",
+        "toTable": "CostElement",
+        "toColumn": "CostElementID"
+      },
+      {
+        "name": "48f234bc-e33c-44a6-8627-c41888ad384b",
+        "fromTable": "DieselTran",
+        "fromColumn": "CostCentreID",
+        "toTable": "CostCentre",
+        "toColumn": "CostCentreID"
+      },
+      {
+        "name": "baccd13f-ff5d-4a3d-bce1-e3c2fbb94efe",
+        "fromTable": "DieselTran",
+        "fromColumn": "DieselTranDate",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "9e7ccd21-c6a4-49f0-9037-970a7f1424fe",
+        "fromTable": "DieselTran",
+        "fromColumn": "CompanyID",
+        "toTable": "Company",
+        "toColumn": "CompanyID"
+      },
+      {
+        "name": "ec3499ec-5f36-4369-8508-cd448bc9ef2c",
+        "fromTable": "DieselTran",
+        "fromColumn": "BusinessUnitID",
+        "toTable": "BusinessUnit",
+        "toColumn": "BusinessUnitID"
+      },
+      {
+        "name": "d1fa2f37-770c-41ab-9dca-dc865bed5f15",
+        "fromTable": "CostElement",
+        "fromColumn": "CE_Level2_Name",
+        "toTable": "GL_Groups",
+        "toColumn": "GroupName"
+      },
+      {
+        "name": "44f3b44b-d2d1-47b3-9b5c-3431b05ccb2f",
+        "fromTable": "GL_CostElement",
+        "fromColumn": "CE_Level2_Name",
+        "toTable": "GL_Groups",
+        "toColumn": "GL_Group_Name",
+        "isActive": false
+      },
+      {
+        "name": "6621ec1f-6475-4b42-9572-1852e5b26c9c",
+        "fromTable": "BusinessUnit",
+        "fromColumn": "CompanyCode",
+        "toTable": "Company",
+        "toColumn": "CompanyCode",
+        "isActive": false
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "400"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
