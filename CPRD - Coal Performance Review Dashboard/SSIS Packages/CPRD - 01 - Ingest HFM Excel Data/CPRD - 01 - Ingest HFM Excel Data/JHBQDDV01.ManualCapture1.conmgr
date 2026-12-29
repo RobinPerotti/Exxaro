@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="JHBQDDV01.ManualCapture1"
+  DTS:DTSID="{F3FD0F9A-CAF3-45DF-BCA0-E49244E62125}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=JHBQDDV01;Initial Catalog=ManualCapture;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-CPRD - HFM Excel Monthly Ingestion-{F3FD0F9A-CAF3-45DF-BCA0-E49244E62125}JHBQDDV01.ManualCapture1;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
