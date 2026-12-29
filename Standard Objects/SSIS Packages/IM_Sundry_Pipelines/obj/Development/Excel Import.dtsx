@@ -1,0 +1,2138 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/16/2026 10:19:24 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:Description="SSIS Package Description"
+  DTS:DTSID="{0BE558B4-F652-4C53-98DA-840F037E55DF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="CoalPerformance"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{3E422C60-017A-4C5B-91E2-8FEBD6C1D52C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{05CD1D95-DC7C-4EC4-9E19-0B8BABE1ECD5}"
+      DTS:ObjectName="DestinationConnectionOLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=ELB-NB41354;Initial Catalog=ManualCapture;Provider=SQLOLEDB;Integrated Security=SSPI;Auto Translate=false;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionExcel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{1B8A63AD-2C94-4085-98C5-3EA131EA4DD4}"
+      DTS:ObjectName="SourceConnectionExcel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard data December 2024 (incl FC12) values.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task 1"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{4632994F-338C-418A-998E-79CDD2C9842B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task 1"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task 1\Data Conversion 0 - 0"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion 0 - 0"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Inputs[Data Conversion Input].Columns[RowNumber]"
+                      cachedDataType="r8"
+                      cachedName="RowNumber"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[RowNumber]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Data Flow Task 1\Data Conversion 0 - 0.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[RowNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="IgnoreFailure"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[RowNumber]"
+                      name="RowNumber"
+                      truncationRowDisposition="IgnoreFailure">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[RowNumber]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Data Flow Task 1\Data Conversion 0 - 0.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task 1\Destination - CPDRawData"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - CPDRawData"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CPDRawData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 1\Destination - CPDRawData.Connections[OleDbConnection]"
+                  connectionManagerID="{B907A7E3-3684-4780-B607-2E0667559CF6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.ManualCapture]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Header]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Header"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Header]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Header]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI_Sub]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI_Sub2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub2"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub2]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub2]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI_Sub3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub3"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub3]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub3]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI_Sub4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub4"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub4]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub4]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[KPI_Sub5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub5"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub5]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub5]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Year]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Scenario]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Scenario"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Scenario]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Scenario]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[ScenarioSub]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ScenarioSub"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ScenarioSub]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[ScenarioSub]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[SheetDetail]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SheetDetail"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnA]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[SheetDetail]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[January]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="January"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnB]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[January]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[February]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="February"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnC]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[February]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[March]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="March"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnD]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[March]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[April]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="April"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnE]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[April]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[May]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="May"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnF]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[May]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[June]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="June"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnG]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[June]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[July]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="July"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnH]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[July]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[August]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="August"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnI]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[August]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[September]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="September"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnJ]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[September]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[October]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="October"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnK]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[October]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[November]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="November"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnL]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[November]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[December]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="December"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnM]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[December]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[RowNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="RowNumber"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnN]"
+                      lineageId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Output].Columns[RowNumber]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Q1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q1"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnO]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q1]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Q2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q2"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnP]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q2]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Q3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q3"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnQ]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q3]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Q4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q4"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnR]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q4]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[1to6]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="1to6"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnS]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[1to6]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[7to12]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="7to12"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnT]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[7to12]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[YTD Current Month]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="YTD Current Month"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnU]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[YTD Current Month]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Full Year]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Full Year"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnV]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Full Year]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[W]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="W"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnW]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[W]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[F34]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F34"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnX]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[F34]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[X]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="X"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnY]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[X]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Y]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Y"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnZ]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Y]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[Z]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Z"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAA]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Z]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AA]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AA"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAB]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AA]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AB]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AB"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAC]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AB]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AC]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AC"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAD]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AC]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AD]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AD"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAE]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AD]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AE"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAF]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AE]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AF]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AF"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAG]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AF]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AG]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AG"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAH]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AG]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AH]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AH"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAI]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AH]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AI]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AI"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAJ]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AI]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AJ]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AJ"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAK]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AJ]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AK]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AK"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAL]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AK]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AL]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AL"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[SourceFile]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AL]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AM]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AM"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[SourceURL]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AM]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].Columns[AN]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AN"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Worksheet]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AN]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[CPDRawDataID]"
+                      dataType="i4"
+                      name="CPDRawDataID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      name="Header" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub3" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub5" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      name="Scenario" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      name="ScenarioSub" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnA" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnB" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnC" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnD" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnF" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnG" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnH" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnI" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnJ" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnK" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnL" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnM" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnN" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnO]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnO" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnP]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnP" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnQ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnQ" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnR]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnR" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnS]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnS" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnT]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnT" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnU]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnU" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnV]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnV" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnW]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnW" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnX]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnX" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnY]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnY" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnZ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnZ" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAA" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAB" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAC" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAD" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAF" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAG" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAH" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAI" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAJ" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAK" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAL" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAM" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[ColumnAN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAN" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[SourceFile]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceFile" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[SourceURL]"
+                      dataType="wstr"
+                      length="1000"
+                      name="SourceURL" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[Worksheet]"
+                      dataType="wstr"
+                      length="100"
+                      name="Worksheet" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[TemplateCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="TemplateCode" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 1\Destination - CPDRawData.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Destination - CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Destination - CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Destination - CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task 1\Source - Actual$"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Source - Actual$"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Actual$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 1\Source - Actual$.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionExcel]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionExcel]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Header]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Header]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Header]"
+                      name="Header"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI]"
+                      name="KPI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub]"
+                      name="KPI_Sub"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub2]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub2]"
+                      name="KPI_Sub2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub3]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub3]"
+                      name="KPI_Sub3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub4]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub4]"
+                      name="KPI_Sub4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub5]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[KPI_Sub5]"
+                      name="KPI_Sub5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Year]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Scenario]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Scenario]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Scenario]"
+                      name="Scenario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[ScenarioSub]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[ScenarioSub]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[ScenarioSub]"
+                      name="ScenarioSub"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[SheetDetail]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[SheetDetail]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[SheetDetail]"
+                      name="SheetDetail"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[January]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[January]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[January]"
+                      name="January"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[February]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[February]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[February]"
+                      name="February"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[March]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[March]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[March]"
+                      name="March"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[April]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[April]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[April]"
+                      name="April"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[May]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[May]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[May]"
+                      name="May"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[June]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[June]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[June]"
+                      name="June"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[July]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[July]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[July]"
+                      name="July"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[August]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[August]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[August]"
+                      name="August"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[September]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[September]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[September]"
+                      name="September"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[October]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[October]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[October]"
+                      name="October"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[November]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[November]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[November]"
+                      name="November"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[December]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[December]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[December]"
+                      name="December"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[RowNumber]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[RowNumber]"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[RowNumber]"
+                      name="RowNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q1]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q1]"
+                      name="Q1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q2]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q2]"
+                      name="Q2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q3]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q3]"
+                      name="Q3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q4]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Q4]"
+                      name="Q4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[1to6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[1to6]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[1to6]"
+                      name="1to6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[7to12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[7to12]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[7to12]"
+                      name="7to12"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[YTD Current Month]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[YTD Current Month]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[YTD Current Month]"
+                      name="YTD Current Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Full Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Full Year]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Full Year]"
+                      name="Full Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[W]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[W]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[W]"
+                      name="W"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[F34]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[F34]"
+                      name="F34"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[X]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[X]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[X]"
+                      name="X"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Y]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Y]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Y]"
+                      name="Y"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Z]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Z]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[Z]"
+                      name="Z"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AA]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AA]"
+                      name="AA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AB]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AB]"
+                      name="AB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AC]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AC]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AC]"
+                      name="AC"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AD]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AD]"
+                      name="AD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AE]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AE]"
+                      name="AE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AF]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AF]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AF]"
+                      name="AF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AG]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AG]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AG]"
+                      name="AG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AH]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AH]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AH]"
+                      name="AH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AI]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AI]"
+                      name="AI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AJ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AJ]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AJ]"
+                      name="AJ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AK]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AK]"
+                      name="AK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AL]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AL]"
+                      name="AL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AM]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AM]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AM]"
+                      name="AM"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AN]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].Columns[AN]"
+                      name="AN"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      name="Header" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub3" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub5" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      name="Scenario" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      name="ScenarioSub" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[SheetDetail]"
+                      dataType="wstr"
+                      length="255"
+                      name="SheetDetail" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[January]"
+                      dataType="wstr"
+                      length="255"
+                      name="January" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[February]"
+                      dataType="wstr"
+                      length="255"
+                      name="February" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[March]"
+                      dataType="wstr"
+                      length="255"
+                      name="March" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[April]"
+                      dataType="wstr"
+                      length="255"
+                      name="April" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[May]"
+                      dataType="wstr"
+                      length="255"
+                      name="May" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[June]"
+                      dataType="wstr"
+                      length="255"
+                      name="June" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[July]"
+                      dataType="wstr"
+                      length="255"
+                      name="July" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[August]"
+                      dataType="wstr"
+                      length="255"
+                      name="August" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[September]"
+                      dataType="wstr"
+                      length="255"
+                      name="September" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[October]"
+                      dataType="wstr"
+                      length="255"
+                      name="October" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[November]"
+                      dataType="wstr"
+                      length="255"
+                      name="November" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[December]"
+                      dataType="wstr"
+                      length="255"
+                      name="December" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[RowNumber]"
+                      dataType="r8"
+                      name="RowNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q1" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q3" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Q4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[1to6]"
+                      dataType="wstr"
+                      length="255"
+                      name="1to6" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[7to12]"
+                      dataType="wstr"
+                      length="255"
+                      name="7to12" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[YTD Current Month]"
+                      dataType="wstr"
+                      length="255"
+                      name="YTD Current Month" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Full Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Full Year" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[W]"
+                      dataType="wstr"
+                      length="255"
+                      name="W" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      name="F34" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[X]"
+                      dataType="wstr"
+                      length="255"
+                      name="X" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Y]"
+                      dataType="wstr"
+                      length="255"
+                      name="Y" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[Z]"
+                      dataType="wstr"
+                      length="255"
+                      name="Z" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AA]"
+                      dataType="wstr"
+                      length="255"
+                      name="AA" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AB]"
+                      dataType="wstr"
+                      length="255"
+                      name="AB" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AC]"
+                      dataType="wstr"
+                      length="255"
+                      name="AC" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AD]"
+                      dataType="wstr"
+                      length="255"
+                      name="AD" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AE]"
+                      dataType="wstr"
+                      length="255"
+                      name="AE" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AF]"
+                      dataType="wstr"
+                      length="255"
+                      name="AF" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AG]"
+                      dataType="wstr"
+                      length="255"
+                      name="AG" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AH]"
+                      dataType="wstr"
+                      length="255"
+                      name="AH" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AI]"
+                      dataType="wstr"
+                      length="255"
+                      name="AI" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="AJ" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AK]"
+                      dataType="wstr"
+                      length="255"
+                      name="AK" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AL]"
+                      dataType="wstr"
+                      length="255"
+                      name="AL" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AM]"
+                      dataType="wstr"
+                      length="255"
+                      name="AM" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output].ExternalColumns[AN]"
+                      dataType="wstr"
+                      length="255"
+                      name="AN" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Header]"
+                      name="Header" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI]"
+                      name="KPI" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub]"
+                      name="KPI_Sub" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub2]"
+                      name="KPI_Sub2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub3]"
+                      name="KPI_Sub3" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub4]"
+                      name="KPI_Sub4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[KPI_Sub5]"
+                      name="KPI_Sub5" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Scenario]"
+                      name="Scenario" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ScenarioSub]"
+                      name="ScenarioSub" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[SheetDetail]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[SheetDetail]"
+                      name="SheetDetail" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[January]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[January]"
+                      name="January" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[February]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[February]"
+                      name="February" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[March]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[March]"
+                      name="March" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[April]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[April]"
+                      name="April" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[May]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[May]"
+                      name="May" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[June]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[June]"
+                      name="June" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[July]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[July]"
+                      name="July" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[August]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[August]"
+                      name="August" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[September]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[September]"
+                      name="September" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[October]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[October]"
+                      name="October" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[November]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[November]"
+                      name="November" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[December]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[December]"
+                      name="December" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[RowNumber]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[RowNumber]"
+                      name="RowNumber" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q1]"
+                      name="Q1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q2]"
+                      name="Q2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q3]"
+                      name="Q3" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Q4]"
+                      name="Q4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[1to6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[1to6]"
+                      name="1to6" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[7to12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[7to12]"
+                      name="7to12" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[YTD Current Month]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[YTD Current Month]"
+                      name="YTD Current Month" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Full Year]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Full Year]"
+                      name="Full Year" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[W]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[W]"
+                      name="W" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[F34]"
+                      name="F34" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[X]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[X]"
+                      name="X" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Y]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Y]"
+                      name="Y" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Z]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[Z]"
+                      name="Z" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AA]"
+                      name="AA" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AB]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AB]"
+                      name="AB" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AC]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AC]"
+                      name="AC" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AD]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AD]"
+                      name="AD" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AE]"
+                      name="AE" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AF]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AF]"
+                      name="AF" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AG]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AG]"
+                      name="AG" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AH]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AH]"
+                      name="AH" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AI]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AI]"
+                      name="AI" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AJ]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AJ]"
+                      name="AJ" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AK]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AK]"
+                      name="AK" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AL]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AL]"
+                      name="AL" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AM]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AM]"
+                      name="AM" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AN]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[AN]"
+                      name="AN" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task 1.Paths[Data Conversion Output]"
+              endId="Package\Data Flow Task 1\Destination - CPDRawData.Inputs[Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Data Flow Task 1\Data Conversion 0 - 0.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Data Flow Task 1.Paths[Excel Source Output]"
+              endId="Package\Data Flow Task 1\Data Conversion 0 - 0.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\Data Flow Task 1\Source - Actual$.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="160,41.6"
+          Id="Package\Data Flow Task 1"
+          TopLeft="5.5,5.49999999999995" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task 1">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="203.2,41.6"
+          Id="Package\Data Flow Task 1\Destination - CPDRawData"
+          TopLeft="5.50000000000003,208.7" />
+        <NodeLayout
+          Size="156,41.6"
+          Id="Package\Data Flow Task 1\Source - Actual$"
+          TopLeft="29.1,5.49999999999995" />
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\Data Flow Task 1\Data Conversion 0 - 0"
+          TopLeft="16.7,106.335294106922" />
+        <EdgeLayout
+          Id="Package\Data Flow Task 1.Paths[Excel Source Output]"
+          TopLeft="107.1,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.2352941069223"
+              Start="0,0"
+              End="0,51.7352941069223">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.7352941069223" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task 1.Paths[Data Conversion Output]"
+          TopLeft="107.1,147.935294106922">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.7647058930776"
+              Start="0,0"
+              End="0,53.2647058930776">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.2647058930776" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task 1\Destination - CPDRawData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

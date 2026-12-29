@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1"
+  DTS:DTSID="{46BC1C56-6286-45E7-812E-E898E234EFEC}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Provider=SQLNCLI11.1;Persist Security Info=True;Application Name=SSIS-RDM_COST-{46BC1C56-6286-45E7-812E-E898E234EFEC}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAACBO+ifySkUOCe2099ssrZgAAAAACAAAAAAAQZgAAAAEAACAAAAAvIpkhwZNULzQZuAoY/lylrDFGUd11P43nQ9ehh3YbcgAAAAAOgAAAAAIAACAAAACLdG29Hqxj71lXFpoqiwfhRyRgWXeGaPua0FjPI5MV0oAAAACBBzma6RFuIjlgVrNN2AV8QqWBmBNab1fw0iPgv8/iyr71udFwDVR672EUsw0iPviBLSQsFkPfR4Y/bmUXUbQzLcFAZyznmlp6Zn0qiVmZfr80JmCCEZ5d3LZ7EmVcdzZBhhh7WliWlquvbrZlSh1SWXUhTW2RDU+aPx5xFr6tSUAAAADZO/n5iLlus481hrN1TJi3K9c9xQrYqpq/ydvVvMI/ck3P+yPl7GZUJ4ZzhJESLnKFjGLY38xrcxg13e1OXtQS</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

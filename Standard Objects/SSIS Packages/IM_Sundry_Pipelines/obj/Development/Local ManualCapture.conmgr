@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ELB-NB41354.ManualCapture"
+  DTS:DTSID="{B907A7E3-3684-4780-B607-2E0667559CF6}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=ELB-NB41354;Initial Catalog=ManualCapture;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-RDM_COST-{B907A7E3-3684-4780-B607-2E0667559CF6}ELB-NB41354.ManualCapture;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
