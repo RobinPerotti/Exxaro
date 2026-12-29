@@ -1,0 +1,25 @@
+set ansi_nulls on
+go
+
+set quoted_identifier on
+go
+
+create table [dim].[Allocation](
+	[AllocationID]			bigint IDENTITY(1,1) primary key,
+	[Allocation]			nvarchar(50)		null,
+	[CC_CE_ID]				nvarchar(120)		null,
+	[CostCenter]			nvarchar(50)		null,
+	[CostElement]			nvarchar(50)		null,
+	[FixVar]				nvarchar(50)		null,
+	[FixVarDescription]		nvarchar(50)		null,
+	[LoadDate]				datetime			default getdate(),
+) on [PRIMARY]
+go
+
+create unique index idx_allocation_unique_allocationid 
+on [dim].[Allocation] ([AllocationID])
+
+create index idx_allocation_cc_ce_id
+on [dim].[Allocation] ([CC_CE_ID])
+
+
