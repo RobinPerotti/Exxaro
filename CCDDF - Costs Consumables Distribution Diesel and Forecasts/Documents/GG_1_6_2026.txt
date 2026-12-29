@@ -1,0 +1,599 @@
+  1SIP                          Cost Centers: Actual/Plan/Variance								
+  Date:                         18.12.2026								
+  Requested by:                 20140714								
+  Controlling Area              IM01          Exxaro Resources Ltd.								
+  Fiscal Year                   2026								
+  From Period                     1								
+  To Period                       6								
+  Plan Version                  0								
+  Cost Center Group             GGR_GG01      Grootegeluk Coal								
+  Cost Element Group            TABLE600      OPERATIONAL COST								
+								
+Cost Elements	 Act. Costs 	 Plan Costs 	 Var.(Abs.) 	 Var.(%) 	 Actual Qty 	 Plan Qty 	 Var.(Abs.) 	 Var.(%) 
+430000  Salaries - base wages	 836 350 491.35 	 876 147 507.15 	-39 797 015.80 	-4.54 	 -   	 -   	 -   	 -   
+430100  Rand Mutual ER	 4 532 334.64 	 4 314 833.04 	 217 501.60 	 5.04 	 -   	 -   	 -   	 -   
+430101  Medical ER	 69 207 981.40 	 67 740 839.34 	 1 467 142.06 	 2.17 	 -   	 -   	 -   	 -   
+430102  Prov fund ER	 103 342 030.97 	 97 806 837.75 	 5 535 193.22 	 5.66 	 -   	 -   	 -   	 -   
+430103  UIF ER	 4 167 239.56 	 4 493 974.98 	-326 735.42 	-7.27 	 -   	 -   	 -   	 -   
+430104  Company Contribution - Pers accident	 -   	 11 486.46 	-11 486.46 	-100.00 	 -   	 -   	 -   	 -   
+430200  Allowances - Other	 143 338 749.57 	 85 685 389.81 	 57 653 359.76 	 67.28 	 -   	 -   	 -   	 -   
+430201  Allowances - Shift	 25 049 144.27 	 24 499 167.20 	 549 977.07 	 2.24 	 -   	 -   	 -   	 -   
+430202  Allowances - Acting	 9 235 413.37 	 -   	 9 235 413.37 	 -   	 -   	 -   	 -   	 -   
+430203  Allowances - Stand By	 8 234 203.92 	 6 638 657.57 	 1 595 546.35 	 24.03 	 -   	 -   	 -   	 -   
+430205  Allow Housing Subsidy	 8 553 180.51 	 -   	 8 553 180.51 	 -   	 -   	 -   	 -   	 -   
+430207  Allowances - Housing	 186 028 532.88 	 185 285 137.56 	 743 395.32 	 0.40 	 -   	 -   	 -   	 -   
+431205  Volunteerism Credits	-41 394.66 	 -   	-41 394.66 	 -   	 -   	 -   	 -   	 -   
+431900  Other wage-related expenses	-102 219.08 	 -   	-102 219.08 	 -   	 -   	 -   	 -   	 -   
+432000  Termination of services	 170 000.00 	 -   	 170 000.00 	 -   	 -   	 -   	 -   	 -   
+433000  Bonus - IS - GIS	 22 345 164.33 	 28 361 034.06 	-6 015 869.73 	-21.21 	 -   	 -   	 -   	 -   
+434000  Leave pay provision	 15 122 266.71 	 25 258 345.29 	-10 136 078.58 	-40.13 	 -   	 -   	 -   	 -   
+435000  Bonus - IS - 13th cheque	 58 714 430.11 	 44 164 238.76 	 14 550 191.35 	 32.95 	 -   	 -   	 -   	 -   
+435010  Bonus - IS - LOS D levels	 17 935 194.59 	 172 509 048.15 	-154 573 853.56 	-89.60 	 -   	 -   	 -   	 -   
+435015  Bonus - IS - LOS C levels	 150 312 409.43 	 -   	 150 312 409.43 	 -   	 -   	 -   	 -   	 -   
+438001  ShareBasedPayments-Deferred Bonus Plan	 375 214.47 	 242 310.48 	 132 903.99 	 54.85 	 -   	 -   	 -   	 -   
+438002  ShareBasedPayments-Long Term Incentive P	 9 051 241.60 	 21 841 248.66 	-12 790 007.06 	-58.56 	 -   	 -   	 -   	 -   
+438020  Share-based payment expense - DBS - equi	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+440300  National Skills Levy	 16 292 327.95 	 14 216 245.14 	 2 076 082.81 	 14.60 	 -   	 -   	 -   	 -   
+430109  Funeral cover - Employer Contributions	 842 419.44 	 -   	 842 419.44 	 -   	 -   	 -   	 -   	 -   
+430110  Medical gap cover - Employer Contributio	 3 169 408.86 	 -   	 3 169 408.86 	 -   	 -   	 -   	 -   	 -   
+LABOUR ORDINARY TIME	 1 692 225 766.19 	 1 659 216 301.40 	 33 009 464.79 	 1.99 	 -   	 -   	 -   	 -   
+431000  Salaries - overtime	 63 654 754.08 	 73 707 933.66 	-10 053 179.58 	-13.64 	 -   	 -   	 -   	 -   
+"OVERTIME, LABOUR"	 63 654 754.08 	 73 707 933.66 	-10 053 179.58 	-13.64 	 -   	 -   	 -   	 -   
+LABOUR COSTS	 1 755 880 520.27 	 1 732 924 235.06 	 22 956 285.21 	 1.32 	 -   	 -   	 -   	 -   
+420201  Depreciation - Plant and equipment found	 27 181 900.73 	 26 269 526.01 	 912 374.72 	 3.47 	 -   	 -   	 -   	 -   
+420211  Depreciation - Buildings and foundations	 20 138 229.00 	 20 163 011.01 	-24 782.01 	-0.12 	 -   	 -   	 -   	 -   
+420221  Depreciation - Buildings and works servi	 108 790 230.26 	 105 661 004.77 	 3 129 225.49 	 2.96 	 -   	 -   	 -   	 -   
+420241  Depreciation - Mineral Rights	 691.61 	 691.61 	 -   	 -   	 -   	 -   	 -   	 -   
+420311  Depreciation - Residential buildings	 15 070 677.48 	 15 075 937.48 	-5 260.00 	-0.03 	 -   	 -   	 -   	 -   
+420511  Depreciation - Reconditionable spares	 61 278 410.74 	 56 272 948.46 	 5 005 462.28 	 8.90 	 -   	 -   	 -   	 -   
+420521  Depreciation - Machinery and equipment	 130 232 220.19 	 223 437 545.02 	-93 205 324.83 	-41.71 	 -   	 -   	 -   	 -   
+420531  Depreciation - Plant	 338 216 734.58 	 267 395 976.93 	 70 820 757.65 	 26.49 	 -   	 -   	 -   	 -   
+420571  Depreciation - Vehicles and transport eq	 238 766 992.90 	 227 036 998.47 	 11 729 994.43 	 5.17 	 -   	 -   	 -   	 -   
+420601  Depreciation - Electronic control equipm	 19 464 957.03 	 18 095 805.41 	 1 369 151.62 	 7.57 	 -   	 -   	 -   	 -   
+420705  Depreciation - Assets under construction	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+422101  Depreciation Intangible Assets	 204 896.88 	 -   	 204 896.88 	 -   	 -   	 -   	 -   	 -   
+Depeciation old assets	 959 345 941.40 	 959 409 445.17 	-63 503.77 	-0.01 	 -   	 -   	 -   	 -   
+DEPRECIATION	 959 345 941.40 	 959 409 445.17 	-63 503.77 	-0.01 	 -   	 -   	 -   	 -   
+406100  Diesel rebate claim	-79 459 568.68 	-75 000 000.00 	-4 459 568.68 	 5.95 	 -   	 -   	 -   	 -   
+406105  Diesel	 679 167 926.22 	 573 312 428.91 	 105 855 497.31 	 18.46 	 27 096 596.26 	 -   	 27 096 596.26 	 -   
+406110  Other petroleum products	 46 004.08 	 110 528.01 	-64 523.93 	-58.38 	 -   	 -   	 -   	 -   
+406111  Petrol - motorcars	 37 746.58 	 183 757.37 	-146 010.79 	-79.46 	 -   	 -   	 -   	 -   
+406112  Lubricant materials oil / grease	 38 478 368.54 	 34 418 164.34 	 4 060 204.20 	 11.80 	 -   	 -   	 -   	 -   
+PETROLEUM PRODUCTS	 638 270 476.74 	 533 024 878.63 	 105 245 598.11 	 19.75 	 27 096 596.26 	 -   	 27 096 596.26 	 -   
+404180  Ground Engaging Tools (Tips	 2 130 125.95 	 2 008 677.09 	 121 448.86 	 6.05 	 -   	 -   	 -   	 -   
+404310  Drilling Equipment (Drilbits)	 3 812 156.57 	 1 736 649.87 	 2 075 506.70 	 119.51 	 -   	 -   	 -   	 -   
+405165  Production drillbits and accessories	 1 269 172.80 	 770 120.05 	 499 052.75 	 64.80 	 -   	 -   	 -   	 -   
+405170  Drilling accessories	 1 015 745.51 	 1 322 130.01 	-306 384.50 	-23.17 	 -   	 -   	 -   	 -   
+419030  Prospecting drilling expenses	 6 636 949.30 	 9 874 631.79 	-3 237 682.49 	-32.79 	 -   	 -   	 -   	 -   
+DRILLING EQUIPMENT	 14 864 150.13 	 15 712 208.81 	-848 058.68 	-5.40 	 -   	 -   	 -   	 -   
+405120  Blasting products	 99 033 575.90 	 108 744 196.98 	-9 710 621.08 	-8.93 	 11 310 651.00 	 -   	 11 310 651.00 	 -   
+405121  Blasting Accessories	 20 589 244.23 	 27 039 867.58 	-6 450 623.35 	-23.86 	 -   	 -   	 -   	 -   
+BLASTING MATERIAL	 119 622 820.13 	 135 784 064.56 	-16 161 244.43 	-11.90 	 11 310 651.00 	 -   	 11 310 651.00 	 -   
+400000  Raw materials consumed 1	 -   	 19 999.98 	-19 999.98 	-100.00 	 -   	 -   	 -   	 -   
+405735  Medicine and vaccination for Ferroland	 7 693.00 	 2 775.84 	 4 917.16 	 177.14 	 -   	 -   	 -   	 -   
+400101  Chemicals Watertreatment	 3 893 528.63 	 2 740 802.38 	 1 152 726.25 	 42.06 	 -   	 -   	 -   	 -   
+400212  Lime	 107 682.77 	 346 411.52 	-238 728.75 	-68.91 	 -   	 -   	 -   	 -   
+400233  Temperature probes	 32 636.50 	 42 478.10 	-9 841.60 	-23.17 	 -   	 -   	 -   	 -   
+400236  Flexible hoses	 4 605 930.69 	 4 928 567.26 	-322 636.57 	-6.55 	 -   	 -   	 -   	 -   
+400238  Sand	 46 774.00 	 40 427.83 	 6 346.17 	 15.70 	 -   	 -   	 -   	 -   
+400600  Purchased Steel	 -   	 9 607.50 	-9 607.50 	-100.00 	 -   	 -   	 -   	 -   
+401010  Cyclones	 7 819 639.83 	 24 807 342.77 	-16 987 702.94 	-68.48 	 -   	 -   	 -   	 -   
+401011  Spirals	 -   	 122 468.28 	-122 468.28 	-100.00 	 -   	 -   	 -   	 -   
+403000  Refractories consumed - General	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+403001  Furnace Refractories - Accessories	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+404025  Belt Filter	 27 900.00 	 363 967.08 	-336 067.08 	-92.33 	 -   	 -   	 -   	 -   
+"404101  Ldv, light truck tyres and acc"	 1 323 030.33 	 2 366 190.55 	-1 043 160.22 	-44.09 	 -   	 -   	 -   	 -   
+"404170  Gauges (Pressure, Flow, Temp.)"	 2 002 879.80 	 3 556 717.24 	-1 553 837.44 	-43.69 	 -   	 -   	 -   	 -   
+404200  Instrumentation - (Multi Testers)	 246 975.36 	 1 187 932.69 	-940 957.33 	-79.21 	 -   	 -   	 -   	 -   
+404210  Instrumentation - (Recorders and Accesso	 -   	 31 053.54 	-31 053.54 	-100.00 	 -   	 -   	 -   	 -   
+404220  Instrumentation - Plc	 1 978 054.61 	 7 611 125.54 	-5 633 070.93 	-74.01 	 -   	 -   	 -   	 -   
+404230  Electrical - Switch gear and accesories	 4 243 070.55 	-3 390 130.86 	 7 633 201.41 	-225.16 	 -   	 -   	 -   	 -   
+404300  Railway Equipment	 20 934 216.80 	 27 473 349.30 	-6 539 132.50 	-23.80 	 -   	 -   	 -   	 -   
+404430  Rubber Products	 1 658 370.51 	 1 820 139.99 	-161 769.48 	-8.89 	 -   	 -   	 -   	 -   
+404460  Shovel host ropes	 -   	 589 222.03 	-589 222.03 	-100.00 	 -   	 -   	 -   	 -   
+405000  Miscellaneous consumables	 2 523 946.51 	 2 057 288.59 	 466 657.92 	 22.68 	 -   	 -   	 -   	 -   
+405002  Magnetite	 64 451 445.47 	 58 039 738.01 	 6 411 707.46 	 11.05 	 45 022.90 	 -   	 45 022.90 	 -   
+"405010  Adhesives, Epoxy's and Resins"	 301 834.00 	 2 543 357.79 	-2 241 523.79 	-88.13 	 -   	 -   	 -   	 -   
+405020  Boards And Signs	 921 250.27 	 1 687 517.86 	-766 267.59 	-45.41 	 -   	 -   	 -   	 -   
+405030  Stationery	 2 447 907.80 	 2 092 347.68 	 355 560.12 	 16.99 	 -   	 -   	 -   	 -   
+405035  Reprographical And Photographical	 670 883.89 	 616 314.46 	 54 569.43 	 8.85 	 -   	 -   	 -   	 -   
+405040  Miscellaneous foodstuffs	 8 250 027.83 	 7 272 572.91 	 977 454.92 	 13.44 	 -   	 -   	 -   	 -   
+405046  Motor Spares	 -   	 3 205.80 	-3 205.80 	-100.00 	 -   	 -   	 -   	 -   
+405060  Welding Consumables (Rods Etc.)	 2 012 535.69 	 4 264 723.34 	-2 252 187.65 	-52.81 	 -   	 -   	 -   	 -   
+405100  Purchasing packaging material	 2 446 254.58 	 1 157 090.76 	 1 289 163.82 	 111.41 	 -   	 -   	 -   	 -   
+405140  Limestone Dust	-223 322.07 	 -   	-223 322.07 	 -   	 -   	 -   	 -   	 -   
+405172  Machine tools	 -   	 6 406.62 	-6 406.62 	-100.00 	 -   	 -   	 -   	 -   
+405173  Welding equipment	 1 248 678.65 	 1 964 841.89 	-716 163.24 	-36.45 	 -   	 -   	 -   	 -   
+405175  Furniture and office equipment	 460 358.81 	 4 486 239.84 	-4 025 881.03 	-89.74 	 -   	 -   	 -   	 -   
+405176  Furniture (Housing units)	 89 472.60 	 457 800.00 	-368 327.40 	-80.46 	 -   	 -   	 -   	 -   
+405177  Passenger Vehicles & Motorcycles	 -   	 11 932.02 	-11 932.02 	-100.00 	 -   	 -   	 -   	 -   
+405178  Tools and equipment	 -   	 755.58 	-755.58 	-100.00 	 -   	 -   	 -   	 -   
+405179  Computer equipment and software	 1 789 516.66 	 3 379 826.06 	-1 590 309.40 	-47.05 	 -   	 -   	 -   	 -   
+405180  Light Delivery Vehicles	 260 213.32 	 789 314.40 	-529 101.08 	-67.03 	 -   	 -   	 -   	 -   
+405181  Fire Fighting Equipment	 478 495.05 	 2 120 393.92 	-1 641 898.87 	-77.43 	 -   	 -   	 -   	 -   
+405182  Household Appliances (Fridge)	 271 032.26 	 1 140 092.71 	-869 060.45 	-76.23 	 -   	 -   	 -   	 -   
+405183  Laboratory Equipment & Chemicals	 1 629 921.87 	 8 637 830.87 	-7 007 909.00 	-81.13 	 -   	 -   	 -   	 -   
+405190  Cutlery And Crockery	 70 324.51 	 168 868.17 	-98 543.66 	-58.36 	 -   	 -   	 -   	 -   
+405200  Protective Clothing	 -   	 2 452.26 	-2 452.26 	-100.00 	 -   	 -   	 -   	 -   
+405208  Wear plates + liners	 1 022 636.81 	 3 363 012.84 	-2 340 376.03 	-69.59 	 -   	 -   	 -   	 -   
+405210  Liners Ceramic	 4 343 526.20 	 9 030 873.97 	-4 687 347.77 	-51.90 	 -   	 -   	 -   	 -   
+405211  Manganese crusher liners and concaves	 -   	 345 470.80 	-345 470.80 	-100.00 	 -   	 -   	 -   	 -   
+405220  Metals -  (Non- Ferrous)	 90 365.00 	 16 942.22 	 73 422.78 	 433.37 	 -   	 -   	 -   	 -   
+405262  Chemicals	 35 603 724.54 	 40 005 976.95 	-4 402 252.41 	-11.00 	 -   	 -   	 -   	 -   
+405264  Flocculant	 5 535 807.99 	 6 514 369.40 	-978 561.41 	-15.02 	 -   	 -   	 -   	 -   
+405266  Abrasives	 537 521.48 	 558 643.97 	-21 122.49 	-3.78 	 -   	 -   	 -   	 -   
+405267  Blades- saws & cutter	 -   	 77 081.95 	-77 081.95 	-100.00 	 -   	 -   	 -   	 -   
+405268  Consumable tools	 -   	 308.22 	-308.22 	-100.00 	 -   	 -   	 -   	 -   
+405269  Tool steel - Steel Products	 -   	 450.60 	-450.60 	-100.00 	 -   	 -   	 -   	 -   
+405277  Packing /Wrapping material	 -   	 11 979.12 	-11 979.12 	-100.00 	 -   	 -   	 -   	 -   
+405278  Timber	 238 912.25 	 239 217.80 	-305.55 	-0.13 	 -   	 -   	 -   	 -   
+405279  Packing - Special (Part No.)	 4 736 724.78 	 3 104 146.36 	 1 632 578.42 	 52.59 	 -   	 -   	 -   	 -   
+405281  Paint & thinners	 2 606 489.11 	 1 670 928.40 	 935 560.71 	 55.99 	 -   	 -   	 -   	 -   
+405284  Electronic spares purchased	 854 402.04 	 8 860 441.98 	-8 006 039.94 	-90.36 	 -   	 -   	 -   	 -   
+405291  Building material	 919 646.78 	 2 756 331.12 	-1 836 684.34 	-66.64 	 -   	 -   	 -   	 -   
+405293  Medical Supplies	 1 352 483.97 	 1 588 914.14 	-236 430.17 	-14.88 	 -   	 -   	 -   	 -   
+405300  Publications	 533.10 	 30 871.64 	-30 338.54 	-98.27 	 -   	 -   	 -   	 -   
+"405310  Fasteners (Bolts, Nuts, Rivets, Screws,"	 5 616 367.38 	 3 940 505.02 	 1 675 862.36 	 42.53 	 -   	 -   	 -   	 -   
+"405315  Fasteners, Special (Part Number)"	 9 203 236.53 	 4 815 940.94 	 4 387 295.59 	 91.10 	 -   	 -   	 -   	 -   
+405320  Pipes And Accessories (Hdpe)	 2 577 876.84 	 5 016 127.72 	-2 438 250.88 	-48.61 	 -   	 -   	 -   	 -   
+405321  Pipes And Fittings (Steel) 50mm And Bigg	 5 135 252.53 	 6 960 171.75 	-1 824 919.22 	-26.22 	 -   	 -   	 -   	 -   
+"405323  Pipes, Tubing And Fittings, Domestic"	 -   	 38 048.77 	-38 048.77 	-100.00 	 -   	 -   	 -   	 -   
+405330  Steel Products (General)	 25 762 379.30 	 17 589 608.93 	 8 172 770.37 	 46.46 	 -   	 -   	 -   	 -   
+405331  Steel Profile (Products) (Cut To Size)	 1 420 126.74 	 3 644 066.38 	-2 223 939.64 	-61.03 	 -   	 -   	 -   	 -   
+405332  Steel Alloy	 2 038 794.89 	 2 577 093.29 	-538 298.40 	-20.89 	 -   	 -   	 -   	 -   
+405340  Strapping And Wrapping Material And Bags	 7 832.98 	 22 632.67 	-14 799.69 	-65.39 	 -   	 -   	 -   	 -   
+405360  Cleaning Agents and Materials Domestic	 1 278 810.96 	 1 337 848.61 	-59 037.65 	-4.41 	 -   	 -   	 -   	 -   
+405370  Cleaning Agents and Materials Industria	 12 919 379.84 	 16 244 935.35 	-3 325 555.51 	-20.47 	 -   	 -   	 -   	 -   
+405380  Safety Equipment And Clothing	 17 699 470.82 	 15 898 976.88 	 1 800 493.94 	 11.32 	 -   	 -   	 -   	 -   
+405390  Hardware	 6 644 336.64 	 9 010 160.90 	-2 365 824.26 	-26.26 	 -   	 -   	 -   	 -   
+405700  Feeds (Hay) FERROLAND	 32 155.26 	 16 272.24 	 15 883.02 	 97.61 	 -   	 -   	 -   	 -   
+405740  Veterinary Services FERROLAND	 -   	 11 419.32 	-11 419.32 	-100.00 	 -   	 -   	 -   	 -   
+407000  Settlement assets under construction CO	 3 668 013.97 	 -   	 3 668 013.97 	 -   	 -   	 -   	 -   	 -   
+408020  Additional Cost Other	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+415110  Electrical	 -   	 3 023.40 	-3 023.40 	-100.00 	 -   	 -   	 -   	 -   
+415111  Electrical - Cables and Conductors	 6 657 600.23 	 10 829 344.35 	-4 171 744.12 	-38.52 	 -   	 -   	 -   	 -   
+415112  Electrical - Consumables	 77 602 161.26 	 47 823 549.65 	 29 778 611.61 	 62.27 	 -   	 -   	 -   	 -   
+415113  Electrical - Contactors	 4 254 683.78 	 7 022 861.77 	-2 768 177.99 	-39.42 	 -   	 -   	 -   	 -   
+415114  Electrical - Fuses	 278 063.46 	 1 802 391.49 	-1 524 328.03 	-84.57 	 -   	 -   	 -   	 -   
+415115  Electrical - Lamps And Lighting Accessor	 10 319 940.93 	 7 366 792.80 	 2 953 148.13 	 40.09 	 -   	 -   	 -   	 -   
+415120  Instrumentation	 464 255.20 	 1 148 576.93 	-684 321.73 	-59.58 	 -   	 -   	 -   	 -   
+416401  Industrial Gasses Bottles	 944 148.14 	 525 740.94 	 418 407.20 	 79.58 	 -   	 -   	 -   	 -   
+420811  Depreciation -  LVA Tools and equipment	 21 681 595.59 	 13 932 156.78 	 7 749 438.81 	 55.62 	 -   	 -   	 -   	 -   
+420821  Depreciation -  LVA EDP equipment	 7 963 761.55 	 6 016 158.60 	 1 947 602.95 	 32.37 	 -   	 -   	 -   	 -   
+420831  Depreciation -  LVA Furniture	 5 656 893.08 	 3 926 335.08 	 1 730 558.00 	 44.08 	 -   	 -   	 -   	 -   
+420841  Depreciation -  LVA Motor vehicles	 1 707 237.03 	 1 361 551.68 	 345 685.35 	 25.39 	 -   	 -   	 -   	 -   
+471510  Airconditioner (Vehicles)	 318 363.95 	 5 159 983.11 	-4 841 619.16 	-93.83 	 -   	 -   	 -   	 -   
+471520  Air Conditioner (Wall Mount)	 243 155.59 	 2 299 192.70 	-2 056 037.11 	-89.42 	 -   	 -   	 -   	 -   
+471530  Communication (Instruments And Accessori	 38 747 030.83 	 25 334 979.68 	 13 412 051.15 	 52.94 	 -   	 -   	 -   	 -   
+471640  Lifting And Hoisting Equipment (Slings	 1 870.00 	 150 303.13 	-148 433.13 	-98.76 	 -   	 -   	 -   	 -   
+471710  Tools Industrial (Bending Machines	 4 963 795.68 	 1 846 287.60 	 3 117 508.08 	 168.85 	 -   	 -   	 -   	 -   
+"471720  Tools Power (Drills, Angle Grinders, San"	 516 479.22 	 980 390.26 	-463 911.04 	-47.32 	 -   	 -   	 -   	 -   
+"471730  Tools, Hand (Files, Spanners, Hammers)"	 1 578 298.04 	 4 409 954.64 	-2 831 656.60 	-64.21 	 -   	 -   	 -   	 -   
+471740  Transformers	 2 481 857.81 	 10 026 876.92 	-7 545 019.11 	-75.25 	 -   	 -   	 -   	 -   
+"471770  Welding (Macchines, Torches, Pipes, Etc)"	 3 355 420.51 	 1 958 902.09 	 1 396 518.42 	 71.29 	 -   	 -   	 -   	 -   
+"471790  Tools, Pneumatic And Hydraulic"	 5 123 655.93 	 2 348 480.24 	 2 775 175.69 	 118.17 	 -   	 -   	 -   	 -   
+474020  Meal vouchers	 92 901.09 	 170 369.12 	-77 468.03 	-45.47 	 -   	 -   	 -   	 -   
+485040  Write down consumables/spares	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+485090  Losses - inventory variance	 2 414 075.65 	 197 207.00 	 2 216 868.65 	 1 124.13 	 -   	 -   	 -   	 -   
+486015  Software new licences (Once off)	 -   	 33 226.22 	-33 226.22 	-100.00 	 -   	 -   	 -   	 -   
+486205  Computer Equipment Purchases	 3 291 278.02 	 12 565 617.32 	-9 274 339.30 	-73.81 	 -   	 -   	 -   	 -   
+490152  Sale of Store Products	 -   	 13 351.02 	-13 351.02 	-100.00 	 -   	 -   	 -   	 -   
+MISCELLANEOUS CONSUMABLES	 491 534 492.38 	 512 124 734.87 	-20 590 242.49 	-4.02 	 45 022.90 	 -   	 45 022.90 	 -   
+CONSUMABLES	 1 264 291 939.38 	 1 196 645 886.87 	 67 646 052.51 	 5.65 	 38 452 270.16 	 -   	 38 452 270.16 	 -   
+416100  Electricity (fixed portion) - Purchased	 117 090 773.04 	 55 950 699.33 	 61 140 073.71 	 109.27 	 -   	 -   	 -   	 -   
+416200  Electricity (variable portion) - Purchas	 110 013 078.45 	 92 654 613.53 	 17 358 464.92 	 18.73 	 96 459 698.00 	 -   	 96 459 698.00 	 -   
+416210  Electricity (variable portion) - Standar	 63 533 503.47 	 127 042 610.40 	-63 509 106.93 	-49.99 	 41 760 948.00 	 -   	 41 760 948.00 	 -   
+416220  Electricity (variable portion) - Peak ra	 64 423 786.79 	 140 001 901.68 	-75 578 114.89 	-53.98 	 22 722 298.00 	 -   	 22 722 298.00 	 -   
+416230  Electricity - Other	-2 384 091.47 	-52 036 387.48 	 49 652 296.01 	-95.42 	 -   	 -   	 -   	 -   
+416260  Inter-group Electricity (Variable)	 48 197 191.03 	 40 896 355.80 	 7 300 835.23 	 17.85 	 -   	 -   	 -   	 -   
+ENERGY COSTS	 400 874 241.31 	 404 509 793.26 	-3 635 551.95 	-0.90 	 160 942 944.00 	 -   	 160 942 944.00 	 -   
+484930  Capitalisation Employee cost	-11 481 130.77 	-11 366 675.96 	-114 454.81 	 1.01 	 -   	 -   	 -   	 -   
+484932  Capitalisation Contractors	-12 748 647.65 	-58 830 470.51 	 46 081 822.86 	-78.33 	 -   	 -   	 -   	 -   
+484933  Capitalisation Consumables	-3 331 830.85 	-3 011 869.14 	-319 961.71 	 10.62 	 -   	 -   	 -   	 -   
+484934  Capitalisation Maintenance	-10 627 371.11 	-11 972 613.33 	 1 345 242.22 	-11.24 	 -   	 -   	 -   	 -   
+484935  Capitalisation Drilling	-882 782.05 	-6 144 363.80 	 5 261 581.75 	-85.63 	 -   	 -   	 -   	 -   
+484936  Capitalisation Blasting	-2 965 893.78 	-5 727 699.34 	 2 761 805.56 	-48.22 	 -   	 -   	 -   	 -   
+484937  Capitalisation Petroleum	-17 616 134.08 	-25 169 523.90 	 7 553 389.82 	-30.01 	 -   	 -   	 -   	 -   
+484938  Capitalisation Energy	-706 513.97 	-1 774 043.77 	 1 067 529.80 	-60.17 	 -   	 -   	 -   	 -   
+484939  Capitalisation Equipment hire	-1 733 531.52 	 -   	-1 733 531.52 	 -   	 -   	 -   	 -   	 -   
+484944  Capitalisation General cost	-1 206 895.08 	-887 984.21 	-318 910.87 	 35.91 	 -   	 -   	 -   	 -   
+484945  Capitalisation Depr Amort	-6 959 871.80 	-7 726 939.85 	 767 068.05 	-9.93 	 -   	 -   	 -   	 -   
+General_capitalised	-70 260 602.66 	-132 612 183.81 	 62 351 581.15 	-47.02 	 -   	 -   	 -   	 -   
+405258  Argon gas	 936.56 	 17 581.70 	-16 645.14 	-94.67 	 -   	 -   	 -   	 -   
+416300  Water purchased  - Domestic	 5 163 005.91 	 3 372 743.76 	 1 790 262.15 	 53.08 	 -   	 -   	 -   	 -   
+416350  Water purchased  - Industrial	 26 472 621.07 	 29 867 702.26 	-3 395 081.19 	-11.37 	 -   	 -   	 -   	 -   
+416400  Industrial gasses - Purchased	 1 528 402.09 	 685 259.85 	 843 142.24 	 123.04 	 -   	 -   	 -   	 -   
+416500  Nitrogen - High purity	 -   	 636.48 	-636.48 	-100.00 	 -   	 -   	 -   	 -   
+416530  Oxygen	 117 873.48 	 257 348.43 	-139 474.95 	-54.20 	 -   	 -   	 -   	 -   
+416535  Acetylene & Oxygen	 170 527.04 	 192 992.46 	-22 465.42 	-11.64 	 -   	 -   	 -   	 -   
+417020  Hire of labour - General/Cleaners	 40 291 064.73 	 20 913 437.00 	 19 377 627.73 	 92.66 	 -   	 -   	 -   	 -   
+417030  Hire of labour - Artisans	 15 367 006.72 	 10 372 582.75 	 4 994 423.97 	 48.15 	 -   	 -   	 -   	 -   
+417040  Hire of labour and equipment	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+417055  Hire of Labour Guards	 17 141 966.20 	 21 818 113.80 	-4 676 147.60 	-21.43 	 -   	 -   	 -   	 -   
+417060  Hire of gas bottles	 698 292.50 	 3 200 519.34 	-2 502 226.84 	-78.18 	 -   	 -   	 -   	 -   
+417070  Hire of equipment	 43 918 044.15 	 34 699 375.62 	 9 218 668.53 	 26.57 	 -   	 -   	 -   	 -   
+417080  Hire of cranes	 1 872 500.00 	 7 510.44 	 1 864 989.56 	 24 831.96 	 -   	 -   	 -   	 -   
+417095  Office Cleaning Services	 17 864 314.61 	 10 748 301.72 	 7 116 012.89 	 66.21 	 -   	 -   	 -   	 -   
+417200  Conveyor - Services (Splicing And Laggin	 10 026 385.93 	 12 658 005.21 	-2 631 619.28 	-20.79 	 -   	 -   	 -   	 -   
+417210  Services - Civil And Electrical (Project	 -   	 1 629 090.90 	-1 629 090.90 	-100.00 	 -   	 -   	 -   	 -   
+418010  Air freight	 -   	 52 342.68 	-52 342.68 	-100.00 	 -   	 -   	 -   	 -   
+418015  Hire of Road Transport	 40 312 584.93 	 34 336 172.38 	 5 976 412.55 	 17.41 	 -   	 -   	 -   	 -   
+418017  Road Transport	 -   	 12 874.98 	-12 874.98 	-100.00 	 -   	 -   	 -   	 -   
+419010  Hire of guard services	 7 917 409.74 	 5 917 228.02 	 2 000 181.72 	 33.80 	 -   	 -   	 -   	 -   
+419020  Design and preparation of drawings	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+419070  Monitoring services	 2 895 701.21 	 8 902 317.26 	-6 006 616.05 	-67.47 	 -   	 -   	 -   	 -   
+419100  Weighbridge costs	 512 402.80 	 2 010 295.18 	-1 497 892.38 	-74.51 	 -   	 -   	 -   	 -   
+441010  In-service training - outside firms	 10 752 871.94 	 7 195 900.44 	 3 556 971.50 	 49.43 	 -   	 -   	 -   	 -   
+441020  Courses and seminars	 7 475 840.35 	 5 683 476.77 	 1 792 363.58 	 31.54 	 -   	 -   	 -   	 -   
+441022  Team Building	 620 893.74 	 3 724 444.80 	-3 103 551.06 	-83.33 	 -   	 -   	 -   	 -   
+441030  Congresses	 130 434.78 	 321 877.84 	-191 443.06 	-59.48 	 -   	 -   	 -   	 -   
+441040  Bursary cost allocated	 1 934 893.53 	 2 640 000.00 	-705 106.47 	-26.71 	 -   	 -   	 -   	 -   
+441050  Management development	 -   	 442 097.28 	-442 097.28 	-100.00 	 -   	 -   	 -   	 -   
+444000  Medicine	 284 199.05 	 400 381.12 	-116 182.07 	-29.02 	 -   	 -   	 -   	 -   
+444010  Medical and physiotherapy	 10 973 456.80 	 14 419 591.55 	-3 446 134.75 	-23.90 	 -   	 -   	 -   	 -   
+444030  Medical costs workman's compensation	 -   	 392.64 	-392.64 	-100.00 	 -   	 -   	 -   	 -   
+446000  Awards and suggestions	 27 773 572.40 	 27 773 572.40 	 -   	 -   	 -   	 -   	 -   	 -   
+446100  Omega group prize money	 -   	 9 816.18 	-9 816.18 	-100.00 	 -   	 -   	 -   	 -   
+447000  Recruiting expenses	 76 237.92 	 231 596.95 	-155 359.03 	-67.08 	 -   	 -   	 -   	 -   
+448050  Administration expenses	 2 351 904.42 	 1 928 754.69 	 423 149.73 	 21.94 	 -   	 -   	 -   	 -   
+449020  Compensation commissioner	 313 504.00 	 362 732.88 	-49 228.88 	-13.57 	 -   	 -   	 -   	 -   
+449070  School fees and bursaries	 -   	 56 064.30 	-56 064.30 	-100.00 	 -   	 -   	 -   	 -   
+449071  Adult Basic Education and Training (ABET	 -   	 19 633.38 	-19 633.38 	-100.00 	 -   	 -   	 -   	 -   
+451000  Repairs to houses - Long term	 -   	 27 766.44 	-27 766.44 	-100.00 	 -   	 -   	 -   	 -   
+461000  Assessment rates	 5 154 104.55 	 3 583 561.38 	 1 570 543.17 	 43.83 	 -   	 -   	 -   	 -   
+461100  Municipal basic service fees	 2 449 814.84 	 1 706 970.74 	 742 844.10 	 43.52 	 -   	 -   	 -   	 -   
+463000  Insurance	 7 222.53 	 1 607.67 	 5 614.86 	 349.25 	 -   	 -   	 -   	 -   
+463065  Insurance paid to XXInsure	 162 104 256.66 	 162 104 256.66 	 -   	 -   	 -   	 -   	 -   	 -   
+463150  Insurance Other - Sasria riot insurance	 1 969 769.64 	 1 924 647.96 	 45 121.68 	 2.34 	 -   	 -   	 -   	 -   
+466000  Insurance paid to external party	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+470000  Rent paid - Local	-28 055.00 	 -   	-28 055.00 	 -   	 -   	 -   	 -   	 -   
+470040  InterBU Premises Rental Building	-13 976.48 	 -   	-13 976.48 	 -   	 -   	 -   	 -   	 -   
+470050  InterBU Rental (Land) Rehab Contribution	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+470080  InterBU SLC Laboratory	 -   	 18 480.42 	-18 480.42 	-100.00 	 -   	 -   	 -   	 -   
+471010  Audit fees - External	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+471011  Audit fees - Internal (Outsourced)	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+471020  Consultants fees	 7 831 051.96 	 8 833 799.28 	-1 002 747.32 	-11.35 	 -   	 -   	 -   	 -   
+471030  Legal charges	 16 365 753.63 	 5 375 776.64 	 10 989 976.99 	 204.44 	 -   	 -   	 -   	 -   
+471050  Consultants fees - External audit	 20 355.00 	 -   	 20 355.00 	 -   	 -   	 -   	 -   	 -   
+471110  External Audit fees Recoveries	 397 497.10 	 472 944.00 	-75 446.90 	-15.95 	 -   	 -   	 -   	 -   
+471111  Internal Audit fees Recoveries	 1 007 387.40 	 501 417.90 	 505 969.50 	 100.91 	 -   	 -   	 -   	 -   
+471130  Legal charges Recoveries	 1 340 109.32 	 4 145 549.05 	-2 805 439.73 	-67.67 	 -   	 -   	 -   	 -   
+473010  Cellular telephone costs	 296 719.55 	 230 943.26 	 65 776.29 	 28.48 	 -   	 -   	 -   	 -   
+"473020  Telephone calls,rental & telex"	 67 194.75 	 -   	 67 194.75 	 -   	 -   	 -   	 -   	 -   
+473055  Courier services	 1 165 790.47 	 48 338.64 	 1 117 451.83 	 2 311.72 	 -   	 -   	 -   	 -   
+473060  Postages	 134.40 	 1 872.06 	-1 737.66 	-92.82 	 -   	 -   	 -   	 -   
+474000  Overseas visits by officials	 5 152.15 	 91 753.18 	-86 601.03 	-94.38 	 -   	 -   	 -   	 -   
+474010  Travelling	 1 625 645.19 	 983 232.91 	 642 412.28 	 65.34 	 -   	 -   	 -   	 -   
+474011  Travelling Expenses - Medical	 895 101.57 	 1 293 234.74 	-398 133.17 	-30.79 	 -   	 -   	 -   	 -   
+474012  Accommodations - Private	 352.00 	 20 845.60 	-20 493.60 	-98.31 	 -   	 -   	 -   	 -   
+474014  Accommodations - Other	 15 517 239.72 	 6 091 698.23 	 9 425 541.49 	 154.73 	 -   	 -   	 -   	 -   
+474016  Daily Allowances	 147 215.15 	 623 548.36 	-476 333.21 	-76.39 	 -   	 -   	 -   	 -   
+474017  Suitcase Allowances	 -   	 1 319.04 	-1 319.04 	-100.00 	 -   	 -   	 -   	 -   
+474030  Cost repaid private vehicles	 2 142 252.60 	 1 014 262.26 	 1 127 990.34 	 111.21 	 -   	 -   	 -   	 -   
+474040  Motor scheme refunds long trips	 3 724 681.43 	 3 255 302.48 	 469 378.95 	 14.42 	 -   	 -   	 -   	 -   
+475000  Donations	 839 790.91 	 3 195 999.98 	-2 356 209.07 	-73.72 	 -   	 -   	 -   	 -   
+475010  Volunteerism Enterprise Development (ED)	 -   	 3 769.98 	-3 769.98 	-100.00 	 -   	 -   	 -   	 -   
+475011  Volunteerism Socio Economic Development	 41 394.66 	 1 863.00 	 39 531.66 	 2 121.94 	 -   	 -   	 -   	 -   
+476000  Licenses - motor vehicles	 1 325 601.60 	 1 439 759.76 	-114 158.16 	-7.93 	 -   	 -   	 -   	 -   
+476010  Licenses - Other	 92 513.85 	 2 903.88 	 89 609.97 	 3 085.87 	 -   	 -   	 -   	 -   
+476900  Other costs	 200 000.00 	 -   	 200 000.00 	 -   	 -   	 -   	 -   	 -   
+476915  Clothes and accessories	 -   	 9 993.06 	-9 993.06 	-100.00 	 -   	 -   	 -   	 -   
+477000  Advertising	 -   	 4 328.70 	-4 328.70 	-100.00 	 -   	 -   	 -   	 -   
+477010  Image creation - Momento's	 -   	 36 819.22 	-36 819.22 	-100.00 	 -   	 -   	 -   	 -   
+477120  Image creation - Personnel image	 -   	 48 795.30 	-48 795.30 	-100.00 	 -   	 -   	 -   	 -   
+477160  Recognition gifts	 11 876 024.65 	 9 220 516.79 	 2 655 507.86 	 28.80 	 -   	 -   	 -   	 -   
+477320  CA only: Internal Media IN	 216 898.50 	 240 000.00 	-23 101.50 	-9.63 	 -   	 -   	 -   	 -   
+"477360  CA only: Design, print & production IN"	 377 470.00 	 62 445.00 	 315 025.00 	 504.48 	 -   	 -   	 -   	 -   
+477380  CA only: Event management IN	 1 254 355.00 	 745 784.42 	 508 570.58 	 68.19 	 -   	 -   	 -   	 -   
+477400  CA only: Photography & video production	 74 000.00 	 176 666.67 	-102 666.67 	-58.11 	 -   	 -   	 -   	 -   
+477440  CA only: Sponsorships activation IN	 55 249.03 	 -   	 55 249.03 	 -   	 -   	 -   	 -   	 -   
+478020  Losses of Iscor clubs	 2 973 515.13 	 7 500 000.00 	-4 526 484.87 	-60.35 	 -   	 -   	 -   	 -   
+478050  Office cleaning outside firms	 -   	 259.32 	-259.32 	-100.00 	 -   	 -   	 -   	 -   
+478055  Hygiene and Sanitation Services	 1 519 901.00 	 700 513.77 	 819 387.23 	 116.97 	 -   	 -   	 -   	 -   
+478070  Safety research	 466 000.00 	 -   	 466 000.00 	 -   	 -   	 -   	 -   	 -   
+478120  Laundry	 3 557 801.31 	 3 621 888.84 	-64 087.53 	-1.77 	 -   	 -   	 -   	 -   
+478130  Miscellaneous expenses	 1 024.92 	 81 831.60 	-80 806.68 	-98.75 	 -   	 -   	 -   	 -   
+478133  Brokerage fees for share schemes	 255 916.53 	 261 077.88 	-5 161.35 	-1.98 	 -   	 -   	 -   	 -   
+478135  Miscellaneous Transport	 -   	 360.48 	-360.48 	-100.00 	 -   	 -   	 -   	 -   
+478170  Entertainment of Non-Exxaro	 8 200.00 	 10 670.03 	-2 470.03 	-23.15 	 -   	 -   	 -   	 -   
+478180  Surveyor services	 1 997 247.34 	 81 650.00 	 1 915 597.34 	 2 346.11 	 -   	 -   	 -   	 -   
+478190  Storage of documents	 86 304.60 	 156 729.90 	-70 425.30 	-44.93 	 -   	 -   	 -   	 -   
+478210  Garden services	 3 287 705.58 	 4 657 663.56 	-1 369 957.98 	-29.41 	 -   	 -   	 -   	 -   
+478230  General printing	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+478240  Catering expenses	 11 516 773.34 	 11 678 963.38 	-162 190.04 	-1.39 	 -   	 -   	 -   	 -   
+478250  Internal entertainment expense	 5 408 352.51 	 2 646 355.74 	 2 761 996.77 	 104.37 	 -   	 -   	 -   	 -   
+478260  Burial expenses and wreaths	 121 383.19 	 -   	 121 383.19 	 -   	 -   	 -   	 -   	 -   
+478300  Entertainment by/for Exxaro	 -   	 105 576.84 	-105 576.84 	-100.00 	 -   	 -   	 -   	 -   
+478330  Hire of personnel transport	 575 900.00 	 50 813.64 	 525 086.36 	 1 033.36 	 -   	 -   	 -   	 -   
+478340  Hire of office equipment	 -   	 6 736.98 	-6 736.98 	-100.00 	 -   	 -   	 -   	 -   
+478360  Safety incentives	 16 283 466.90 	 4 980 000.00 	 11 303 466.90 	 226.98 	 -   	 -   	 -   	 -   
+478407  Top-up Decomm Rehab Prov	 -   	-544 173.75 	 544 173.75 	-100.00 	 -   	 -   	 -   	 -   
+478409  Top-up Latent and Residual Rehab Prov	 -   	-130 273.42 	 130 273.42 	-100.00 	 -   	 -   	 -   	 -   
+478410  Top-up Restoration Rehab Prov	 -   	-901 290.54 	 901 290.54 	-100.00 	 -   	 -   	 -   	 -   
+478500  Subscriptions to associations	 279 792.51 	 432 312.77 	-152 520.26 	-35.28 	 -   	 -   	 -   	 -   
+478510  Services - Ad Hoc Tests	 2 007 542.76 	 751 188.68 	 1 256 354.08 	 167.25 	 -   	 -   	 -   	 -   
+478570  Pumping Plants (Water Supply) FERROLAND	 -   	-0.48 	 0.48 	-100.00 	 -   	 -   	 -   	 -   
+478640  Fertiliser FERROLAND	 -   	 479.64 	-479.64 	-100.00 	 -   	 -   	 -   	 -   
+478645  Weed Killer & Spray FERROLAND	 137 266.62 	 667 631.61 	-530 364.99 	-79.44 	 -   	 -   	 -   	 -   
+479000  Bank charges	 3 157 522.80 	 5 274 073.85 	-2 116 551.05 	-40.13 	 -   	 -   	 -   	 -   
+480023  Cleaning & Maintaining Dams & Drains Out	 697 437.00 	 -   	 697 437.00 	 -   	 -   	 -   	 -   	 -   
+480024  Hazardous Waste Management	 7 623 275.84 	 12 183 836.82 	-4 560 560.98 	-37.43 	 -   	 -   	 -   	 -   
+490105  Rehab recovery intercompany	 -   	-2 059 683.10 	 2 059 683.10 	-100.00 	 -   	 -   	 -   	 -   
+480026  Non-Hazardous Waste Management	 289 163.84 	 823 790.26 	-534 626.42 	-64.90 	 -   	 -   	 -   	 -   
+480028  General & Domestic Waste	 9 873.75 	 20 000.00 	-10 126.25 	-50.63 	 -   	 -   	 -   	 -   
+480034  Rehab Operating Mines	 15 287.00 	 865 031.76 	-849 744.76 	-98.23 	 -   	 -   	 -   	 -   
+480053  SHEC Initiatives	-2 103 297.25 	 15 450.00 	-2 118 747.25 	-13 713.57 	 -   	 -   	 -   	 -   
+480100  Direct Social Spending	 22 437 575.40 	 36 122 803.98 	-13 685 228.58 	-37.89 	 -   	 -   	 -   	 -   
+480150  HIV / AIDS - Expenses	 -   	 135 187.50 	-135 187.50 	-100.00 	 -   	 -   	 -   	 -   
+481100  Air fares SA	 258 169.38 	 81 854.33 	 176 315.05 	 215.40 	 -   	 -   	 -   	 -   
+482000  Printing of magazines and &brochures	 -   	 7 200.00 	-7 200.00 	-100.00 	 -   	 -   	 -   	 -   
+478391  Restoration top-up Cost	 4 295 899.12 	 -   	 4 295 899.12 	 -   	 -   	 -   	 -   	 -   
+478392  Restoration top-up LoM	 5 372 518.47 	 -   	 5 372 518.47 	 -   	 -   	 -   	 -   	 -   
+478386  Residual top-up Cost	 1 634 216.83 	 -   	 1 634 216.83 	 -   	 -   	 -   	 -   	 -   
+478387  Residual top-up LoM	 708 230.39 	 -   	 708 230.39 	 -   	 -   	 -   	 -   	 -   
+220665  Interest exp-rate chge- LatentAndResidua	 289 017.40 	 -   	 289 017.40 	 -   	 -   	 -   	 -   	 -   
+220655  Interest exp- rate change- Restoration r	 8 638 409.10 	 -   	 8 638 409.10 	 -   	 -   	 -   	 -   	 -   
+486000  Software systems development	 1 665 534.59 	 659 626.08 	 1 005 908.51 	 152.50 	 -   	 -   	 -   	 -   
+486005  Software system maintenance	 6 666 869.08 	 9 750 349.10 	-3 083 480.02 	-31.62 	 -   	 -   	 -   	 -   
+486010  Software systems licence fees (non-SAP)	 54 138 688.66 	 45 791 183.76 	 8 347 504.90 	 18.23 	 -   	 -   	 -   	 -   
+486115  Telephone costs	 291 535.38 	 -   	 291 535.38 	 -   	 -   	 -   	 -   	 -   
+486118  Pabx support	 -   	 304 570.20 	-304 570.20 	-100.00 	 -   	 -   	 -   	 -   
+486120  Fax Server costs	 -   	 307 307.40 	-307 307.40 	-100.00 	 -   	 -   	 -   	 -   
+486130  Internet & E-mail access	 2 133 931.76 	 4 997 916.78 	-2 863 985.02 	-57.30 	 -   	 -   	 -   	 -   
+486135  WAN Operational Costs	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+486136  LAN Operations	 10 855 527.01 	 11 791 546.44 	-936 019.43 	-7.94 	 -   	 -   	 -   	 -   
+486138  Storage Area Network service	 -   	 472 310.89 	-472 310.89 	-100.00 	 -   	 -   	 -   	 -   
+486150  Video Conferencing	 -   	 4 930.02 	-4 930.02 	-100.00 	 -   	 -   	 -   	 -   
+486175  IT Hardware Maintenance	 943 184.68 	 1 894 200.00 	-951 015.32 	-50.21 	 -   	 -   	 -   	 -   
+486210  Computer rental	 -   	 15 721.20 	-15 721.20 	-100.00 	 -   	 -   	 -   	 -   
+486220  Computer related consumables	 1 125 041.31 	 5 406 811.08 	-4 281 769.77 	-79.19 	 -   	 -   	 -   	 -   
+486225  LAN Equipment	 7 039.79 	 1 958 800.32 	-1 951 760.53 	-99.64 	 -   	 -   	 -   	 -   
+486230  Microsoft licences	 -   	 7 400 456.94 	-7 400 456.94 	-100.00 	 -   	 -   	 -   	 -   
+486245  Desktop Support	 2 523 476.10 	 2 706 037.26 	-182 561.16 	-6.75 	 -   	 -   	 -   	 -   
+486250  Disaster Recovery Maintenance	 1 591 299.79 	 1 356 969.96 	 234 329.83 	 17.27 	 -   	 -   	 -   	 -   
+486265  Support on Server	 8 365 787.68 	 88 087.76 	 8 277 699.92 	 9 397.11 	 -   	 -   	 -   	 -   
+486270  Microsoft PC Software	 -   	 10 225 410.30 	-10 225 410.30 	-100.00 	 -   	 -   	 -   	 -   
+486275  Microsoft Server Software	 611 736.00 	 3 767 927.82 	-3 156 191.82 	-83.76 	 -   	 -   	 -   	 -   
+486300  PC Training	 282 193.00 	 -   	 282 193.00 	 -   	 -   	 -   	 -   	 -   
+486305  IT Consulting - External	 4 506 964.84 	 2 395 603.16 	 2 111 361.68 	 88.13 	 -   	 -   	 -   	 -   
+486515  Process Control Networks	 353 112.80 	 703 261.32 	-350 148.52 	-49.79 	 -   	 -   	 -   	 -   
+486615  SAP Consulting	 55 772.70 	 148 122.47 	-92 349.77 	-62.35 	 -   	 -   	 -   	 -   
+486620  SAP Licences Maintenance	 10 234 783.03 	 4 156 961.52 	 6 077 821.51 	 146.21 	 -   	 -   	 -   	 -   
+486625  Analytics	 1 115 782.53 	 2 312 049.46 	-1 196 266.93 	-51.74 	 -   	 -   	 -   	 -   
+486660  Ext Web Server	-21 670 940.72 	 6 156 779.14 	-27 827 719.86 	-451.99 	 -   	 -   	 -   	 -   
+486700  Firewall Services	 53 935.20 	 18 329.58 	 35 605.62 	 194.25 	 -   	 -   	 -   	 -   
+486735  ICT Security	 11 670 071.62 	 9 371 906.10 	 2 298 165.52 	 24.52 	 -   	 -   	 -   	 -   
+486820  Infrastructure as a Service - IAAS	 31 789 326.56 	 27 688 973.46 	 4 100 353.10 	 14.81 	 -   	 -   	 -   	 -   
+490106  Rehab recovery IC Cost	-57 560.68 	 -   	-57 560.68 	 -   	 -   	 -   	 -   	 -   
+490107  Rehab recovery IC LoM	-70 557.75 	 -   	-70 557.75 	 -   	 -   	 -   	 -   	 -   
+GENERAL EXPENSES	 698 234 242.54 	 603 952 017.68 	 94 282 224.86 	 15.61 	 -   	 -   	 -   	 -   
+487715  Community Development project management	 8 507 309.88 	 8 507 309.88 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Stakeholder Comm Services	 8 507 309.88 	 8 507 309.88 	 -   	 -   	 -   	 -   	 -   	 -   
+487021  FINANCE-Treasury Recoveries	 2 576 493.48 	 2 576 493.48 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Corp Finance	 2 576 493.48 	 2 576 493.48 	 -   	 -   	 -   	 -   	 -   	 -   
+487060  Corp IM Depreciation	 10 191 154.44 	 10 191 154.44 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Corp Information Management	 10 191 154.44 	 10 191 154.44 	 -   	 -   	 -   	 -   	 -   	 -   
+487271  FIN Group Performance Management and Rep	 368 514.60 	 368 514.60 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Record-to-Report	 368 514.60 	 368 514.60 	 -   	 -   	 -   	 -   	 -   	 -   
+484920  Head office charges capitalised	-3 654 696.23 	 -   	-3 654 696.23 	 -   	 -   	 -   	 -   	 -   
+HO Charges - General Recoveries	-3 654 696.23 	 -   	-3 654 696.23 	 -   	 -   	 -   	 -   	 -   
+487303  Legal and Compliance SLA	 1 326 094.62 	 1 326 094.56 	 0.06 	 -   	 -   	 -   	 -   	 -   
+HO Charges - GRC	 1 326 094.62 	 1 326 094.56 	 0.06 	 -   	 -   	 -   	 -   	 -   
+487100  HR Recruitment: D and Above Delivery	 1 661 404.98 	 1 661 404.92 	 0.06 	 -   	 -   	 -   	 -   	 -   
+487105  HR Payroll services	 2 101 370.01 	 2 216 731.62 	-115 361.61 	-5.20 	 -   	 -   	 -   	 -   
+487109  HR Talent Pipeline Management	 7 178 104.26 	 7 178 104.32 	-0.06 	 -   	 -   	 -   	 -   	 -   
+487115  HR Training and Development	 1 800 368.15 	 2 679 412.20 	-879 044.05 	-32.81 	 -   	 -   	 -   	 -   
+487116  HR SAP HR System (ECC6)	 1 308 061.62 	 2 059 558.74 	-751 497.12 	-36.49 	 -   	 -   	 -   	 -   
+487120  HR IPS Assessment services: Recruitment/	 2 241 819.06 	 2 241 819.06 	 -   	 -   	 -   	 -   	 -   	 -   
+487126  HR Learning  Resources : Maintain Change	 3 953 629.56 	 3 953 629.56 	 -   	 -   	 -   	 -   	 -   	 -   
+487152  HR Culture and Change Enablement	 499 742.40 	 499 742.40 	 -   	 -   	 -   	 -   	 -   	 -   
+487182  HR Personnel Administration	 2 612 714.15 	 2 694 781.26 	-82 067.11 	-3.05 	 -   	 -   	 -   	 -   
+HO Charges - Hire-to-Retire	 23 357 214.19 	 25 185 184.08 	-1 827 969.89 	-7.26 	 -   	 -   	 -   	 -   
+487101  HR Workforce Planning	 2 680 285.56 	 2 680 285.56 	 -   	 -   	 -   	 -   	 -   	 -   
+487102  HR High Performance Culture: Corporate	 850 299.00 	 850 298.94 	 0.06 	 -   	 -   	 -   	 -   	 -   
+487110  HR Performance Management	 29 956.68 	 175 363.86 	-145 407.18 	-82.92 	 -   	 -   	 -   	 -   
+487112  HR Legislative Compliance	 5 504 279.83 	 6 294 465.90 	-790 186.07 	-12.55 	 -   	 -   	 -   	 -   
+487113  Corporate HR Enabling Cost	 916 324.02 	 916 324.02 	 -   	 -   	 -   	 -   	 -   	 -   
+487131  HR Job Matching	 130 181.33 	 521 072.64 	-390 891.31 	-75.02 	 -   	 -   	 -   	 -   
+487133  HR Guaranteed Renumeration	 7 174 329.08 	 7 431 895.56 	-257 566.48 	-3.47 	 -   	 -   	 -   	 -   
+487136  HR Recognition	 100 456.39 	 593 950.32 	-493 493.93 	-83.09 	 -   	 -   	 -   	 -   
+HO Charges - Human Resources	 17 386 111.89 	 19 463 656.80 	-2 077 544.91 	-10.67 	 -   	 -   	 -   	 -   
+487001  IM Infrastructure support	 3 812 031.42 	 3 812 031.42 	 -   	 -   	 -   	 -   	 -   	 -   
+487419  IM Application License maintenance and S	 14 406 987.78 	 14 406 987.84 	-0.06 	 -   	 -   	 -   	 -   	 -   
+487423  IM Governance and Security	 1 003 774.20 	 1 003 774.26 	-0.06 	 -   	 -   	 -   	 -   	 -   
+487425  IM Enabling Cost	 3 891 166.86 	 3 891 166.86 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Information Management	 23 113 960.26 	 23 113 960.38 	-0.12 	 -   	 -   	 -   	 -   	 -   
+487050  SM Accounts Payable Requests	 2 675 364.00 	 2 675 364.00 	 -   	 -   	 -   	 -   	 -   	 -   
+487204  FIN Accounts Payable - Invoice Processin	 3 458 720.88 	 3 458 720.82 	 0.06 	 -   	 -   	 -   	 -   	 -   
+487800  P2P Routine Master data creation	 1 619 145.42 	 1 619 145.42 	 -   	 -   	 -   	 -   	 -   	 -   
+487805  P2P Tactical Procurement	 5 077 109.10 	 5 077 109.10 	 -   	 -   	 -   	 -   	 -   	 -   
+487814  P2P Mining (Strategic Sourcing)	 5 592 687.90 	 5 592 687.90 	 -   	 -   	 -   	 -   	 -   	 -   
+487816  SCM Sustainability	 2 463 938.34 	 2 463 938.34 	 -   	 -   	 -   	 -   	 -   	 -   
+487833  Project Labour - Supply Chain Management	 1 922 151.18 	 1 922 151.18 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Procure-to-Pay	 22 809 116.82 	 22 809 116.76 	 0.06 	 -   	 -   	 -   	 -   	 -   
+487502  SHEC Safety Management	 2 606 194.98 	 2 606 194.98 	 -   	 -   	 -   	 -   	 -   	 -   
+487522  Environmental Management Governance and	 1 227 421.50 	 1 227 421.50 	 -   	 -   	 -   	 -   	 -   	 -   
+487531  Climate Change & Water Efficiency Servic	 2 501 212.32 	 2 501 212.32 	 -   	 -   	 -   	 -   	 -   	 -   
+487532  Rehabilitation & Mine Closure Governance	 437 235.78 	 437 235.84 	-0.06 	 -   	 -   	 -   	 -   	 -   
+487539  Safety & Health Governance & Services	 1 474 344.60 	 1 474 344.60 	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Sustainability	 8 246 409.18 	 8 246 409.24 	-0.06 	 -   	 -   	 -   	 -   	 -   
+487602  TECH Business Transformation and Assuran	 11 045 104.08 	 11 045 104.08 	 -   	 -   	 -   	 -   	 -   	 -   
+487631  Project Labour - TCH Proj Management	 6 094 988.76 	 7 357 956.66 	-1 262 967.90 	-17.16 	 -   	 -   	 -   	 -   
+487632  Project Labour - TCH Mining Processes	 7 711 873.08 	 8 751 360.30 	-1 039 487.22 	-11.88 	 -   	 -   	 -   	 -   
+487634  Project Labour - TCH MRD	 3 720 015.00 	 3 720 015.00 	 -   	 -   	 -   	 -   	 -   	 -   
+487635  Project Labour - TCH Geoscience	 4 737 520.98 	 4 737 520.98 	 -   	 -   	 -   	 -   	 -   	 -   
+487637  Project Labour - TCH Elect Engineering	 91 056.61 	 -   	 91 056.61 	 -   	 -   	 -   	 -   	 -   
+487638  Project Labour - TCH Civil Engineering	 536 284.57 	 -   	 536 284.57 	 -   	 -   	 -   	 -   	 -   
+487639  Project Labour - TCH Struc Engineering	 6 504 363.42 	 6 504 363.42 	 -   	 -   	 -   	 -   	 -   	 -   
+487640  Project Labour - TCH Mech Engineering	 414 572.01 	 -   	 414 572.01 	 -   	 -   	 -   	 -   	 -   
+HO Charges - Exxaro Technology	 40 855 778.51 	 42 116 320.44 	-1 260 541.93 	-2.99 	 -   	 -   	 -   	 -   
+487003  Strategy Office Innovation Analytics	 572 010.00 	 572 010.00 	 -   	 -   	 -   	 -   	 -   	 -   
+487172  HR Advisory Service (Employee Relations	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+487500  SHEC Compliance Serivces	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+HO Charges - Other	 572 010.00 	 572 010.00 	 -   	 -   	 -   	 -   	 -   	 -   
+HEADOFFICE CHARGES	 155 655 471.64 	 164 476 224.66 	-8 820 753.02 	-5.36 	 -   	 -   	 -   	 -   
+404000  Spares	 42 353 959.87 	 32 388 672.00 	 9 965 287.87 	 30.77 	 -   	 -   	 -   	 -   
+404010  Exhaust And Muffler	 2 130 403.18 	 1 033 600.98 	 1 096 802.20 	 106.11 	 -   	 -   	 -   	 -   
+404020  Filters	 18 456 419.69 	 26 053 124.77 	-7 596 705.08 	-29.16 	 -   	 -   	 -   	 -   
+404050  Conveyor belts	 39 914 480.96 	 23 697 583.77 	 16 216 897.19 	 68.43 	 -   	 -   	 -   	 -   
+404051  Conveyor - Access	 7 462 784.79 	 9 656 149.69 	-2 193 364.90 	-22.71 	 -   	 -   	 -   	 -   
+404100  Tyres for earthmoving machines	 89 159 972.68 	 106 701 169.82 	-17 541 197.14 	-16.44 	 255.00 	 -   	 255.00 	 -   
+"404120  Brakes, Clutches and Accessories"	 26 832 372.21 	 24 209 924.89 	 2 622 447.32 	 10.83 	 -   	 -   	 -   	 -   
+404130  Conveyor - Idlers And Rollers	 15 477 961.08 	 49 818 664.41 	-34 340 703.33 	-68.93 	 -   	 -   	 -   	 -   
+404135  Conveyor - Frames and Structures	 233 222.10 	 39 000.00 	 194 222.10 	 498.01 	 -   	 -   	 -   	 -   
+404140  Conveyor - Pulleys	 2 966 574.89 	 8 178 354.07 	-5 211 779.18 	-63.73 	 -   	 -   	 -   	 -   
+404150  Crushers And Spares	 5 505 423.53 	 16 937 880.20 	-11 432 456.67 	-67.50 	 -   	 -   	 -   	 -   
+404160  Engine And Engine Spares (Non-Prod. - Ld	 143 166.64 	 2 690 593.72 	-2 547 427.08 	-94.68 	 -   	 -   	 -   	 -   
+"404190  Hydraulic, Fittings and Hoses"	 8 767 924.51 	 3 973 274.02 	 4 794 650.49 	 120.67 	 -   	 -   	 -   	 -   
+404240  Lubrication Systems (Oil And Grease)	 6 886 082.98 	 2 015 179.04 	 4 870 903.94 	 241.71 	 -   	 -   	 -   	 -   
+404260  Pantographs And Spares	 228 539.46 	 4 900 980.00 	-4 672 440.54 	-95.34 	 -   	 -   	 -   	 -   
+404270  Pins And Bushes	 10 870 788.68 	 5 986 435.64 	 4 884 353.04 	 81.59 	 -   	 -   	 -   	 -   
+404280  Power Transferring Components (Chains	 5 051 126.65 	 16 502 115.23 	-11 450 988.58 	-69.39 	 -   	 -   	 -   	 -   
+"404290  Pumps, Dewatering (Centrifuges, Submersi"	 48 304 760.73 	 44 347 655.24 	 3 957 105.49 	 8.92 	 -   	 -   	 -   	 -   
+404320  Shock Absorbers And Dampers	 59 952.92 	 157 789.71 	-97 836.79 	-62.00 	 -   	 -   	 -   	 -   
+404330  Mechanical Spares	 7 069 977.93 	 9 763 547.29 	-2 693 569.36 	-27.59 	 -   	 -   	 -   	 -   
+404340  Undercarriage Spares (Link Assemb	 164 690.28 	 7 891.44 	 156 798.84 	 1 986.95 	 -   	 -   	 -   	 -   
+404360  Vehicles Spares (Ldv)	 14 081 630.08 	 12 772 175.38 	 1 309 454.70 	 10.25 	 -   	 -   	 -   	 -   
+404370  Screen Spares Industrial	 22 466 594.68 	 16 662 287.95 	 5 804 306.73 	 34.84 	 -   	 -   	 -   	 -   
+404380  Earthmoving Equipment Spares	 152 858 128.27 	 154 930 805.48 	-2 072 677.21 	-1.34 	 -   	 -   	 -   	 -   
+404390  Rims	 -   	 1 753.56 	-1 753.56 	-100.00 	 -   	 -   	 -   	 -   
+"404400  Bearings, Bushes And Plummer Blocks"	 14 070 182.60 	 9 874 848.07 	 4 195 334.53 	 42.49 	 -   	 -   	 -   	 -   
+"404420  Steel Ropes, Chains and Accessories"	 10 448 935.08 	 6 724 917.40 	 3 724 017.68 	 55.38 	 -   	 -   	 -   	 -   
+404550  Valves & Accessories	 13 212 127.34 	 6 720 532.62 	 6 491 594.72 	 96.59 	 -   	 -   	 -   	 -   
+405283  Electronic and Instrumentation spares	 4 167 251.43 	 5 801 034.56 	-1 633 783.13 	-28.16 	 -   	 -   	 -   	 -   
+405350  Coupling Special (Oem Part No.)	 7 358 078.06 	 3 272 876.81 	 4 085 201.25 	 124.82 	 -   	 -   	 -   	 -   
+451100  Services - Maintenance - Instruments	 825 438.77 	 914 942.23 	-89 503.46 	-9.78 	 -   	 -   	 -   	 -   
+451200  Services - Maintenance - Machines	 2 820 976.72 	 8 598 615.33 	-5 777 638.61 	-67.19 	 -   	 -   	 -   	 -   
+452000  Maintenance services	 66 916 599.53 	 73 590 138.16 	-6 673 538.63 	-9.07 	 -   	 -   	 -   	 -   
+452020  Repair services	 85 464 917.79 	 68 037 217.30 	 17 427 700.49 	 25.62 	 -   	 -   	 -   	 -   
+452030  Civil maintenance - outside services	 65 316 781.37 	 84 972 196.99 	-19 655 415.62 	-23.13 	 -   	 -   	 -   	 -   
+452050  Repair work to Tyres	 1 167 122.00 	 1 358 020.72 	-190 898.72 	-14.06 	 -   	 -   	 -   	 -   
+454040  Repair services - electrical	 102 948.86 	 -   	 102 948.86 	 -   	 -   	 -   	 -   	 -   
+455000  Repair on vehicles	 7 486 594.88 	 5 149 982.14 	 2 336 612.74 	 45.37 	 -   	 -   	 -   	 -   
+471500  Accumulators	 3 068 118.79 	 6 021 884.56 	-2 953 765.77 	-49.05 	 -   	 -   	 -   	 -   
+471540  Compressors	 525 563.36 	 8 081 541.06 	-7 555 977.70 	-93.50 	 -   	 -   	 -   	 -   
+471560  Coolers And Radiators	 8 347 385.23 	 3 870 442.09 	 4 476 943.14 	 115.67 	 -   	 -   	 -   	 -   
+471570  Drive Shafts (Propshaft)	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+471580  Engine And Engine Spares (Prod.-Earth Mo	 65 510 943.59 	 69 272 076.18 	-3 761 132.59 	-5.43 	 -   	 -   	 -   	 -   
+471590  Gear And Gearbox Components	 4 352 502.97 	 7 007 469.63 	-2 654 966.66 	-37.89 	 -   	 -   	 -   	 -   
+471600  GEARBOX PLANT	 15 044 372.85 	 20 112 163.02 	-5 067 790.17 	-25.20 	 -   	 -   	 -   	 -   
+471610  Gearbox Vehicles	 -   	 108 411.26 	-108 411.26 	-100.00 	 -   	 -   	 -   	 -   
+471620  Hydraulic And Pneumatic	 24 016 796.62 	 30 288 605.44 	-6 271 808.82 	-20.71 	 -   	 -   	 -   	 -   
+"471630  Hydraulic, Pumps / Motors"	 19 784 269.61 	 3 619 442.21 	 16 164 827.40 	 446.61 	 -   	 -   	 -   	 -   
+"471650  Motors, Ac"	 16 405 544.62 	 12 066 570.54 	 4 338 974.08 	 35.96 	 -   	 -   	 -   	 -   
+"471660  Motors, Dc"	 744 696.08 	 502 078.40 	 242 617.68 	 48.32 	 -   	 -   	 -   	 -   
+"471670  Motors, Wheel And Generators (Haultrucks"	 5 108 507.11 	 657 129.76 	 4 451 377.35 	 677.40 	 -   	 -   	 -   	 -   
+471680  Screens Industrial (Vibrating	 14 037 992.72 	 51 141 433.30 	-37 103 440.58 	-72.55 	 -   	 -   	 -   	 -   
+471690  Separators And Spares	 425 200.00 	 469 800.58 	-44 600.58 	-9.49 	 -   	 -   	 -   	 -   
+"471700  Starters, Alternators And Batteries"	 13 554 933.94 	 14 252 081.17 	-697 147.23 	-4.89 	 -   	 -   	 -   	 -   
+471750  Valve Industrial (Gate	 22 847 051.08 	 19 158 496.40 	 3 688 554.68 	 19.25 	 -   	 -   	 -   	 -   
+"471760  Valve, Hydraulic And Blocks"	 4 938 920.46 	 4 679 229.66 	 259 690.80 	 5.55 	 -   	 -   	 -   	 -   
+471780  Transmissions and Spares (Earthmoving)	 4 022 831.76 	 9 681 115.95 	-5 658 284.19 	-58.45 	 -   	 -   	 -   	 -   
+484400  Internal allocations	 -   	-846 996.84 	 846 996.84 	-100.00 	 -   	 -   	 -   	 -   
+484450  Workshop order cost	 -   	-276 440.34 	 276 440.34 	-100.00 	 -   	 -   	 -   	 -   
+MAINTENANCE COSTS	 1 029 540 524.01 	 1 108 308 464.66 	-78 767 940.65 	-7.11 	 255.00 	 -   	 255.00 	 -   
+417145  Site cleaning / Site upkeep	 374 424.85 	 633 400.02 	-258 975.17 	-40.89 	 -   	 -   	 -   	 -   
+417238  Sample analysis	 3 704 843.80 	 5 682 554.82 	-1 977 711.02 	-34.80 	 -   	 -   	 -   	 -   
+419000  Outside services	 18 399 505.93 	 21 804 745.80 	-3 405 239.87 	-15.62 	 -   	 -   	 -   	 -   
+419005  Transport and removal of products	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+419050  Management and secretarial fees	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+419085  External Professional Service Provider	 3 116 674.52 	 0.06 	 3 116 674.46 	 5 194 457 433.33 	 -   	 -   	 -   	 -   
+419090  Safety Management (Outside services)	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+419111  O/Serv Product Handling - variable cost	 1 005 814.04 	 -   	 1 005 814.04 	 -   	 -   	 -   	 -   	 -   
+419130  O/Serv Rental	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+419150  O/Serv Service management - fixed cost	 283 325 679.74 	 358 808 713.91 	-75 483 034.17 	-21.04 	 -   	 -   	 -   	 -   
+419195  Contract Mining	 97 855 772.91 	 77 243 053.28 	 20 612 719.63 	 26.69 	 -   	 -   	 -   	 -   
+484471  Security Services Cost	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+OUTSIDE SERVICES	 407 782 715.79 	 464 172 467.89 	-56 389 752.10 	-12.15 	 -   	 -   	 -   	 -   
+220635  Recov int exp- discount rate change reha	-66 718.30 	 -   	-66 718.30 	 -   	 -   	 -   	 -   	 -   
+490000  Accommodation fees	-778 428.35 	-1 712 694.12 	 934 265.77 	-54.55 	 -   	 -   	 -   	 -   
+490010  Apprentice training grants received	-16 632 195.76 	-14 150 807.82 	-2 481 387.94 	 17.54 	 -   	 -   	 -   	 -   
+490020  Appropriation Education & training	 226 480.00 	 51 405.14 	 175 074.86 	 340.58 	 -   	 -   	 -   	 -   
+490120  Sale of scrap material	-4 538 993.22 	-6 760 000.02 	 2 221 006.80 	-32.86 	 -   	 -   	 -   	 -   
+490150  Sundry Receipts	-8 113 203.33 	-8 113 695.12 	 491.79 	-0.01 	 -   	 -   	 -   	 -   
+490240  Transport expenses recovered	-336 885.00 	-71 610.96 	-265 274.04 	 370.44 	 -   	 -   	 -   	 -   
+490250  Water & light charges recovered	-3 155 526.21 	-2 278 510.92 	-877 015.29 	 38.49 	 -   	 -   	 -   	 -   
+490253  Car ports recovered	-1 860.00 	 -   	-1 860.00 	 -   	 -   	 -   	 -   	 -   
+490470  Sale of water	-7 415 156.26 	-7 954 916.94 	 539 760.68 	-6.79 	 -   	 -   	 -   	 -   
+490525  Lost ID cards recovered	-27 300.00 	-18 568.26 	-8 731.74 	 47.03 	 -   	 -   	 -   	 -   
+RECOVERED EXPENSES	-40 839 786.43 	-41 009 399.02 	 169 612.59 	-0.41 	 -   	 -   	 -   	 -   
+491500  Process orders clearing account	 -   	 55 312 340.40 	-55 312 340.40 	-100.00 	 -   	 -   	 -   	 -   
+883030  Agency fees - Do not use	 11 040.00 	 -   	 11 040.00 	 -   	 -   	 -   	 -   	 -   
+PROCESS STOCK MOVEMENT	 11 040.00 	 55 312 340.40 	-55 301 300.40 	-99.98 	 -   	 -   	 -   	 -   
+485010  Book value of  fixed assets written off/	 8 208 056.54 	 -   	 8 208 056.54 	 -   	 -   	 -   	 -   	 -   
+485020  Book value reconditionable spares writte	 4 052 756.04 	 -   	 4 052 756.04 	 -   	 -   	 -   	 -   	 -   
+485032  Bad debt - Trade receivables	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+OTHER COSTS	 12 260 812.58 	 -   	 12 260 812.58 	 -   	 -   	 -   	 -   	 -   
+474100  Ferroland Accomodation income	 406 869.40 	 852 148.42 	-445 279.02 	-52.25 	 -   	 -   	 -   	 -   
+474105  Ferroland Venue hire income	 423 360.36 	 207 494.98 	 215 865.38 	 104.03 	 -   	 -   	 -   	 -   
+474110  Ferroland Restaurant food and beverage i	 1 054 115.23 	 299 255.48 	 754 859.75 	 252.25 	 -   	 -   	 -   	 -   
+474115  Ferroland Lodge activities income	 -   	 -   	 -   	 -   	 -   	 -   	 -   	 -   
+FERROLAND REVENUE	 1 884 344.99 	 1 358 898.88 	 525 446.11 	 38.67 	 -   	 -   	 -   	 -   
+418210  Lease LVA - Tools and plant equipment	 -   	 1 850 863.01 	-1 850 863.01 	-100.00 	 -   	 -   	 -   	 -   
+418220  Lease LVA - IT equipment	 -   	 1 735 184.08 	-1 735 184.08 	-100.00 	 -   	 -   	 -   	 -   
+418360  ST lease - Machinery and equipment	 -   	 3 470 368.15 	-3 470 368.15 	-100.00 	 -   	 -   	 -   	 -   
+418500  Variable lease payment expenses on ROU a	 74 421 388.43 	 95 431 159.60 	-21 009 771.17 	-22.02 	 -   	 -   	 -   	 -   
+LEASE EXPENSES	 74 421 388.43 	 102 487 574.84 	-28 066 186.41 	-27.39 	 -   	 -   	 -   	 -   
+418700  Income from operating leases - not ROU l	-9 702 230.87 	-8 733 981.22 	-968 249.65 	 11.09 	 -   	 -   	 -   	 -   
+418710  Income from oper. leases interc - not RO	-81 832.06 	-253 439.12 	 171 607.06 	-67.71 	 -   	 -   	 -   	 -   
+LEASE INCOME	-9 784 062.93 	-8 987 420.34 	-796 642.59 	 8.86 	 -   	 -   	 -   	 -   
+Debit	 6 709 559 332.98 	 6 743 560 530.01 	-34 001 197.03 	-0.50 	 199 395 469.16 	 -   	 199 395 469.16 	 -   
+Over/Underabsorption	 6 709 559 332.98 	 6 743 560 530.01 	-34 001 197.03 	-0.50 	 199 395 469.16 	 -   	 199 395 469.16 	 -   
+  1SIP                          Cost Centers: Actual/Plan/Variance								
+  Date:                         18.12.2026								
+  Requested by:                 20140714								
+  Controlling Area              IM01          Exxaro Resources Ltd.								
+  Fiscal Year                   2026								
+  From Period                     1								
+  To Period                       6								
+  Plan Version                  0								
+  Cost Center Group             GGR_GG01      Grootegeluk Coal								
+  Cost Element Group            TABLE600      OPERATIONAL COST								
+								
+Statistical Postings	 Stat. Act. 	 Stat. Plan 	 Var.(Abs.) 	 Var.(%) 				
+452000  Maintenance services	 -   	 -   	 -   	 -   				
+MAINTENANCE COSTS	 -   	 -   	 -   	 -   				
+251400  Discount received	 -   	 -   	 -   	 -   				
+RECOVERED EXPENSES	 -   	 -   	 -   	 -   				
+882020  Transport cost - Export XIT	 217 045 445.01 	 142 672 546.98 	 74 372 898.03 	 52.13 				
+882110  Road transport - Export	 966 210 627.97 	 891 734 771.45 	 74 475 856.52 	 8.35 				
+883040  Loading charges	 -   	 -   	 -   	 -   				
+890000  Cost of sales	-163 554 632.94 	 -   	-163 554 632.94 	 -   				
+883035  Loading charges - Export	 -   	 -   	 -   	 -   				
+PROCESS STOCK MOVEMENT	 1 019 701 440.04 	 1 034 407 318.43 	-14 705 878.39 	-1.42 				
+885100  Royalties on sales Local (new order)	 -   	 583 449 523.48 	-583 449 523.48 	-100.00 				
+ROYALTIES	 -   	 583 449 523.48 	-583 449 523.48 	-100.00 				
+881260  Railage local sales	 61 372 326.97 	 -   	 61 372 326.97 	 -   				
+882030  Export sales - Railage	 425 425 485.22 	 319 218 608.44 	 106 206 876.78 	 33.27 				
+882100  Road transport - sales (net difference)	 8 425 272.78 	 -   	 8 425 272.78 	 -   				
+883100  Harbour costs - coal export	 557 070.85 	 -   	 557 070.85 	 -   				
+DISTRIBUTION COSTS	 495 780 155.82 	 319 218 608.44 	 176 561 547.38 	 55.31 				
+Over/Underabsorption	 1 515 481 595.86 	 1 937 075 450.35 	-421 593 854.49 	-21.76 				
+  1SIP                          Cost Centers: Actual/Plan/Variance								
+  Date:                         18.12.2026								
+  Requested by:                 20140714								
+  Controlling Area              IM01          Exxaro Resources Ltd.								
+  Fiscal Year                   2026								
+  From Period                     1								
+  To Period                       6								
+  Plan Version                  0								
+  Cost Center Group             GGR_GG01      Grootegeluk Coal								
+  Cost Element Group            TABLE600      OPERATIONAL COST								
+								
+Parked Postings	 Actual 	 Quantity 						
+Cost Element Group	 -   	 -   						
+  1SIP                          Cost Centers: Actual/Plan/Variance								
+  Date:                         18.12.2026								
+  Requested by:                 20140714								
+  Controlling Area              IM01          Exxaro Resources Ltd.								
+  Fiscal Year                   2026								
+  From Period                     1								
+  To Period                       6								
+  Plan Version                  0								
+  Cost Center Group             GGR_GG01      Grootegeluk Coal								
+  Cost Element Group            TABLE600      OPERATIONAL COST								
+								
+Activity Types	 Act. Acty 	 Plan Acty 	 Var.(Abs.) 	 Var.(%) 				
+LCOUT   Call Out	 40.50 	 -   	 40.50 	 -   				
+LCTIME  Cross Company Labour	 35.00 	 -   	 35.00 	 -   				
+LNTIME  Normal Time Activity Type	 361 833.46 	 -   	 361 833.46 	 -   				

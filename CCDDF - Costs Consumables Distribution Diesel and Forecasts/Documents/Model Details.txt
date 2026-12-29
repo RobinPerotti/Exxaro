@@ -1,0 +1,20 @@
+Old Name					New Name				Server												Database		Schema and Table Name
+dim_allocation_temp			dim Allocation			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[Allocation]
+dim_consumables				dim Consumables			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[Consumables]
+dim_consumables_ce			dim Consumables_ce		exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[Consumables_ce]
+dim_bu						dim BusinessUnit		exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[BusinessUnit]
+dim_costelement				dim CostElement			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[CostElement]
+
+
+
+consumption_fact			fact Consumption		exxaroen-ent-prd-ssv-002.database.windows.net		RDM_Finance		[fact].[Consumption]
+distribution_fact			fact Distribution		exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[fact].[Distribution]
+Cost_fact					fact Cost				exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[fact].[Cost]
+Forecast_fact				fact Forecast			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[fact].[Forecast]
+
+dim_costelement				dim CostElement			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[CostElement]
+dim_costelement				dim CostElement			exxaroen-ent-prd-ssv-003.database.windows.net		RDM_Finance		[dim].[CostElement]
+
+powershell -Command "$i=0; Get-Content 'C:\Temp\GGPlantData.txt' -ReadCount 1500000 | ForEach-Object { $_ | Out-File \"split_file_$i.txt\"; $i++ }"
+exxaroen-ent-prd-ssv-001.database.windows.net LAKE_SAP_ECC
+sqlcmd -S exxaroen-ent-prd-ssv-002.database.windows.net -d RDM_Finance -i "C:\Temp\stgGGPlantData.sql"

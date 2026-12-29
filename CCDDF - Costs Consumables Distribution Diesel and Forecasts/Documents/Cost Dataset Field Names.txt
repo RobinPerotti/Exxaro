@@ -1,0 +1,74 @@
+[Ledger]								   -- Field [LEDNR]
+[ObjectNumber]							   -- Field [OBJNR]
+[OBJNO_Prefix]							   -- Field [OBJNR] - left 2
+[OBJNO_Prefix1]							   -- Field [OBJNR] - characters from 3 to 7
+[OBJNO_Prefix2]							   -- Field [OBJNR] - characters from 7 to 9
+[OBJNO_Suffix]							   -- Field [OBJNR] - The rest of thr number
+[CompanyCode]							   -- Field [BUKRS]
+[YearTxt]								   -- Field [GJAHR]
+[YearInt]								   -- Field [GJAHR]
+[ValueType]								   -- Field [WRTTP]
+[Scenario]								   -- Field [WRTTP] - Changed to Description.
+[Version]								   -- Field [VERSN]
+[CostElement]							   -- Field [KSTAR]
+[BusTran]								   -- Field [VRGNG]
+[ValueTypeReporting]					   -- From COSP_VTYPE	- VTYPE_BIW
+[MeasureTypeReporting]					   -- From COSP_VTYPE	- MEASTYPE_BIW
+[ValueTypeDetailReporting]				   -- From COSP_VTYPE	- VTDETAIL_BIW
+[StatisticsID]							   -- From COSP_VTYPE	- VTSTAT_BIW
+[ValuationView]							   -- From TKA09		- VALUTYP
+[DebitCredit]							   -- Field [BEKNZ]
+[Currency]								   -- Field [TWAER]
+[PeriodBlock]							   -- Field [PERBL]
+[UnitOfMeasure]							   -- Field [MEINH]
+[DebitType]								   -- Field [BELTP]
+[TimeStamp]								   -- Field [TIMESTMP]
+[FunctionalArea]						   -- Field [FKBER] 
+[Segment]								   -- Field [SEGMENT]
+[Fund]									   -- Field [GEBER]
+[GrantNumber]							   -- Field [GRANT_NBR]
+[BudgetPeriod]							   -- Field [BUDGET_PD]
+[Jan]									   -- Field [WTG001]
+[Feb]									   -- Field [WTG002]
+[Mar]									   -- Field [WTG003]
+[Apr]									   -- Field [WTG004]
+[May]									   -- Field [WTG005]
+[Jun]									   -- Field [WTG006]
+[Jul]									   -- Field [WTG007]
+[Aug]									   -- Field [WTG008]
+[Sep]									   -- Field [WTG009]
+[Oct]									   -- Field [WTG010]
+[Nov]									   -- Field [WTG011]
+[Dec]									   -- Field [WTG012]
+[Total]									   -- Sum of WTG FIelds from 01 - 12
+[SourceTable]							   -- Text on insert to determine Source Table.
+[LoadDate]								   -- Date/Time of Data Load.
+[KTOPL]									   -- Chart of Accounts
+[KSTAR]									   -- Cost Element
+[KSTSN]									   -- Alternate Chart of Accounts
+[KOSTL]									   -- Cost Centre
+KOKRS
+KOSTL AS [Cost Center],
+LTEXT AS [Cost Center Name],
+
+MATNR AS [Material Number],
+EBELN AS [Purchasing Document Number],
+C.KOSTL as [Cost Center],
+D.LTEXT as [Cost Center Name],
+A.MATNR as [Material Number],
+A.EBELN as [Purchasing Document Number],
+C.ABTEI as [Department],
+A.KSTAR as [CostElement],
+B.LTEXT as [CostElement Name],
+
+
+Speak to Nyiko about Diesel Consumables
+
+JP Pretorius
+Jonathan Stewart
+Kenneth Kayser
+Charmaine Muller
+Robin Perotti
+Nyiko Mabuza
+Imran Desai
+
