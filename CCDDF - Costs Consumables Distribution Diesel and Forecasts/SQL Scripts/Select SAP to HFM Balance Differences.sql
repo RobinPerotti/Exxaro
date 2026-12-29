@@ -1,0 +1,43 @@
+
+
+select          [CompanyCode]
+               ,[BusinessUnitCode]
+               ,[BusinessUnit]
+               ,[FinancialYear]
+               ,[FinancialPeriod]
+               ,[Scenario]
+               ,[CostElementCode]
+               ,sum([HFMAmount]) [HFMAmount]
+               ,sum([SAPAmount]) [SAPAmount]
+               ,sum([HFMAmount])-sum([SAPAmount]) [Difference]
+               ,case when sum([HFMAmount]) = 0 then 0 else (sum([HFMAmount])-sum([SAPAmount]))/sum([HFMAmount]) end [PercentDiff]
+from (select    [CompanyCode]
+               ,[BusinessUnitCode]
+               ,[BusinessUnit]
+               ,[FinancialYear]
+               ,[FinancialPeriod]
+               ,[Scenario]
+               ,[CostElementCode]
+               ,0 [HFMAmount]
+               ,[SAPAmount]
+      from     [staging].[SAPBalances] (nolock)
+      union all
+      select    [CompanyCode]
+               ,[BusinessUnitCode]
+               ,[BusinessUnit]
+               ,[FinancialYear]
+               ,[FinancialPeriod]
+               ,[Scenario]
+               ,[CostElementCode]
+               ,[HFMAmount]
+               ,0 [SAPAmount]
+      from     [staging].[HFMBalances]  (nolock)) HFM_SAP_Recon
+where          FinancialYear between 2024 and 2026
+group by       [CompanyCode]
+               ,[BusinessUnitCode]
+               ,[BusinessUnit]
+               ,[FinancialYear]
+               ,[FinancialPeriod]
+               ,[Scenario]
+               ,[CostElementCode]
+
