@@ -1,0 +1,808 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{0AD2561A-7751-43CF-99B6-37FBCF52A064}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="fact ProductionTranMAF"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{77BFF8B4-7873-4B26-A04F-1791D9F7F32F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy ProductionTranMAF From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{75AB1949-F0AB-4C81-8F8A-5F871962038C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy ProductionTranMAF From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging ProductionTranMAF"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[pending].[ProductionTranMAF]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[TranDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[TranDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[TranDate]"
+                      name="TranDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CompanyID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[CompanyID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CompanyID]"
+                      name="CompanyID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[BusinessUnitID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[BusinessUnitID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[BusinessUnitID]"
+                      name="BusinessUnitID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Amount]"
+                      name="Amount"
+                      precision="28"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Quantity]"
+                      name="Quantity"
+                      precision="28"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ProductionTranMAFID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ProductionTranMAFID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ProductionTranMAFID]"
+                      name="ProductionTranMAFID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ReportDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ReportDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ReportDate]"
+                      name="ReportDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[KPIID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[KPIID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[KPIID]"
+                      name="KPIID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ScenarioID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ScenarioID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ScenarioID]"
+                      name="ScenarioID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CategoryID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[CategoryID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CategoryID]"
+                      name="CategoryID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[UnitOfMeasureID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[UnitOfMeasureID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[UnitOfMeasureID]"
+                      name="UnitOfMeasureID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[SourceLoadDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[SourceLoadDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[SourceLoadDate]"
+                      name="SourceLoadDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[IsCurrent]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[IsCurrent]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[IsCurrent]"
+                      name="IsCurrent"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[TranDate]"
+                      dataType="dbTimeStamp"
+                      name="TranDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[CompanyID]"
+                      dataType="i8"
+                      name="CompanyID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[BusinessUnitID]"
+                      dataType="i8"
+                      name="BusinessUnitID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ProductID]"
+                      dataType="i8"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[Amount]"
+                      dataType="numeric"
+                      name="Amount"
+                      precision="28"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="28"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ProductionTranMAFID]"
+                      dataType="i8"
+                      name="ProductionTranMAFID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ReportDate]"
+                      dataType="dbTimeStamp"
+                      name="ReportDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[KPIID]"
+                      dataType="i8"
+                      name="KPIID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[ScenarioID]"
+                      dataType="i8"
+                      name="ScenarioID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[CategoryID]"
+                      dataType="i8"
+                      name="CategoryID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[UnitOfMeasureID]"
+                      dataType="i8"
+                      name="UnitOfMeasureID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[SourceLoadDate]"
+                      dataType="dbTimeStamp"
+                      name="SourceLoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ProductionTranMAFID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ProductionTranMAFID]"
+                      name="ProductionTranMAFID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[TranDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[TranDate]"
+                      name="TranDate" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ReportDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ReportDate]"
+                      name="ReportDate" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[CompanyID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[CompanyID]"
+                      name="CompanyID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[BusinessUnitID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[BusinessUnitID]"
+                      name="BusinessUnitID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[KPIID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[KPIID]"
+                      name="KPIID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ProductID]"
+                      name="ProductID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ScenarioID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ScenarioID]"
+                      name="ScenarioID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[CategoryID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[CategoryID]"
+                      name="CategoryID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[UnitOfMeasureID]"
+                      dataType="i8"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[UnitOfMeasureID]"
+                      name="UnitOfMeasureID" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      dataType="numeric"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[Amount]"
+                      name="Amount"
+                      precision="28"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      dataType="numeric"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[Quantity]"
+                      name="Quantity"
+                      precision="28"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[SourceLoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[SourceLoadDate]"
+                      name="SourceLoadDate" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[IsCurrent]"
+                      dataType="bool"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[IsCurrent]"
+                      name="IsCurrent" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[fact].[ProductionTranMAF]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TranDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="TranDate"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TranDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[TranDate]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CompanyID]"
+                      cachedDataType="i8"
+                      cachedName="CompanyID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CompanyID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CompanyID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[BusinessUnitID]"
+                      cachedDataType="i8"
+                      cachedName="BusinessUnitID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BusinessUnitID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[BusinessUnitID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ProductID]"
+                      cachedDataType="i8"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Amount]"
+                      cachedDataType="numeric"
+                      cachedName="Amount"
+                      cachedPrecision="28"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Amount]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Amount]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Quantity]"
+                      cachedDataType="numeric"
+                      cachedName="Quantity"
+                      cachedPrecision="28"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadDate"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[LoadDate]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ReportDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="ReportDate"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReportDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ReportDate]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[KPIID]"
+                      cachedDataType="i8"
+                      cachedName="KPIID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KPIID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[KPIID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ScenarioID]"
+                      cachedDataType="i8"
+                      cachedName="ScenarioID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[ScenarioID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CategoryID]"
+                      cachedDataType="i8"
+                      cachedName="CategoryID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[CategoryID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UnitOfMeasureID]"
+                      cachedDataType="i8"
+                      cachedName="UnitOfMeasureID"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnitOfMeasureID]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[UnitOfMeasureID]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SourceLoadDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="SourceLoadDate"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceLoadDate]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[SourceLoadDate]" />
+                    <inputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[IsCurrent]"
+                      cachedDataType="bool"
+                      cachedName="IsCurrent"
+                      externalMetadataColumnId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output].Columns[IsCurrent]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductionTranMAFID]"
+                      dataType="i8"
+                      name="ProductionTranMAFID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[TranDate]"
+                      dataType="dbTimeStamp"
+                      name="TranDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ReportDate]"
+                      dataType="dbTimeStamp"
+                      name="ReportDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CompanyID]"
+                      dataType="i8"
+                      name="CompanyID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[BusinessUnitID]"
+                      dataType="i8"
+                      name="BusinessUnitID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[KPIID]"
+                      dataType="i8"
+                      name="KPIID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      dataType="i8"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioID]"
+                      dataType="i8"
+                      name="ScenarioID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CategoryID]"
+                      dataType="i8"
+                      name="CategoryID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UnitOfMeasureID]"
+                      dataType="i8"
+                      name="UnitOfMeasureID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Amount]"
+                      dataType="numeric"
+                      name="Amount"
+                      precision="28"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      dataType="numeric"
+                      name="Quantity"
+                      precision="28"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SourceLoadDate]"
+                      dataType="dbTimeStamp"
+                      name="SourceLoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IsCurrent]"
+                      dataType="bool"
+                      name="IsCurrent" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy ProductionTranMAF From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table fact ProductionTranMAF"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{112B214D-7856-4401-9B41-8F02B6BFBED4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table fact ProductionTranMAF"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="Truncate table fact.ProductionTranMAF" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{DF11F21A-68A6-418F-B7F1-53D00AE9C24D}"
+      DTS:From="Package\Truncate Local Table fact ProductionTranMAF"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy ProductionTranMAF From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="289.6,41.6"
+          Id="Package\Copy ProductionTranMAF From Private Cloud"
+          TopLeft="35.7142863224964,95.5882366347065" />
+        <NodeLayout
+          Size="292.8,41.6"
+          Id="Package\Truncate Local Table fact ProductionTranMAF"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="181.314286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.9294126977557"
+              Start="0,0"
+              End="0,17.4294126977557">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.4294126977557" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy ProductionTranMAF From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="268.8,41.6"
+          Id="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination"
+          TopLeft="95.0000016178404,148.352943257065" />
+        <EdgeLayout
+          Id="Package\Copy ProductionTranMAF From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="179.942858371443,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,81.5176487855021"
+              Start="0,0"
+              End="0,74.0176487855021">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,74.0176487855021" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy ProductionTranMAF From Private Cloud\JHBQDDV02 staging ProductionTranMAF">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy ProductionTranMAF From Private Cloud\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

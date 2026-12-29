@@ -1,0 +1,1188 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{1B265C63-1017-4D04-9B17-E9FE24F1E8A6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="011 staging SETHEADER"
+  DTS:PackageType="5"
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{6F75BACD-AAE6-48CD-BB06-ED8BF2E5CADD}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy SETHEADER From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{86715192-AA9F-406F-9815-7241AEE1AC50}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy SETHEADER From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging SETHEADER"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[SETHEADER]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETHEADERID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETHEADERID]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETHEADERID]"
+                      name="SETHEADERID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETCLASS]"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETCLASS]"
+                      name="SETCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SUBCLASS]"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SUBCLASS]"
+                      name="SUBCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETNAME]"
+                      length="24"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETNAME]"
+                      name="SETNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETTYPE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETTYPE]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETTYPE]"
+                      name="SETTYPE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XDYNAMIC]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[XDYNAMIC]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XDYNAMIC]"
+                      name="XDYNAMIC"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[AUTHGR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[AUTHGR]"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[AUTHGR]"
+                      name="AUTHGR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XUNIQ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[XUNIQ]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XUNIQ]"
+                      name="XUNIQ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[RVALUE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[RVALUE]"
+                      length="24"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[RVALUE]"
+                      name="RVALUE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREUSER]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CREUSER]"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREUSER]"
+                      name="CREUSER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREDATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CREDATE]"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREDATE]"
+                      name="CREDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CRETIME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CRETIME]"
+                      length="8"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CRETIME]"
+                      name="CRETIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDUSER]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDUSER]"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDUSER]"
+                      name="UPDUSER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDDATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDDATE]"
+                      length="10"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDDATE]"
+                      name="UPDDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDTIME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDTIME]"
+                      length="8"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDTIME]"
+                      name="UPDTIME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SAPRL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SAPRL]"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SAPRL]"
+                      name="SAPRL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[TABNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[TABNAME]"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[TABNAME]"
+                      name="TABNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[FIELDNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[FIELDNAME]"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[FIELDNAME]"
+                      name="FIELDNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[ROLLNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[ROLLNAME]"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[ROLLNAME]"
+                      name="ROLLNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SET_OLANGU]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SET_OLANGU]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SET_OLANGU]"
+                      name="SET_OLANGU"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSHEADER]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_RWSHEADER]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSHEADER]"
+                      name="NO_RWSHEADER"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSLINE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_RWSLINE]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSLINE]"
+                      name="NO_RWSLINE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_SETLINET]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_SETLINET]"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_SETLINET]"
+                      name="NO_SETLINET"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETHEADERID]"
+                      dataType="i8"
+                      name="SETHEADERID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SETTYPE]"
+                      dataType="wstr"
+                      length="1"
+                      name="SETTYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[XDYNAMIC]"
+                      dataType="wstr"
+                      length="1"
+                      name="XDYNAMIC" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[AUTHGR]"
+                      dataType="wstr"
+                      length="4"
+                      name="AUTHGR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[XUNIQ]"
+                      dataType="wstr"
+                      length="1"
+                      name="XUNIQ" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[RVALUE]"
+                      dataType="wstr"
+                      length="24"
+                      name="RVALUE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CREUSER]"
+                      dataType="wstr"
+                      length="12"
+                      name="CREUSER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CREDATE]"
+                      dataType="wstr"
+                      length="12"
+                      name="CREDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[CRETIME]"
+                      dataType="wstr"
+                      length="8"
+                      name="CRETIME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDUSER]"
+                      dataType="wstr"
+                      length="12"
+                      name="UPDUSER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDDATE]"
+                      dataType="wstr"
+                      length="10"
+                      name="UPDDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[UPDTIME]"
+                      dataType="wstr"
+                      length="8"
+                      name="UPDTIME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SAPRL]"
+                      dataType="wstr"
+                      length="4"
+                      name="SAPRL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[TABNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="TABNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[FIELDNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="FIELDNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[ROLLNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="ROLLNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[SET_OLANGU]"
+                      dataType="wstr"
+                      length="1"
+                      name="SET_OLANGU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_RWSHEADER]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_RWSHEADER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_RWSLINE]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_RWSLINE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].ExternalColumns[NO_SETLINET]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_SETLINET" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETHEADERID]"
+                      dataType="i8"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETHEADERID]"
+                      name="SETHEADERID" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETCLASS]"
+                      name="SETCLASS" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SUBCLASS]"
+                      name="SUBCLASS" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETNAME]"
+                      name="SETNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETTYPE]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SETTYPE]"
+                      name="SETTYPE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[XDYNAMIC]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[XDYNAMIC]"
+                      name="XDYNAMIC" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[AUTHGR]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[AUTHGR]"
+                      name="AUTHGR" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[XUNIQ]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[XUNIQ]"
+                      name="XUNIQ" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[RVALUE]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[RVALUE]"
+                      name="RVALUE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CREUSER]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CREUSER]"
+                      name="CREUSER" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CREDATE]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CREDATE]"
+                      name="CREDATE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CRETIME]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[CRETIME]"
+                      name="CRETIME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDUSER]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDUSER]"
+                      name="UPDUSER" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDDATE]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDDATE]"
+                      name="UPDDATE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDTIME]"
+                      dataType="wstr"
+                      length="8"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[UPDTIME]"
+                      name="UPDTIME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SAPRL]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SAPRL]"
+                      name="SAPRL" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[TABNAME]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[TABNAME]"
+                      name="TABNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[FIELDNAME]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[FIELDNAME]"
+                      name="FIELDNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ROLLNAME]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ROLLNAME]"
+                      name="ROLLNAME" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SET_OLANGU]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[SET_OLANGU]"
+                      name="SET_OLANGU" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_RWSHEADER]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_RWSHEADER]"
+                      name="NO_RWSHEADER" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_RWSLINE]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_RWSLINE]"
+                      name="NO_RWSLINE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_SETLINET]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[NO_SETLINET]"
+                      name="NO_SETLINET" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Local SETHEADER"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[SETHEADER]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SETCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SETCLASS"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETCLASS]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETCLASS]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SUBCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SUBCLASS"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SUBCLASS]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SUBCLASS]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SETNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SETNAME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETNAME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SETTYPE]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="SETTYPE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETTYPE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SETTYPE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[XDYNAMIC]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="XDYNAMIC"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[XDYNAMIC]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XDYNAMIC]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[AUTHGR]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="AUTHGR"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[AUTHGR]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[AUTHGR]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[XUNIQ]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="XUNIQ"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[XUNIQ]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[XUNIQ]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[RVALUE]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="RVALUE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[RVALUE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[RVALUE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[CREUSER]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="CREUSER"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CREUSER]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREUSER]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[CREDATE]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="CREDATE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CREDATE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CREDATE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[CRETIME]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="CRETIME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CRETIME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[CRETIME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[UPDUSER]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="UPDUSER"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDUSER]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDUSER]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[UPDDATE]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="UPDDATE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDDATE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDDATE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[UPDTIME]"
+                      cachedDataType="wstr"
+                      cachedLength="8"
+                      cachedName="UPDTIME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDTIME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[UPDTIME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SAPRL]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SAPRL"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SAPRL]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SAPRL]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[TABNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="TABNAME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[TABNAME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[TABNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[FIELDNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="FIELDNAME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[FIELDNAME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[FIELDNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[ROLLNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="ROLLNAME"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[ROLLNAME]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[ROLLNAME]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[SET_OLANGU]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="SET_OLANGU"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SET_OLANGU]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[SET_OLANGU]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[NO_RWSHEADER]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="NO_RWSHEADER"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_RWSHEADER]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSHEADER]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[NO_RWSLINE]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="NO_RWSLINE"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_RWSLINE]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_RWSLINE]" />
+                    <inputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].Columns[NO_SETLINET]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="NO_SETLINET"
+                      externalMetadataColumnId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_SETLINET]"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output].Columns[NO_SETLINET]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETHEADERID]"
+                      dataType="i8"
+                      name="SETHEADERID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SETTYPE]"
+                      dataType="wstr"
+                      length="1"
+                      name="SETTYPE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[XDYNAMIC]"
+                      dataType="wstr"
+                      length="1"
+                      name="XDYNAMIC" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[AUTHGR]"
+                      dataType="wstr"
+                      length="4"
+                      name="AUTHGR" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[XUNIQ]"
+                      dataType="wstr"
+                      length="1"
+                      name="XUNIQ" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[RVALUE]"
+                      dataType="wstr"
+                      length="24"
+                      name="RVALUE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CREUSER]"
+                      dataType="wstr"
+                      length="12"
+                      name="CREUSER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CREDATE]"
+                      dataType="wstr"
+                      length="12"
+                      name="CREDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[CRETIME]"
+                      dataType="wstr"
+                      length="8"
+                      name="CRETIME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDUSER]"
+                      dataType="wstr"
+                      length="12"
+                      name="UPDUSER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDDATE]"
+                      dataType="wstr"
+                      length="10"
+                      name="UPDDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[UPDTIME]"
+                      dataType="wstr"
+                      length="8"
+                      name="UPDTIME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SAPRL]"
+                      dataType="wstr"
+                      length="4"
+                      name="SAPRL" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[TABNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="TABNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[FIELDNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="FIELDNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[ROLLNAME]"
+                      dataType="wstr"
+                      length="30"
+                      name="ROLLNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[SET_OLANGU]"
+                      dataType="wstr"
+                      length="1"
+                      name="SET_OLANGU" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_RWSHEADER]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_RWSHEADER" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_RWSLINE]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_RWSLINE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[NO_SETLINET]"
+                      dataType="wstr"
+                      length="1"
+                      name="NO_SETLINET" />
+                    <externalMetadataColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy SETHEADER From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy SETHEADER From Private Cloud\Local SETHEADER.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table SETHEADER"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2947218A-7766-4FE3-B622-A746D13C50B3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table SETHEADER"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.SETHEADER" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C451223D-073B-401F-B7AC-B585B292AA17}"
+      DTS:From="Package\Truncate Local Table SETHEADER"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy SETHEADER From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="256,41.6"
+          Id="Package\Copy SETHEADER From Private Cloud"
+          TopLeft="37.8571435018462,95.5882366347066" />
+        <NodeLayout
+          Size="251.2,41.6"
+          Id="Package\Truncate Local Table SETHEADER"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="163.585714912171,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.9294126977558"
+              Start="0,0"
+              End="0,17.4294126977558">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.4294126977558" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy SETHEADER From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="234.4,41.6"
+          Id="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <NodeLayout
+          Size="236,41.6"
+          Id="Package\Copy SETHEADER From Private Cloud\Local SETHEADER"
+          TopLeft="42.8571435869957,107.058825030871" />
+        <EdgeLayout
+          Id="Package\Copy SETHEADER From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="161.67142935602,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.2235305593089"
+              Start="0,0"
+              End="0,32.7235305593089">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.7235305593089" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SETHEADER From Private Cloud\JHBQDDV02 staging SETHEADER">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy SETHEADER From Private Cloud\Local SETHEADER">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

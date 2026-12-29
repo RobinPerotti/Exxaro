@@ -1,0 +1,639 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="10/9/2026 3:57:55 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{EE47350D-79F7-4099-A2E4-92DE80BF9981}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="004 staging COSP_VTYPE"
+  DTS:PackageType="5"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{7AF750A9-CE31-41AF-BE60-951D65AE8AC4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Copy COSP_VTYPE From Private Cloud"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1800F13E-D893-4896-9935-32404F96DB88}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Copy COSP_VTYPE From Private Cloud"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="JHBQDDV02 staging COSP_VTYPE"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[COSP_VTYPE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select   MANDT, KOKRS, BELNR, BUZEI, PERIO, WTGBTR, WOGBTR, WKGBTR, WKFBTR, PAGBTR, PAFBTR, MEGBTR, MEFBTR, MBGBTR, MBFBTR, LEDNR, OBJNR, GJAHR, WRTTP, VERSN, KSTAR, HRKFT, VRGNG, PAROB, PAROB1, USPOB, 
+         VBUND, PARGB, BEKNZ, TWAER, OWAER, MEINH, MEINB, MVFLG, SGTXT, REFBZ, ZLENR, BW_REFBZ, GKONT, GKOAR, WERKS, MATNR, RBEST, EBELN, EBELP, ZEKKN, ERLKZ, PERNR, BTRKL, OBJNR_N1, OBJNR_N2, OBJNR_N3, 
+         PAOBJNR, BELTP, BUKRS, GSBER, FKBER, SCOPE, LOGSYSO, PKSTAR, PBUKRS, PFKBER, PSCOPE, LOGSYSP, DABRZ, BWSTRAT, OBJNR_HK, TIMESTMP, QMNUM, GEBER, PGEBER, GRANT_NBR, PGRANT_NBR, REFBZ_FI, SEGMENT, 
+         PSEGMENT, BUDGET_PD, PBUDGET_PD, PRODPER, LOADDATE
+from     [staging].[COEP] (nolock) 
+where    GJAHR in (2013)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Connections[OleDbConnection]"
+                  connectionManagerID="{77CCDD7D-6086-4458-BD66-FC66A8290DBC}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[LOADDATE]"
+                      name="LOADDATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[COSPVTYPEID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[COSPVTYPEID]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[COSPVTYPEID]"
+                      name="COSPVTYPEID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VRGNG_OLTP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VRGNG_OLTP]"
+                      length="4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VRGNG_OLTP]"
+                      name="VRGNG_OLTP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[WRTTP_OLTP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[WRTTP_OLTP]"
+                      length="2"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[WRTTP_OLTP]"
+                      name="WRTTP_OLTP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTYPE_BIW]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTYPE_BIW]"
+                      length="3"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTYPE_BIW]"
+                      name="VTYPE_BIW"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[MEASTYPE_BIW]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[MEASTYPE_BIW]"
+                      length="6"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[MEASTYPE_BIW]"
+                      name="MEASTYPE_BIW"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTDETAIL_BIW]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTDETAIL_BIW]"
+                      length="2"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTDETAIL_BIW]"
+                      name="VTDETAIL_BIW"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTSTAT_BIW]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTSTAT_BIW]"
+                      length="1"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTSTAT_BIW]"
+                      name="VTSTAT_BIW"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[COSPVTYPEID]"
+                      dataType="i8"
+                      name="COSPVTYPEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VRGNG_OLTP]"
+                      dataType="wstr"
+                      length="4"
+                      name="VRGNG_OLTP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[WRTTP_OLTP]"
+                      dataType="wstr"
+                      length="2"
+                      name="WRTTP_OLTP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTYPE_BIW]"
+                      dataType="wstr"
+                      length="3"
+                      name="VTYPE_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[MEASTYPE_BIW]"
+                      dataType="wstr"
+                      length="6"
+                      name="MEASTYPE_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTDETAIL_BIW]"
+                      dataType="wstr"
+                      length="2"
+                      name="VTDETAIL_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].ExternalColumns[VTSTAT_BIW]"
+                      dataType="wstr"
+                      length="1"
+                      name="VTSTAT_BIW" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[COSPVTYPEID]"
+                      dataType="i8"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[COSPVTYPEID]"
+                      name="COSPVTYPEID" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VRGNG_OLTP]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VRGNG_OLTP]"
+                      name="VRGNG_OLTP" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[WRTTP_OLTP]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[WRTTP_OLTP]"
+                      name="WRTTP_OLTP" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTYPE_BIW]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTYPE_BIW]"
+                      name="VTYPE_BIW" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[MEASTYPE_BIW]"
+                      dataType="wstr"
+                      length="6"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[MEASTYPE_BIW]"
+                      name="MEASTYPE_BIW" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTDETAIL_BIW]"
+                      dataType="wstr"
+                      length="2"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTDETAIL_BIW]"
+                      name="VTDETAIL_BIW" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTSTAT_BIW]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[VTSTAT_BIW]"
+                      name="VTSTAT_BIW" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[LOADDATE]"
+                      name="LOADDATE" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Private Cloud JHBQDDV02"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[COSP_VTYPE]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Connections[OleDbConnection]"
+                  connectionManagerID="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.RDM_Finance1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[LOADDATE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOADDATE"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[LOADDATE]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[VRGNG_OLTP]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="VRGNG_OLTP"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VRGNG_OLTP]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VRGNG_OLTP]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[WRTTP_OLTP]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="WRTTP_OLTP"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[WRTTP_OLTP]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[WRTTP_OLTP]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[VTYPE_BIW]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="VTYPE_BIW"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTYPE_BIW]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTYPE_BIW]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[MEASTYPE_BIW]"
+                      cachedDataType="wstr"
+                      cachedLength="6"
+                      cachedName="MEASTYPE_BIW"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[MEASTYPE_BIW]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[MEASTYPE_BIW]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[VTDETAIL_BIW]"
+                      cachedDataType="wstr"
+                      cachedLength="2"
+                      cachedName="VTDETAIL_BIW"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTDETAIL_BIW]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTDETAIL_BIW]" />
+                    <inputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].Columns[VTSTAT_BIW]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="VTSTAT_BIW"
+                      externalMetadataColumnId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTSTAT_BIW]"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output].Columns[VTSTAT_BIW]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[LOADDATE]"
+                      dataType="dbTimeStamp"
+                      name="LOADDATE" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[COSPVTYPEID]"
+                      dataType="i8"
+                      name="COSPVTYPEID" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VRGNG_OLTP]"
+                      dataType="wstr"
+                      length="4"
+                      name="VRGNG_OLTP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[WRTTP_OLTP]"
+                      dataType="wstr"
+                      length="2"
+                      name="WRTTP_OLTP" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTYPE_BIW]"
+                      dataType="wstr"
+                      length="3"
+                      name="VTYPE_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[MEASTYPE_BIW]"
+                      dataType="wstr"
+                      length="6"
+                      name="MEASTYPE_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTDETAIL_BIW]"
+                      dataType="wstr"
+                      length="2"
+                      name="VTDETAIL_BIW" />
+                    <externalMetadataColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input].ExternalColumns[VTSTAT_BIW]"
+                      dataType="wstr"
+                      length="1"
+                      name="VTSTAT_BIW" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Copy COSP_VTYPE From Private Cloud.Paths[OLE DB Source Output]"
+              endId="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Local Table COSP_VTYPE"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{ABD10638-19D7-4ACE-B2D2-A8C2B727F165}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Local Table COSP_VTYPE"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{600FBD70-AD92-426E-B40A-AEBB216CA1B7}"
+          SQLTask:SqlStatementSource="truncate table staging.COSP_VTYPE&#xA; " xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{14CE8694-FDB2-4357-9F1C-B176FCDF0C19}"
+      DTS:From="Package\Truncate Local Table COSP_VTYPE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Copy COSP_VTYPE From Private Cloud" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="260,41.6"
+          Id="Package\Copy COSP_VTYPE From Private Cloud"
+          TopLeft="37.8571435018462,94.8235307416289" />
+        <NodeLayout
+          Size="242.4,41.6"
+          Id="Package\Truncate Local Table COSP_VTYPE"
+          TopLeft="35.7142863224964,29.0588239369508" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="156.914286322496,70.6588239369508">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.9428571793498,24.1647068046781"
+              Start="0,0"
+              End="10.9428571793498,16.6647068046781">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.08235340233905" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.08235340233905"
+                    Point2="0,12.0823534023391"
+                    Point3="4,12.0823534023391" />
+                  <mssgle:LineSegment
+                    End="6.9428571793498,12.0823534023391" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.9428571793498,12.0823534023391"
+                    Point2="10.9428571793498,12.0823534023391"
+                    Point3="10.9428571793498,16.0823534023391" />
+                  <mssgle:LineSegment
+                    End="10.9428571793498,16.6647068046781" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Copy COSP_VTYPE From Private Cloud">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="240,41.6"
+          Id="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02"
+          TopLeft="45.2857151250448,89.823530923949" />
+        <NodeLayout
+          Size="239.2,41.6"
+          Id="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE"
+          TopLeft="45.2857151250448,25.2352944715625" />
+        <EdgeLayout
+          Id="Package\Copy COSP_VTYPE From Private Cloud.Paths[OLE DB Source Output]"
+          TopLeft="165.085715125045,66.8352944715625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,22.9882364523865"
+              Start="0,0"
+              End="0,15.4882364523865">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.4882364523865" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy COSP_VTYPE From Private Cloud\JHBQDDV02 staging COSP_VTYPE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Copy COSP_VTYPE From Private Cloud\Private Cloud JHBQDDV02">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
