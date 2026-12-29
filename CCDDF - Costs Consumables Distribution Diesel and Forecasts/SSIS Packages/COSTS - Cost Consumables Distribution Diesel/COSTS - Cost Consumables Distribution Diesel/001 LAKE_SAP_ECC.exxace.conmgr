@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="001 LAKE_SAP_ECC.exxace"
+  DTS:DTSID="{61A84C8D-4EAC-4EB3-988E-88536DEE70CE}"
+  DTS:CreationName="ODBC">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

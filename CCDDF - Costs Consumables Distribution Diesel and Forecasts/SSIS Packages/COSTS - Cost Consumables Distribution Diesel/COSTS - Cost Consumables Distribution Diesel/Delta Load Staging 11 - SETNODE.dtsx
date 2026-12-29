@@ -1,0 +1,820 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{58917B38-0D01-4455-A1AF-4845C2A8A23B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Delta Load Staging 11 - SETNODE"
+  DTS:PackageType="5"
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{91D3C0F0-1927-417F-8606-CCEE3E717D89}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{A1A500BC-93E8-4FA0-9A72-0807D0540F78}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{295C1E1C-9140-4837-9974-6E3EB1227398}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{61273AF0-F00C-444C-819B-6BEA601A73A9}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{AB337D69-1403-45AC-99D9-F7A2237BC6AE}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{C1BC031D-C027-477D-8933-3F6801BB4366}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{FA3972AF-5586-47D4-A9F3-AC6E4B590A89}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{FA3972AF-5586-47D4-A9F3-AC6E4B590A89}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load staging SETNODE from LAKE_SAP_ECC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{866C75CA-D7EA-418B-A49A-664E22BA0830}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging SETNODE from LAKE_SAP_ECC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Create Column LOAD_DATE_STAGING"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      name="LOAD_DATE_STAGING"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Load Into Staging SETNODE"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"staging"."SETNODE"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">88888888</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Connections[IDbConnection]"
+                  connectionManagerID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dev RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SETCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SETCLASS"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SETCLASS]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETCLASS]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SUBCLASS]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SUBCLASS"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBCLASS]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBCLASS]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SETNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SETNAME"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SETNAME]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETNAME]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[LINEID]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="LINEID"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[LINEID]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LINEID]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SUBSETCLS]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="SUBSETCLS"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETCLS]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETCLS]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SUBSETSCLS]"
+                      cachedDataType="wstr"
+                      cachedLength="12"
+                      cachedName="SUBSETSCLS"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETSCLS]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETSCLS]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SUBSETNAME]"
+                      cachedDataType="wstr"
+                      cachedLength="24"
+                      cachedName="SUBSETNAME"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETNAME]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETNAME]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[SEQNR]"
+                      cachedDataType="i4"
+                      cachedName="SEQNR"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SEQNR]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SEQNR]" />
+                    <inputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].Columns[LOAD_DATE_STAGING]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOAD_DATE_STAGING"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      name="LINEID" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SUBSETCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBSETSCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SUBSETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[SEQNR]"
+                      dataType="i4"
+                      name="SEQNR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Load SETNODE from LAKE_SAP_ECC"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * 
+from dbo.SETNODE
+where (SETCLASS  = '0102' and SUBCLASS = 'ISCO')
+   or (SETCLASS  = '0101' and SUBCLASS = 'IM01')</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."CSKS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Connections[IDbConnection]"
+                  connectionManagerID="{2BBFBB3E-1B02-4B04-BA0D-3C1204ECF88B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Prod LAKE_SAP_ECC]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SETCLASS]"
+                      length="4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETCLASS]"
+                      name="SETCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBCLASS]"
+                      length="12"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBCLASS]"
+                      name="SUBCLASS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SETNAME]"
+                      length="24"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SETNAME]"
+                      name="SETNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LINEID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LINEID]"
+                      length="10"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LINEID]"
+                      name="LINEID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETCLS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETCLS]"
+                      length="4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETCLS]"
+                      name="SUBSETCLS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETSCLS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETSCLS]"
+                      length="12"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETSCLS]"
+                      name="SUBSETSCLS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETNAME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETNAME]"
+                      length="24"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SUBSETNAME]"
+                      name="SUBSETNAME"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SEQNR]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SEQNR]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SEQNR]"
+                      name="SEQNR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SETCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBCLASS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      name="LINEID" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      name="SUBSETCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      name="SUBSETSCLS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      name="SUBSETNAME" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SEQNR]"
+                      dataType="i4"
+                      name="SEQNR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SETCLASS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SETCLASS]"
+                      name="SETCLASS" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBCLASS]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBCLASS]"
+                      name="SUBCLASS" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SETNAME]"
+                      name="SETNAME" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LINEID]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LINEID]"
+                      name="LINEID" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETCLS]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETCLS]"
+                      name="SUBSETCLS" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETSCLS]"
+                      dataType="wstr"
+                      length="12"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETSCLS]"
+                      name="SUBSETSCLS" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETNAME]"
+                      dataType="wstr"
+                      length="24"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SUBSETNAME]"
+                      name="SUBSETNAME" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SEQNR]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SEQNR]"
+                      name="SEQNR" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load staging SETNODE from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+              endId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+              name="ADO NET Source Output"
+              startId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\Load staging SETNODE from LAKE_SAP_ECC.Paths[Derived Column Output]"
+              endId="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE.Inputs[ADO NET Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging Table SETNODE"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{669B892A-3914-46D6-AC2C-B9839DBCEC4D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging Table SETNODE"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}"
+          SQLTask:SqlStatementSource="truncate table staging.SETNODE" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{898593F5-349D-4F70-84C0-FCC3EE1A4644}"
+      DTS:From="Package\Truncate staging Table SETNODE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load staging SETNODE from LAKE_SAP_ECC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="298.4,41.6"
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC"
+          TopLeft="72.4999971191089,139.73333363639" />
+        <NodeLayout
+          Size="299.2,41.6"
+          Id="Package\Truncate staging Table SETNODE"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="221.899997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load staging SETNODE from LAKE_SAP_ECC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="262.4,41.6"
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE"
+          TopLeft="108.333333598243,233.400000495911" />
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+          TopLeft="109.166662328773,145.600001157125" />
+        <NodeLayout
+          Size="261.6,41.6"
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC"
+          TopLeft="109,62" />
+        <EdgeLayout
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC.Paths[Derived Column Output]"
+          TopLeft="240.749997963508,187.200001157125">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.199999338786"
+              Start="0,0"
+              End="0,38.699999338786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.699999338786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load staging SETNODE from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+          TopLeft="240.883331164387,103.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.000001157125"
+              Start="0,0"
+              End="0,34.500001157125">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.500001157125" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging SETNODE from LAKE_SAP_ECC\Load Into Staging SETNODE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging SETNODE from LAKE_SAP_ECC\Load SETNODE from LAKE_SAP_ECC">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
