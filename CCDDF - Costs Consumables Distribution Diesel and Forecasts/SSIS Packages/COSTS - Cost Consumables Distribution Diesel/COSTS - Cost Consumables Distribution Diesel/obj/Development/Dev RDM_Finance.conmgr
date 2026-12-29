@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="Dev RDM_Finance"
+  DTS:DTSID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-RDM_COST-{FCF11016-C6D3-41F7-B295-D642BDFC59E4}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

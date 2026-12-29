@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<BuildLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ProjectInfo>
+    <Name>RDM_COST</Name>
+    <LastWriteTime>2026-10-21T00:00:08.7135853Z</LastWriteTime>
+    <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+  </ProjectInfo>
+  <LastBuildInfos>
+    <ProjectBuildItemInfo>
+      <Name>RDM_COST_All.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.3925615Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>11 Load ecc.RD_CostCenter.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.4396872Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>12 Load ecc.RD_CostCenterDescription.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.4771672Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>13 Load ecc.RD_CostElementDescription.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.5148987Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>14 Load staging.CostCenter_CC and CostElementHeirarchy.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.5602402Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>15 Load staging.ActualBudgetCosts.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.5923013Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>16 Load staging.ActualBudgetCosts Parameters.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.6320751Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>17 Load fact staging.ActualBudgetCosts.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.6660356Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>18 Load dim CostElementHierarchy.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.7041595Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>ZZ Load staging.COSS from Private Lake.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.7629377Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 01 - COSP.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.8515978Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 02 - COSP_VTYPE.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.895136Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 03 - COSS.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.9584584Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 04 - CSKA.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:57.9978767Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.0166959Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 99 - Diesel.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.0550548Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 12 - TKA09.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.0921273Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 11 - SETNODE.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.1260417Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 10 - SETLEAF.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.1588908Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 09 - SETHEADERT.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.1968946Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 08 - CSKU.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.2345537Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 07 - CSKT.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.2756674Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 06 - CSKS.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.3253926Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 05 - CSKB.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.3615036Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Delta Load Staging 13 - COVP.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.4125151Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Transfer Cost Data Transactions.dtsx</Name>
+      <LastWriteTime>2026-10-20T23:27:58.4570257Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Diesel - Load.dtsx</Name>
+      <LastWriteTime>2026-10-21T00:00:08.2120208Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+  </LastBuildInfos>
+</BuildLog>

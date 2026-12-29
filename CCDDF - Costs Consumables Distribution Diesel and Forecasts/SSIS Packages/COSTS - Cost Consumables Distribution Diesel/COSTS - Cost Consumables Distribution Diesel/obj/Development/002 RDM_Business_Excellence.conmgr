@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="002 RDM_Business_Excellence"
+  DTS:DTSID="{34165DED-D041-4A56-A52C-CB0C282C8B36}"
+  DTS:CreationName="ADO">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-002.database.windows.net;User ID=exxace;Initial Catalog=RDM_Business_Excellence;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

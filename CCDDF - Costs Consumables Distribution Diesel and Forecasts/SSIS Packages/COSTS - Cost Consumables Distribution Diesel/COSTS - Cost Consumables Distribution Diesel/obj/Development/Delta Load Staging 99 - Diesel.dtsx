@@ -1,0 +1,2045 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{0E8F831F-4305-4BC9-B52D-9BFF73712F2C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Delta Load Staging 99 - Diesel"
+  DTS:PackageType="5"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{88578699-08FF-4F29-9760-D9769E75076A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{3E57B497-7D5C-4467-BE26-D5C61BEE5F67}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{7DE5A9A4-5FBA-4D61-934A-D93BC93CF6D3}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{73D59DD6-D65A-4A90-BB5D-025E2BE188AC}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{26D4B8FF-891F-4C90-8DCF-0F9A0CF6CCB3}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{76049C1B-D0A6-4259-B184-8D31AA32FA7C}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-002.database.windows.net.RDM_Business_Excellence.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{CDA509C2-7C11-4A31-87F6-8CC73CA5E947}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-002.database.windows.net.RDM_Business_Excellence.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-002.database.windows.net;User ID=exxace;Initial Catalog=RDM_Business_Excellence;Persist Security Info=True;Application Name=SSIS-Delta Load Staging 99 - Diesel-{CDA509C2-7C11-4A31-87F6-8CC73CA5E947}exxaroen-ent-prd-ssv-002.database.windows.net.RDM_Bu;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-002.database.windows.net.RDM_SAP_BW.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{8FC03FA7-659B-4B13-B007-009AA834F44D}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-002.database.windows.net.RDM_SAP_BW.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-002.database.windows.net;User ID=exxace;Initial Catalog=RDM_SAP_BW;Persist Security Info=True;Application Name=SSIS-Delta Load Staging 99 - Diesel-{8FC03FA7-659B-4B13-B007-009AA834F44D}exxaroen-ent-prd-ssv-002.database.windows.net.RDM_SA;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{1E8E5654-00AB-4026-9A60-1D27D38A8D4A}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{1E8E5654-00AB-4026-9A60-1D27D38A8D4A}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load staging COSP from LAKE_SAP_ECC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{5AB7E288-3C7B-466B-A340-9FD7FEEE13CB}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging COSP from LAKE_SAP_ECC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Create Column LOAD_DATE_STAGING"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      name="LOAD_DATE_STAGING"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Load COSP from Diesel Transactions"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [ID]
+      ,[TransactionId]
+      ,[TransactionType]
+      ,[Date]
+      ,[TransactionStartDatetime]
+      ,[TransactionEndDatetime]
+      ,[BusinessUnit]
+      ,[BowserCode]
+      ,[BowserRegistrationNumber]
+      ,[Asset Fleet Owner]
+      ,[FleetOwnerType]
+      ,[Asset Type]
+      ,[AssetDecription]
+      ,[Asset Tag]
+      ,[Location]
+      ,[AssetFunction]
+      ,[RegistrationNumber]
+      ,[Manufacturer]
+      ,[Controller]
+      ,[Model]
+      ,[Cost Code]
+      ,[Operator]
+      ,[PersonnelType]
+      ,[User Tag]
+      ,[Unit of Measure]
+      ,[StartOdometer]
+      ,[EndOdometer]
+      ,[KilometersTravelled]
+      ,[HoursOperated]
+      ,[ReceiptVolume]
+      ,[DispenseVolume]
+      ,[FillingVolume]
+      ,[Litres]
+      ,[DieselBurnRatePerKm(l/km)]
+      ,[FuelEfficiency(km/l)]
+      ,[Diesel Burn Rate (L/hr)]
+      ,[Fuel Efficiency (hr/L)]
+      ,[DieselPrice(R)]
+      ,[Total(R)]
+      ,[LastUpdatedDate]
+      ,[HourGroupId]
+      ,[GroupStart]
+      ,[GroupEnd]
+      ,[TransactionCount]
+  FROM [diesel].[uvw_DieselTransactionAnalysis]</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."CSKS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[exxaroen-ent-prd-ssv-002.database.windows.net.RDM_Business_Excellence.exxace1]"
+                  connectionManagerRefId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-002.database.windows.net.RDM_Business_Excellence.exxace1]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[ID]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ID]"
+                      name="ID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionId]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionId]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionId]"
+                      name="TransactionId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionType]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionType]"
+                      name="TransactionType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Date]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionStartDatetime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionStartDatetime]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionStartDatetime]"
+                      name="TransactionStartDatetime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionEndDatetime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionEndDatetime]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionEndDatetime]"
+                      name="TransactionEndDatetime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BusinessUnit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BusinessUnit]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BusinessUnit]"
+                      name="BusinessUnit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserCode]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BowserCode]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserCode]"
+                      name="BowserCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserRegistrationNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BowserRegistrationNumber]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserRegistrationNumber]"
+                      name="BowserRegistrationNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Fleet Owner]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Fleet Owner]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Fleet Owner]"
+                      name="Asset Fleet Owner"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FleetOwnerType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FleetOwnerType]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FleetOwnerType]"
+                      name="FleetOwnerType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Type]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Type]"
+                      name="Asset Type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetDecription]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[AssetDecription]"
+                      length="255"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetDecription]"
+                      name="AssetDecription"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Tag]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Tag]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Tag]"
+                      name="Asset Tag"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Location]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Location]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Location]"
+                      name="Location"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetFunction]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[AssetFunction]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetFunction]"
+                      name="AssetFunction"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[RegistrationNumber]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[RegistrationNumber]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[RegistrationNumber]"
+                      name="RegistrationNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Manufacturer]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Manufacturer]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Manufacturer]"
+                      name="Manufacturer"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Controller]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Controller]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Controller]"
+                      name="Controller"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Model]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Model]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Model]"
+                      name="Model"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Cost Code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Cost Code]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Cost Code]"
+                      name="Cost Code"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Operator]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Operator]"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Operator]"
+                      name="Operator"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[PersonnelType]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[PersonnelType]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[PersonnelType]"
+                      name="PersonnelType"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[User Tag]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[User Tag]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[User Tag]"
+                      name="User Tag"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Unit of Measure]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Unit of Measure]"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Unit of Measure]"
+                      name="Unit of Measure"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[StartOdometer]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[StartOdometer]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[StartOdometer]"
+                      name="StartOdometer"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[EndOdometer]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[EndOdometer]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[EndOdometer]"
+                      name="EndOdometer"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[KilometersTravelled]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[KilometersTravelled]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[KilometersTravelled]"
+                      name="KilometersTravelled"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HoursOperated]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[HoursOperated]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HoursOperated]"
+                      name="HoursOperated"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ReceiptVolume]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[ReceiptVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ReceiptVolume]"
+                      name="ReceiptVolume"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DispenseVolume]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DispenseVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DispenseVolume]"
+                      name="DispenseVolume"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FillingVolume]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FillingVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FillingVolume]"
+                      name="FillingVolume"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Litres]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Litres]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Litres]"
+                      name="Litres"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselBurnRatePerKm(l/km)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DieselBurnRatePerKm(l/km)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselBurnRatePerKm(l/km)]"
+                      name="DieselBurnRatePerKm(l/km)"
+                      precision="18"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FuelEfficiency(km/l)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FuelEfficiency(km/l)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FuelEfficiency(km/l)]"
+                      name="FuelEfficiency(km/l)"
+                      precision="18"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Diesel Burn Rate (L/hr)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Diesel Burn Rate (L/hr)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Diesel Burn Rate (L/hr)]"
+                      name="Diesel Burn Rate (L/hr)"
+                      precision="18"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Fuel Efficiency (hr/L)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Fuel Efficiency (hr/L)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Fuel Efficiency (hr/L)]"
+                      name="Fuel Efficiency (hr/L)"
+                      precision="18"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselPrice(R)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DieselPrice(R)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselPrice(R)]"
+                      name="DieselPrice(R)"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Total(R)]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Total(R)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Total(R)]"
+                      name="Total(R)"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[LastUpdatedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[LastUpdatedDate]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[LastUpdatedDate]"
+                      name="LastUpdatedDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HourGroupId]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[HourGroupId]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HourGroupId]"
+                      name="HourGroupId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupStart]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[GroupStart]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupStart]"
+                      name="GroupStart"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupEnd]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[GroupEnd]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupEnd]"
+                      name="GroupEnd"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionCount]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionCount]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionCount]"
+                      name="TransactionCount"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionId]"
+                      dataType="i8"
+                      name="TransactionId" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="50"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Date]"
+                      dataType="dbDate"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionStartDatetime]"
+                      dataType="dbTimeStamp"
+                      name="TransactionStartDatetime" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionEndDatetime]"
+                      dataType="dbTimeStamp"
+                      name="TransactionEndDatetime" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BusinessUnit]"
+                      dataType="wstr"
+                      length="100"
+                      name="BusinessUnit" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BowserCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="BowserCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[BowserRegistrationNumber]"
+                      dataType="wstr"
+                      length="100"
+                      name="BowserRegistrationNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Fleet Owner]"
+                      dataType="wstr"
+                      length="100"
+                      name="Asset Fleet Owner" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FleetOwnerType]"
+                      dataType="wstr"
+                      length="50"
+                      name="FleetOwnerType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Type]"
+                      dataType="wstr"
+                      length="100"
+                      name="Asset Type" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[AssetDecription]"
+                      dataType="wstr"
+                      length="255"
+                      name="AssetDecription" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Asset Tag]"
+                      dataType="wstr"
+                      length="50"
+                      name="Asset Tag" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Location]"
+                      dataType="wstr"
+                      length="100"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[AssetFunction]"
+                      dataType="wstr"
+                      length="100"
+                      name="AssetFunction" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[RegistrationNumber]"
+                      dataType="wstr"
+                      length="50"
+                      name="RegistrationNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Manufacturer]"
+                      dataType="wstr"
+                      length="100"
+                      name="Manufacturer" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Controller]"
+                      dataType="wstr"
+                      length="100"
+                      name="Controller" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Model]"
+                      dataType="wstr"
+                      length="100"
+                      name="Model" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Cost Code]"
+                      dataType="wstr"
+                      length="50"
+                      name="Cost Code" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Operator]"
+                      dataType="wstr"
+                      length="100"
+                      name="Operator" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[PersonnelType]"
+                      dataType="wstr"
+                      length="50"
+                      name="PersonnelType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[User Tag]"
+                      dataType="wstr"
+                      length="50"
+                      name="User Tag" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Unit of Measure]"
+                      dataType="wstr"
+                      length="50"
+                      name="Unit of Measure" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[StartOdometer]"
+                      dataType="numeric"
+                      name="StartOdometer"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[EndOdometer]"
+                      dataType="numeric"
+                      name="EndOdometer"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[KilometersTravelled]"
+                      dataType="numeric"
+                      name="KilometersTravelled"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[HoursOperated]"
+                      dataType="numeric"
+                      name="HoursOperated"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[ReceiptVolume]"
+                      dataType="numeric"
+                      name="ReceiptVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DispenseVolume]"
+                      dataType="numeric"
+                      name="DispenseVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FillingVolume]"
+                      dataType="numeric"
+                      name="FillingVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Litres]"
+                      dataType="numeric"
+                      name="Litres"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DieselBurnRatePerKm(l/km)]"
+                      dataType="numeric"
+                      name="DieselBurnRatePerKm(l/km)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[FuelEfficiency(km/l)]"
+                      dataType="numeric"
+                      name="FuelEfficiency(km/l)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Diesel Burn Rate (L/hr)]"
+                      dataType="numeric"
+                      name="Diesel Burn Rate (L/hr)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Fuel Efficiency (hr/L)]"
+                      dataType="numeric"
+                      name="Fuel Efficiency (hr/L)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[DieselPrice(R)]"
+                      dataType="numeric"
+                      name="DieselPrice(R)"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[Total(R)]"
+                      dataType="numeric"
+                      name="Total(R)"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[LastUpdatedDate]"
+                      dataType="dbTimeStamp"
+                      name="LastUpdatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[HourGroupId]"
+                      dataType="i4"
+                      name="HourGroupId" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[GroupStart]"
+                      dataType="dbTimeStamp2"
+                      name="GroupStart" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[GroupEnd]"
+                      dataType="dbTimeStamp2"
+                      name="GroupEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].ExternalColumns[TransactionCount]"
+                      dataType="i4"
+                      name="TransactionCount" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ID]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ID]"
+                      name="ID" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionId]"
+                      dataType="i8"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionId]"
+                      name="TransactionId" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionType]"
+                      name="TransactionType" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Date]"
+                      name="Date" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionStartDatetime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionStartDatetime]"
+                      name="TransactionStartDatetime" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionEndDatetime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionEndDatetime]"
+                      name="TransactionEndDatetime" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BusinessUnit]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BusinessUnit]"
+                      name="BusinessUnit" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BowserCode]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BowserCode]"
+                      name="BowserCode" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BowserRegistrationNumber]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[BowserRegistrationNumber]"
+                      name="BowserRegistrationNumber" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Fleet Owner]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Fleet Owner]"
+                      name="Asset Fleet Owner" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FleetOwnerType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FleetOwnerType]"
+                      name="FleetOwnerType" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Type]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Type]"
+                      name="Asset Type" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[AssetDecription]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[AssetDecription]"
+                      name="AssetDecription" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Tag]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Asset Tag]"
+                      name="Asset Tag" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Location]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Location]"
+                      name="Location" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[AssetFunction]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[AssetFunction]"
+                      name="AssetFunction" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[RegistrationNumber]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[RegistrationNumber]"
+                      name="RegistrationNumber" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Manufacturer]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Manufacturer]"
+                      name="Manufacturer" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Controller]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Controller]"
+                      name="Controller" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Model]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Model]"
+                      name="Model" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Cost Code]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Cost Code]"
+                      name="Cost Code" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Operator]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Operator]"
+                      name="Operator" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[PersonnelType]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[PersonnelType]"
+                      name="PersonnelType" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[User Tag]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[User Tag]"
+                      name="User Tag" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Unit of Measure]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Unit of Measure]"
+                      name="Unit of Measure" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[StartOdometer]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[StartOdometer]"
+                      name="StartOdometer"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[EndOdometer]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[EndOdometer]"
+                      name="EndOdometer"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[KilometersTravelled]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[KilometersTravelled]"
+                      name="KilometersTravelled"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[HoursOperated]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[HoursOperated]"
+                      name="HoursOperated"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ReceiptVolume]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ReceiptVolume]"
+                      name="ReceiptVolume"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DispenseVolume]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DispenseVolume]"
+                      name="DispenseVolume"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FillingVolume]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FillingVolume]"
+                      name="FillingVolume"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Litres]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Litres]"
+                      name="Litres"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DieselBurnRatePerKm(l/km)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DieselBurnRatePerKm(l/km)]"
+                      name="DieselBurnRatePerKm(l/km)"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FuelEfficiency(km/l)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[FuelEfficiency(km/l)]"
+                      name="FuelEfficiency(km/l)"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Diesel Burn Rate (L/hr)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Diesel Burn Rate (L/hr)]"
+                      name="Diesel Burn Rate (L/hr)"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Fuel Efficiency (hr/L)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Fuel Efficiency (hr/L)]"
+                      name="Fuel Efficiency (hr/L)"
+                      precision="18"
+                      scale="3" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DieselPrice(R)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[DieselPrice(R)]"
+                      name="DieselPrice(R)"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Total(R)]"
+                      dataType="numeric"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[Total(R)]"
+                      name="Total(R)"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[LastUpdatedDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[LastUpdatedDate]"
+                      name="LastUpdatedDate" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[HourGroupId]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[HourGroupId]"
+                      name="HourGroupId" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[GroupStart]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[GroupStart]"
+                      name="GroupStart" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[GroupEnd]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[GroupEnd]"
+                      name="GroupEnd" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionCount]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[TransactionCount]"
+                      name="TransactionCount" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Load Into Staging COSP"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."DieselStg"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">88888888</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[ID]"
+                      cachedDataType="i4"
+                      cachedName="ID"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[ID]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ID]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[TransactionId]"
+                      cachedDataType="i8"
+                      cachedName="TransactionId"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionId]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionId]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[TransactionType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="TransactionType"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionType]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionType]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Date]"
+                      cachedDataType="dbDate"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Date]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[TransactionStartDatetime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="TransactionStartDatetime"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionStartDatetime]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionStartDatetime]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[TransactionEndDatetime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="TransactionEndDatetime"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionEndDatetime]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionEndDatetime]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[BusinessUnit]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BusinessUnit"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BusinessUnit]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BusinessUnit]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[BowserCode]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BowserCode"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BowserCode]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserCode]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[BowserRegistrationNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="BowserRegistrationNumber"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BowserRegistrationNumber]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[BowserRegistrationNumber]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Asset Fleet Owner]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Asset Fleet Owner"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Fleet Owner]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Fleet Owner]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[FleetOwnerType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="FleetOwnerType"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FleetOwnerType]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FleetOwnerType]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Asset Type]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Asset Type"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Type]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Type]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[AssetDecription]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AssetDecription"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[AssetDecription]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetDecription]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Asset Tag]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Asset Tag"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Tag]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Asset Tag]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Location]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Location"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Location]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Location]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[AssetFunction]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="AssetFunction"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[AssetFunction]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[AssetFunction]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[RegistrationNumber]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="RegistrationNumber"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[RegistrationNumber]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[RegistrationNumber]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Manufacturer]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Manufacturer"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Manufacturer]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Manufacturer]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Controller]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Controller"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Controller]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Controller]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Model]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Model"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Model]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Model]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Cost Code]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Cost Code"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Cost Code]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Cost Code]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Operator]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Operator"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Operator]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Operator]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[PersonnelType]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="PersonnelType"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[PersonnelType]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[PersonnelType]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[User Tag]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="User Tag"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[User Tag]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[User Tag]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Unit of Measure]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Unit of Measure"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Unit of Measure]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Unit of Measure]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[StartOdometer]"
+                      cachedDataType="numeric"
+                      cachedName="StartOdometer"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[StartOdometer]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[StartOdometer]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[EndOdometer]"
+                      cachedDataType="numeric"
+                      cachedName="EndOdometer"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[EndOdometer]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[EndOdometer]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[KilometersTravelled]"
+                      cachedDataType="numeric"
+                      cachedName="KilometersTravelled"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[KilometersTravelled]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[KilometersTravelled]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[HoursOperated]"
+                      cachedDataType="numeric"
+                      cachedName="HoursOperated"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[HoursOperated]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HoursOperated]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[ReceiptVolume]"
+                      cachedDataType="numeric"
+                      cachedName="ReceiptVolume"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[ReceiptVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[ReceiptVolume]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[DispenseVolume]"
+                      cachedDataType="numeric"
+                      cachedName="DispenseVolume"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DispenseVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DispenseVolume]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[FillingVolume]"
+                      cachedDataType="numeric"
+                      cachedName="FillingVolume"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FillingVolume]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FillingVolume]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Litres]"
+                      cachedDataType="numeric"
+                      cachedName="Litres"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Litres]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Litres]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[DieselBurnRatePerKm(l/km)]"
+                      cachedDataType="numeric"
+                      cachedName="DieselBurnRatePerKm(l/km)"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DieselBurnRatePerKm(l/km)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselBurnRatePerKm(l/km)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[FuelEfficiency(km/l)]"
+                      cachedDataType="numeric"
+                      cachedName="FuelEfficiency(km/l)"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FuelEfficiency(km/l)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[FuelEfficiency(km/l)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Diesel Burn Rate (L/hr)]"
+                      cachedDataType="numeric"
+                      cachedName="Diesel Burn Rate (L/hr)"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Diesel Burn Rate (L/hr)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Diesel Burn Rate (L/hr)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Fuel Efficiency (hr/L)]"
+                      cachedDataType="numeric"
+                      cachedName="Fuel Efficiency (hr/L)"
+                      cachedPrecision="18"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Fuel Efficiency (hr/L)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Fuel Efficiency (hr/L)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[DieselPrice(R)]"
+                      cachedDataType="numeric"
+                      cachedName="DieselPrice(R)"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DieselPrice(R)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[DieselPrice(R)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[Total(R)]"
+                      cachedDataType="numeric"
+                      cachedName="Total(R)"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Total(R)]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[Total(R)]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[LastUpdatedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LastUpdatedDate"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[LastUpdatedDate]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[LastUpdatedDate]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[HourGroupId]"
+                      cachedDataType="i4"
+                      cachedName="HourGroupId"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[HourGroupId]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[HourGroupId]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[GroupStart]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="GroupStart"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[GroupStart]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupStart]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[GroupEnd]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="GroupEnd"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[GroupEnd]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[GroupEnd]" />
+                    <inputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].Columns[TransactionCount]"
+                      cachedDataType="i4"
+                      cachedName="TransactionCount"
+                      externalMetadataColumnId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionCount]"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output].Columns[TransactionCount]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionId]"
+                      dataType="i8"
+                      name="TransactionId" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionType]"
+                      dataType="wstr"
+                      length="50"
+                      name="TransactionType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Date]"
+                      dataType="dbTimeStamp"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionStartDatetime]"
+                      dataType="dbTimeStamp"
+                      name="TransactionStartDatetime" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionEndDatetime]"
+                      dataType="dbTimeStamp"
+                      name="TransactionEndDatetime" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BusinessUnit]"
+                      dataType="wstr"
+                      length="100"
+                      name="BusinessUnit" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BowserCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="BowserCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[BowserRegistrationNumber]"
+                      dataType="wstr"
+                      length="100"
+                      name="BowserRegistrationNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Fleet Owner]"
+                      dataType="wstr"
+                      length="100"
+                      name="Asset Fleet Owner" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FleetOwnerType]"
+                      dataType="wstr"
+                      length="50"
+                      name="FleetOwnerType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Type]"
+                      dataType="wstr"
+                      length="100"
+                      name="Asset Type" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[AssetDecription]"
+                      dataType="wstr"
+                      length="255"
+                      name="AssetDecription" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Asset Tag]"
+                      dataType="wstr"
+                      length="50"
+                      name="Asset Tag" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Location]"
+                      dataType="wstr"
+                      length="100"
+                      name="Location" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[AssetFunction]"
+                      dataType="wstr"
+                      length="100"
+                      name="AssetFunction" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[RegistrationNumber]"
+                      dataType="wstr"
+                      length="50"
+                      name="RegistrationNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Manufacturer]"
+                      dataType="wstr"
+                      length="100"
+                      name="Manufacturer" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Controller]"
+                      dataType="wstr"
+                      length="100"
+                      name="Controller" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Model]"
+                      dataType="wstr"
+                      length="100"
+                      name="Model" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Cost Code]"
+                      dataType="wstr"
+                      length="50"
+                      name="Cost Code" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Operator]"
+                      dataType="wstr"
+                      length="100"
+                      name="Operator" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[PersonnelType]"
+                      dataType="wstr"
+                      length="50"
+                      name="PersonnelType" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[User Tag]"
+                      dataType="wstr"
+                      length="50"
+                      name="User Tag" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Unit of Measure]"
+                      dataType="wstr"
+                      length="50"
+                      name="Unit of Measure" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[StartOdometer]"
+                      dataType="numeric"
+                      name="StartOdometer"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[EndOdometer]"
+                      dataType="numeric"
+                      name="EndOdometer"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[KilometersTravelled]"
+                      dataType="numeric"
+                      name="KilometersTravelled"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[HoursOperated]"
+                      dataType="numeric"
+                      name="HoursOperated"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[ReceiptVolume]"
+                      dataType="numeric"
+                      name="ReceiptVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DispenseVolume]"
+                      dataType="numeric"
+                      name="DispenseVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FillingVolume]"
+                      dataType="numeric"
+                      name="FillingVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Litres]"
+                      dataType="numeric"
+                      name="Litres"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DieselBurnRatePerKm(l/km)]"
+                      dataType="numeric"
+                      name="DieselBurnRatePerKm(l/km)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[FuelEfficiency(km/l)]"
+                      dataType="numeric"
+                      name="FuelEfficiency(km/l)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Diesel Burn Rate (L/hr)]"
+                      dataType="numeric"
+                      name="Diesel Burn Rate (L/hr)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Fuel Efficiency (hr/L)]"
+                      dataType="numeric"
+                      name="Fuel Efficiency (hr/L)"
+                      precision="18"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[DieselPrice(R)]"
+                      dataType="numeric"
+                      name="DieselPrice(R)"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[Total(R)]"
+                      dataType="numeric"
+                      name="Total(R)"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[LastUpdatedDate]"
+                      dataType="dbTimeStamp"
+                      name="LastUpdatedDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[HourGroupId]"
+                      dataType="i4"
+                      name="HourGroupId" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[GroupStart]"
+                      dataType="dbTimeStamp"
+                      name="GroupStart" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[GroupEnd]"
+                      dataType="dbTimeStamp"
+                      name="GroupEnd" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input].ExternalColumns[TransactionCount]"
+                      dataType="i4"
+                      name="TransactionCount" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load staging COSP from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+              endId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+              name="ADO NET Source Output"
+              startId="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\Load staging COSP from LAKE_SAP_ECC.Paths[Derived Column Output]"
+              endId="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP.Inputs[ADO NET Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging Truncate DieselStg"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{377B1431-D91A-4FFE-95EB-0C043B00D158}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging Truncate DieselStg"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{73D59DD6-D65A-4A90-BB5D-025E2BE188AC}"
+          SQLTask:SqlStatementSource="truncate table dbo.DieselStg" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{15B8918F-82F1-41F0-A7EC-B60669DE7A0D}"
+      DTS:From="Package\Truncate staging Truncate DieselStg"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load staging COSP from LAKE_SAP_ECC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="277.6,41.6"
+          Id="Package\Load staging COSP from LAKE_SAP_ECC"
+          TopLeft="72.4999971191089,139.73333363639" />
+        <NodeLayout
+          Size="247.2,41.6"
+          Id="Package\Truncate staging Truncate DieselStg"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="196.099997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.2,60.0000000000001"
+              Start="0,0"
+              End="15.2,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="11.2,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.2,30"
+                    Point2="15.2,30"
+                    Point3="15.2,34" />
+                  <mssgle:LineSegment
+                    End="15.2,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load staging COSP from LAKE_SAP_ECC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="251.2,41.6"
+          Id="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions"
+          TopLeft="109,62" />
+        <NodeLayout
+          Size="264.8,41.6"
+          Id="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP"
+          TopLeft="108.333333598243,233.400000495911" />
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Load staging COSP from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+          TopLeft="109.166662328773,145.600001157125" />
+        <EdgeLayout
+          Id="Package\Load staging COSP from LAKE_SAP_ECC.Paths[Derived Column Output]"
+          TopLeft="241.349997963508,187.200001157125">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.199999338786"
+              Start="0,0"
+              End="0,38.699999338786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.699999338786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load staging COSP from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+          TopLeft="238.283331164386,103.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.000001157125"
+              Start="0,0"
+              End="0,34.500001157125">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.500001157125" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging COSP from LAKE_SAP_ECC\Load COSP from Diesel Transactions">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging COSP from LAKE_SAP_ECC\Load Into Staging COSP">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
