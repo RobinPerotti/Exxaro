@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<BuildLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ProjectInfo>
+    <Name>CPRD - Coal Performance Review Dashboard Data Load</Name>
+    <LastWriteTime>2026-12-13T19:09:30.388182Z</LastWriteTime>
+    <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+  </ProjectInfo>
+  <LastBuildInfos>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC01 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:02.9199905Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC11 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:02.9489998Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC02 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:02.9731151Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC03 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:02.991991Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC04 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.009991Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC05 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.0289938Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC06 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.0519921Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC07 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.0699918Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC12 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.0889922Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC08 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.1069913Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC09 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.1282395Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - FC10 - Load Latest Forecast.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.1462109Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - 2025 Actuals.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.1640616Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - 2025 Budget.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.1820633Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - 2026 Budgets.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.2050607Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load - 2024 Actuals.dtsx</Name>
+      <LastWriteTime>2026-12-13T19:08:03.2230612Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+  </LastBuildInfos>
+</BuildLog>

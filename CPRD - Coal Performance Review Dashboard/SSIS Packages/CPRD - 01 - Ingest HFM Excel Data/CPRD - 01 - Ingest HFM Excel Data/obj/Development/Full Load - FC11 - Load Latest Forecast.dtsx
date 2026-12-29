@@ -1,0 +1,2343 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/7/2026 2:12:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{1EC55A09-C723-4767-AA14-E1E0C805AE72}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Full Load - FC11 - Load Latest Forecast"
+  DTS:PackageType="5"
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{07E7E9E9-6A37-4C4A-8A4A-C3807699904A}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{A9D2605B-234B-470F-874E-F750EA789B23}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=F:\Development\CPRD\11 Coal Performance Dashboard data November 2026 (incl FC11) values.xlsx;Extended Properties=&quot;EXCEL 12.0 XML;HDR=NO&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{45F8D6BF-3CDF-4633-8A38-2118CDE5D66C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FinancialPeriod">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2FB8B989-2497-40B1-896F-E8B1A400A5B4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FinancialPeriodTxt">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F03B0706-3049-4F12-834E-4ECA9AAA1487}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FinancialYear">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F0287B7F-ED7D-423D-BC43-4B4C790F6CF2}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FinancialYeareTxt">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8D3933EE-E021-4D51-A379-3AD92E405B4C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FullDestinationPath">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1480E464-FB4D-4E14-A429-8EAEC6821BF4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FullMonthName">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B2DE4051-5300-4D5F-BF1B-419249BA077F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FullSourcePath">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C6F815A3-688D-4D49-B3E5-049308EB08D0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="LocalPath">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{857735D7-B0B8-42A1-B623-3D5A6A4E4233}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROCEDestinationPath">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DAFAA44C-4A1B-4B9E-97C7-F830BC65B2B0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ROCESourcePath">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BFF2B246-FFCB-44A8-856C-70A730C3DA9A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ScenarioSubCode">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8BFD195F-2984-4B38-9DD5-27302F451B2B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceFileName">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F11ECCAD-9F30-4FB4-A4E4-DD8D7F2B06A0}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceURL">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3711E763-F5E2-43E0-B7E6-761A3D91088A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="WorkSheet">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\FC11 November"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{43B70F82-F6F6-4080-8131-4BCE5EF3A673}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FC11 November"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\FC11 November\Coal Peroformance Data"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Coal Peroformance Data"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">FC11$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FC11 November\Coal Peroformance Data.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F1]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F1]"
+                      name="F1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F2]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F2]"
+                      name="F2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F3]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F3]"
+                      name="F3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F4]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F4]"
+                      name="F4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F5]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F5]"
+                      name="F5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F6]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F6]"
+                      name="F6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F7]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F7]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F7]"
+                      name="F7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F8]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F8]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F8]"
+                      name="F8"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F9]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F9]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F9]"
+                      name="F9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F10]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F10]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F10]"
+                      name="F10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F11]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F11]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F11]"
+                      name="F11"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F12]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F12]"
+                      name="F12"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F13]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F13]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F13]"
+                      name="F13"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F14]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F14]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F14]"
+                      name="F14"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F15]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F15]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F15]"
+                      name="F15"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F16]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F16]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F16]"
+                      name="F16"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F17]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F17]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F17]"
+                      name="F17"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F18]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F18]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F18]"
+                      name="F18"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F19]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F19]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F19]"
+                      name="F19"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F20]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F20]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F20]"
+                      name="F20"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F21]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F21]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F21]"
+                      name="F21"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F22]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F22]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F22]"
+                      name="F22"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F23]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F23]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F23]"
+                      name="F23"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F24]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F24]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F24]"
+                      name="F24"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F25]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F25]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F25]"
+                      name="F25"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F26]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F26]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F26]"
+                      name="F26"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F27]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F27]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F27]"
+                      name="F27"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F28]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F28]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F28]"
+                      name="F28"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F29]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F29]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F29]"
+                      name="F29"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F30]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F30]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F30]"
+                      name="F30"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F31]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F31]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F31]"
+                      name="F31"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F32]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F32]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F32]"
+                      name="F32"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F33]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F33]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F33]"
+                      name="F33"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F34]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F34]"
+                      name="F34"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F35]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F35]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F35]"
+                      name="F35"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F36]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F36]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F36]"
+                      name="F36"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F37]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F37]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F37]"
+                      name="F37"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F38]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F38]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F38]"
+                      name="F38"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F39]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F39]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F39]"
+                      name="F39"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F40]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F40]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F40]"
+                      name="F40"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F41]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F41]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F41]"
+                      name="F41"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F42]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F42]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F42]"
+                      name="F42"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F43]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F43]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F43]"
+                      name="F43"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F44]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F44]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F44]"
+                      name="F44"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F45]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F45]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F45]"
+                      name="F45"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F46]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F46]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F46]"
+                      name="F46"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F47]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F47]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F47]"
+                      name="F47"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F48]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F48]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F48]"
+                      name="F48"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F49]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F49]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F49]"
+                      name="F49"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F50]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F50]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F50]"
+                      name="F50"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F51]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F51]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F51]"
+                      name="F51"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F52]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F52]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F52]"
+                      name="F52"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F53]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F53]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F53]"
+                      name="F53"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F54]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F54]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F54]"
+                      name="F54"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F55]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F55]"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F55]"
+                      name="F55"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F1]"
+                      dataType="wstr"
+                      length="255"
+                      name="F1" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F2]"
+                      dataType="wstr"
+                      length="255"
+                      name="F2" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F3]"
+                      dataType="wstr"
+                      length="255"
+                      name="F3" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      name="F4" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      name="F5" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      name="F6" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      name="F7" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      name="F8" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      name="F9" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      name="F10" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      name="F11" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      name="F12" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      name="F13" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      name="F14" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      name="F15" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      name="F16" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F17]"
+                      dataType="wstr"
+                      length="255"
+                      name="F17" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F18]"
+                      dataType="wstr"
+                      length="255"
+                      name="F18" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F19]"
+                      dataType="wstr"
+                      length="255"
+                      name="F19" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F20]"
+                      dataType="wstr"
+                      length="255"
+                      name="F20" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F21]"
+                      dataType="wstr"
+                      length="255"
+                      name="F21" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F22]"
+                      dataType="wstr"
+                      length="255"
+                      name="F22" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F23]"
+                      dataType="wstr"
+                      length="255"
+                      name="F23" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F24]"
+                      dataType="r8"
+                      name="F24" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F25]"
+                      dataType="wstr"
+                      length="255"
+                      name="F25" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F26]"
+                      dataType="wstr"
+                      length="255"
+                      name="F26" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F27]"
+                      dataType="wstr"
+                      length="255"
+                      name="F27" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F28]"
+                      dataType="wstr"
+                      length="255"
+                      name="F28" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F29]"
+                      dataType="wstr"
+                      length="255"
+                      name="F29" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F30]"
+                      dataType="wstr"
+                      length="255"
+                      name="F30" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F31]"
+                      dataType="wstr"
+                      length="255"
+                      name="F31" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F32]"
+                      dataType="wstr"
+                      length="255"
+                      name="F32" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F33]"
+                      dataType="wstr"
+                      length="255"
+                      name="F33" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      name="F34" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F35]"
+                      dataType="wstr"
+                      length="255"
+                      name="F35" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F36]"
+                      dataType="wstr"
+                      length="255"
+                      name="F36" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F37]"
+                      dataType="wstr"
+                      length="255"
+                      name="F37" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F38]"
+                      dataType="wstr"
+                      length="255"
+                      name="F38" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F39]"
+                      dataType="wstr"
+                      length="255"
+                      name="F39" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F40]"
+                      dataType="wstr"
+                      length="255"
+                      name="F40" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F41]"
+                      dataType="wstr"
+                      length="255"
+                      name="F41" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F42]"
+                      dataType="wstr"
+                      length="255"
+                      name="F42" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F43]"
+                      dataType="wstr"
+                      length="255"
+                      name="F43" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F44]"
+                      dataType="wstr"
+                      length="255"
+                      name="F44" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F45]"
+                      dataType="wstr"
+                      length="255"
+                      name="F45" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F46]"
+                      dataType="wstr"
+                      length="255"
+                      name="F46" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F47]"
+                      dataType="wstr"
+                      length="255"
+                      name="F47" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F48]"
+                      dataType="wstr"
+                      length="255"
+                      name="F48" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F49]"
+                      dataType="wstr"
+                      length="255"
+                      name="F49" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F50]"
+                      dataType="wstr"
+                      length="255"
+                      name="F50" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F51]"
+                      dataType="wstr"
+                      length="255"
+                      name="F51" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F52]"
+                      dataType="wstr"
+                      length="255"
+                      name="F52" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F53]"
+                      dataType="wstr"
+                      length="255"
+                      name="F53" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F54]"
+                      dataType="wstr"
+                      length="255"
+                      name="F54" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].ExternalColumns[F55]"
+                      dataType="wstr"
+                      length="255"
+                      name="F55" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F1]"
+                      name="F1" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F2]"
+                      name="F2" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F3]"
+                      name="F3" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F4]"
+                      name="F4" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F5]"
+                      name="F5" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F6]"
+                      name="F6" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F7]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F7]"
+                      name="F7" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F8]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F8]"
+                      name="F8" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F9]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F9]"
+                      name="F9" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F10]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F10]"
+                      name="F10" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F11]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F11]"
+                      name="F11" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F12]"
+                      name="F12" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F13]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F13]"
+                      name="F13" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F14]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F14]"
+                      name="F14" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F15]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F15]"
+                      name="F15" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F16]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F16]"
+                      name="F16" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F17]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F17]"
+                      name="F17" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F18]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F18]"
+                      name="F18" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F19]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F19]"
+                      name="F19" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F20]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F20]"
+                      name="F20" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F21]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F21]"
+                      name="F21" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F22]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F22]"
+                      name="F22" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F23]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F23]"
+                      name="F23" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F24]"
+                      dataType="r8"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F24]"
+                      name="F24" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F25]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F25]"
+                      name="F25" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F26]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F26]"
+                      name="F26" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F27]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F27]"
+                      name="F27" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F28]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F28]"
+                      name="F28" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F29]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F29]"
+                      name="F29" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F30]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F30]"
+                      name="F30" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F31]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F31]"
+                      name="F31" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F32]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F32]"
+                      name="F32" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F33]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F33]"
+                      name="F33" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F34]"
+                      name="F34" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F35]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F35]"
+                      name="F35" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F36]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F36]"
+                      name="F36" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F37]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F37]"
+                      name="F37" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F38]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F38]"
+                      name="F38" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F39]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F39]"
+                      name="F39" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F40]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F40]"
+                      name="F40" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F41]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F41]"
+                      name="F41" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F42]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F42]"
+                      name="F42" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F43]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F43]"
+                      name="F43" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F44]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F44]"
+                      name="F44" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F45]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F45]"
+                      name="F45" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F46]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F46]"
+                      name="F46" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F47]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F47]"
+                      name="F47" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F48]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F48]"
+                      name="F48" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F49]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F49]"
+                      name="F49" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F50]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F50]"
+                      name="F50" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F51]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F51]"
+                      name="F51" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F52]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F52]"
+                      name="F52" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F53]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F53]"
+                      name="F53" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F54]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F54]"
+                      name="F54" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F55]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[F55]"
+                      name="F55" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FC11 November\Load Sheet to staging CPDRawData"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load Sheet to staging CPDRawData"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CPDRawData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FC11 November\Load Sheet to staging CPDRawData.Connections[OleDbConnection]"
+                  connectionManagerID="{F3FD0F9A-CAF3-45DF-BCA0-E49244E62125}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[JHBQDDV01.ManualCapture1]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F1"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnA]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F1]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F2"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnB]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F2]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F3"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnC]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F3]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F4"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnD]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F4]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F5"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnE]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F5]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F6]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F6"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnF]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F6]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F7]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F7"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnG]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F7]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F8]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F8"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnH]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F8]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F9]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F9"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnI]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F9]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F10]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F10"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnJ]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F10]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F11]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F11"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnK]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F11]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F12]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F12"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnL]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F12]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F13]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F13"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnM]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F13]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F14]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F14"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnN]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F14]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F15]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F15"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnO]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F15]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F16]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F16"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnP]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F16]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F17]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F17"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnQ]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F17]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F18]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F18"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnR]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F18]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F19]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F19"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnS]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F19]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F20]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F20"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnT]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F20]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F21]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F21"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnU]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F21]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F22]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F22"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnV]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F22]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F23]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F23"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnW]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F23]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F24]"
+                      cachedDataType="r8"
+                      cachedName="F24"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnX]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F24]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F25]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F25"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnY]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F25]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F26]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F26"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnZ]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F26]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F27]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F27"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAA]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F27]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F28]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F28"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAB]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F28]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F29]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F29"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAC]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F29]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F30]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F30"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAD]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F30]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F31]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F31"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAE]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F31]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F32]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F32"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAF]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F32]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F33]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F33"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAG]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F33]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F34]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F34"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAH]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F34]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F35]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F35"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAI]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F35]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F36]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F36"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAJ]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F36]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F37]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F37"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAK]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F37]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F38]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F38"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAL]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F38]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F39]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F39"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAM]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F39]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F40]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F40"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAN]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F40]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[F41]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F41"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceFile]"
+                      lineageId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output].Columns[F41]" />
+                    <inputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].Columns[LoadDateTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadDateTime"
+                      externalMetadataColumnId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      lineageId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Output].Columns[LoadDateTime]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[CPDRawDataID]"
+                      dataType="i4"
+                      name="CPDRawDataID" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      name="Header" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub2" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub3" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub4" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub5" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      name="Scenario" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      name="ScenarioSub" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnA" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnB" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnC" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnD" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnE" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnF" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnG" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnH" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnI" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnJ" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnK" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnL" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnM" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnN" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnO]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnO" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnP]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnP" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnQ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnQ" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnR]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnR" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnS]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnS" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnT]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnT" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnU]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnU" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnV]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnV" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnW]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnW" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnX]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnX" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnY]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnY" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnZ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnZ" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAA" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAB" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAC" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAD" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAE" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAF" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAG" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAH" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAI" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAJ" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAK" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAL" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAM" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAN" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceFile]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceFile" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceURL]"
+                      dataType="wstr"
+                      length="1000"
+                      name="SourceURL" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Worksheet]"
+                      dataType="wstr"
+                      length="100"
+                      name="Worksheet" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[TemplateCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="TemplateCode" />
+                    <externalMetadataColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FC11 November\Load Sheet to staging CPDRawData.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Load Sheet to staging CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FC11 November\Load Sheet to staging CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Load Sheet to staging CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FC11 November\Set Load DatTime"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Load DatTime"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\FC11 November\Set Load DatTime.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\FC11 November\Set Load DatTime.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Output].Columns[LoadDateTime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Output].Columns[LoadDateTime]"
+                      name="LoadDateTime"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\FC11 November\Set Load DatTime.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\FC11 November.Paths[Derived Column Output]"
+              endId="Package\FC11 November\Load Sheet to staging CPDRawData.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\FC11 November\Set Load DatTime.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\FC11 November.Paths[Excel Source Output]"
+              endId="Package\FC11 November\Set Load DatTime.Inputs[Derived Column Input]"
+              name="Excel Source Output"
+              startId="Package\FC11 November\Coal Peroformance Data.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Staging Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{04489963-f29a-46b5-907b-8235d771a558}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Staging Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F3FD0F9A-CAF3-45DF-BCA0-E49244E62125}"
+          SQLTask:SqlStatementSource="truncate table [staging].[CPDRawData]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{30AE5C92-BE36-495A-A47B-C84D9BD23824}"
+      DTS:From="Package\Truncate Staging Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\FC11 November" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\FC11 November"
+          TopLeft="46.4285715274058,96.4117646073491" />
+        <NodeLayout
+          Size="207.2,41.6"
+          Id="Package\Truncate Staging Table"
+          TopLeft="46.4285715274058,22.894117702023" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="150.028571527406,64.494117702023">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.9176469053262"
+              Start="0,0"
+              End="0,24.4176469053262">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.4176469053262" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\FC11 November">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="246.4,41.6"
+          Id="Package\FC11 November\Load Sheet to staging CPDRawData"
+          TopLeft="45.7142858115994,165.294117496913" />
+        <NodeLayout
+          Size="246.4,41.6"
+          Id="Package\FC11 November\Coal Peroformance Data"
+          TopLeft="45.7142858115994,25.3823529237488" />
+        <NodeLayout
+          Size="246.4,41.6"
+          Id="Package\FC11 November\Set Load DatTime"
+          TopLeft="45.7142858115994,96.3529410920135" />
+        <EdgeLayout
+          Id="Package\FC11 November.Paths[Excel Source Output]"
+          TopLeft="168.914285811599,66.9823529237488">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.3705881682647"
+              Start="0,0"
+              End="0,21.8705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.8705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FC11 November.Paths[Derived Column Output]"
+          TopLeft="168.914285811599,137.952941092014">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.3411764048994"
+              Start="0,0"
+              End="0,19.8411764048994">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.8411764048994" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FC11 November\Load Sheet to staging CPDRawData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FC11 November\Coal Peroformance Data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
