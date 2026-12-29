@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.37327.16
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "COSTS - 00 - SAP Ingestion", "COSTS - 00 - SAP Ingestion\COSTS - 00 - SAP Ingestion.dtproj", "{62150A83-C6FE-42D1-A76D-7C5AE13B25C2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{62150A83-C6FE-42D1-A76D-7C5AE13B25C2}.Development|Default.ActiveCfg = Development
+		{62150A83-C6FE-42D1-A76D-7C5AE13B25C2}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2A9D4007-18B4-41ED-B450-7D65B1311816}
+	EndGlobalSection
+EndGlobal
