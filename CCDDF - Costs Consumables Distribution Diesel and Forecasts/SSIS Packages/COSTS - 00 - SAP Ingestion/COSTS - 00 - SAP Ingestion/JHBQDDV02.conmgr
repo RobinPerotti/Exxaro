@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="JHBQDDV02"
+  DTS:DTSID="{13C77798-1BE5-4EE2-ADF4-5BB80E014097}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=JHBQDDV02;User ID=exx-srv-acoeprdmart;Initial Catalog=RDM_Finance;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAACAAAAAAADZgAAwAAAABAAAAAWGjg3OEm5s9hMNSYuJrx+AAAAAASAAACgAAAAEAAAACm8p7fe6VyvzOcYY1ogSV2QAAAAskwghxSgy+HKnrxZaGr/AcjqKz6eaoGorTSjlJ3jtbxeYwRh5bVTipZ8VAD3suv5mdtmF5+zIpxqQuKMPfcHMpscLYAuvA1qNN8XDy0ZGtQp4zF0Hn0+YOpFpgkFyFdn3SPP3LhtQo70BkDzupJs89g+plclGmLLVyYMfuZ9de9Vgs1+6+1PsjWOWk2dNMMFFAAAAP2qxSd5GAkvAmPMS7nZktJTR1fn</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

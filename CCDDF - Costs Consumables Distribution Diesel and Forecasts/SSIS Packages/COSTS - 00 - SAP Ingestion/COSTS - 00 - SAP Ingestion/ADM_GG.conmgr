@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ADM_GG"
+  DTS:DTSID="{37CF8F65-21CE-469E-BA55-D2C4BD8497E9}"
+  DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <DTS:PropertyExpression
+    DTS:Name="ConnectionString">@[$Project::AzureSQL_ADONET_ADM_GG]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Server=tcp:exxaroen-ent-prd-ssv-003.database.windows.net,1433;User ID=exxace;Initial Catalog=ADM_GG;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAACAAAAAAADZgAAwAAAABAAAABsiZHCA1tkCJgeIxvkzhGFAAAAAASAAACgAAAAEAAAAHZkbx/kSFkt8C8JrvcMIPZ4AAAAKvoAnHywaB8vV+bubYSMPyWuYF7S7rLcuS8ekyOCt8fdgAJ5zrgfcI52iTtoSO/o5tOZga/eah1WcKGPl/QpH7dLhxnCBtFyjsSPu/J3q+YJLYZ3O/RisDGmwAY9JWzVZkASu7cP4YUsDP1fREZt/AfusVn7NVA5FAAAAOBJskEwfJ9QPs3N9ri8QOeRTfQI</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

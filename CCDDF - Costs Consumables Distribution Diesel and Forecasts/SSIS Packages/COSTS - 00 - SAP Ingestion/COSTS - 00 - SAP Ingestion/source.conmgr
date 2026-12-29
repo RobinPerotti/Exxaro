@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="source"
+  DTS:DTSID="{74EF3A00-DA17-4176-9D69-5B96A949988F}"
+  DTS:CreationName="AISAP">
+  <DTS:ObjectData>
+    <AISConnectionManager
+      ConnectByProxy="False">
+      <ConnectionString
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAACAAAAAAADZgAAwAAAABAAAABQ/zqi1N146usYpiauQ1ONAAAAAASAAACgAAAAEAAAAO9auMGDLcPkm20fjvc986q4AAAAY4WTxA1KuGfqq0ZdQtNPSj2SYOXQ7eDr8HKOn+0tcJL+9+brm/4bwKBPUW8l6ku5YPZMn6Hq4Jww0wgI9EYBDa6CWMgvVJ2Zn/W8BgvEMqqFS/nR0e/FDEU57FInCxHbO0PDHsqDFM8FOX1CayOh71F6rJjOECGu31DCKQBPRYYve8TE/ppSonWWCC8FVRbGOBDiMJ/x8nVA13U4IyceRhEeIVpc/iY/vczqjqnVzeygUy6CvBrcbRQAAAA3nahyxtBnuHlXO54MoZYidnNiKQ==</ConnectionString>
+    </AISConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

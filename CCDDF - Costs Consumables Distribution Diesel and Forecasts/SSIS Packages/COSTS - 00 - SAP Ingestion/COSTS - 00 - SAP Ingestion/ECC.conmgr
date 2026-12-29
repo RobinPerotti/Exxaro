@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ECC"
+  DTS:DTSID="{AFF585F3-2428-4E0B-8D17-63285A678915}"
+  DTS:CreationName="OLEDB">
+  <DTS:PropertyExpression
+    DTS:Name="ConnectionString">@[$Project::SQLSERVER_SAP_ECC_OLEDB]</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectionString="Data Source=JHBQDDV01;User ID=exx-srv-acoelake;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAACAAAAAAADZgAAwAAAABAAAADU/Fsi5awdPSqrmofmreSBAAAAAASAAACgAAAAEAAAAGinYZOOtdjBzNip7gF9UVWIAAAAvXkWrXcDU6Q3bM49/QNyEe/BLJDZjYIYiPcYclIcW9vTBAmKde2ZKYJIi7SFc9XBjwiJ+9/UPI4svZ3pC9i/ENQTt7YD7FyjZ+iu/nEkf/t7bsjALHMMN7pDFnlEJn02jMJhyYD8C0PrRfH0HxN154hOIfz6rbf8c31F2TmJufD1Zrjj8DZGwBQAAADzj5Rp2njhcECVM+3gfzFNIZp6OA==</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
