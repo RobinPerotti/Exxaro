@@ -1,0 +1,2007 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/24/2026 12:57:55 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\ELBSUP20133895"
+  DTS:DTSID="{19B12004-88A4-40DF-B995-7961DCBCFD95}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Full Load - 01 - Ingest Matla Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="44"
+  DTS:VersionGUID="{5C63F362-3813-4A9D-B290-19E1C8A9431F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1E227382-16D4-4DB8-AA5E-16C97F1CD40D}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABywpByfdCSfM9AEB3+UxHQAAAAAASAAACgAAAAEAAAAIxmPXcuFVpfQifJt23LiYcYAAAA777JAakXmPKt5yPgQoczDTED4U8qfiBIFAAAAOg0WeCaMY2x5VBS0HHZFAvk9Ntf</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{224C954D-3FFC-4C9C-B656-E7D6299D28DD}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-pkg_ingest_matla-{224C954D-3FFC-4C9C-B656-E7D6299D28DD}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACkh8NaA5YxFmT9SuiV8gfGAAAAAASAAACgAAAAEAAAAMlKO/+qEyG2J1VO0nCEx5wYAAAAV7o5iT5c2vmYujzVqb5UsfBVX1H7ow14FAAAAMNsN/IPe1Hc4d/te9YSoaC3SKjz</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Matqdpv07]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A722FBF0-021F-4D15-A000-7A9340F6CEC5}"
+      DTS:ObjectName="Matqdpv07">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=Matqdpv07;User ID=exx-srv-matla-account;Initial Catalog=ADM_MAT;Provider=SQLNCLI11.1;Persist Security Info=True;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAB4aAGScsGleaHvdyUHxua7AAAAAASAAACgAAAAEAAAAODpjF3X17ONY+9BihK6KQcoAAAAmeo1I0hh2CUkVWE4+BSrvRryxB6q1eBRQYPwFIbET5AZcz0HFFPmIhQAAAB1C0fRrENfuFjCx5KzEzPfvCcFVA</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[RDM_Finance]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{B3253B74-B000-406C-A3C2-9F79E6B0DE54}"
+      DTS:ObjectName="RDM_Finance">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-Package-{B3253B74-B000-406C-A3C2-9F79E6B0DE54}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAApvItxZdsaUq1x4yfAs+oSwAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAAGS4eE38iQtih2awfoFXjKAAAAAASAAACgAAAAEAAAAHeJL3jpPRERC0NaaU2SWNoYAAAAX1xYRkYCOuZASr3CRupGmQphruhXk1nPFAAAAISE/FQZ3wLuMVcgEMArey9N4Adb</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load Production Matla From MATQDPV07"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{40CD1778-ECD6-4ACC-98C9-F0015DA2DC59}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Production Matla From MATQDPV07"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="core uvw_Recon_Summary"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[core].[uvw_Recon_Summary]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Matqdpv07]"
+                  connectionManagerRefId="Package.ConnectionManagers[Matqdpv07]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Date]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Date]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Mine]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Mine]"
+                      length="100"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Mine]"
+                      name="Mine"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      scale="3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Tonnes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Tonnes]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Tonnes]"
+                      name="Tonnes"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Budget]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Budget]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Budget]"
+                      name="Budget"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Forecast]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Forecast]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Forecast]"
+                      name="Forecast"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Date]"
+                      dataType="dbDate"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Mine]"
+                      dataType="wstr"
+                      length="100"
+                      name="Mine" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Tonnes]"
+                      dataType="numeric"
+                      name="Tonnes"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Budget]"
+                      dataType="numeric"
+                      name="Budget"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].ExternalColumns[Forecast]"
+                      dataType="numeric"
+                      name="Forecast"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Date]"
+                      dataType="dbDate"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Date]"
+                      name="Date" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Mine]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Mine]"
+                      name="Mine" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Tonnes]"
+                      dataType="numeric"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Tonnes]"
+                      name="Tonnes"
+                      precision="38"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Budget]"
+                      dataType="numeric"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Budget]"
+                      name="Budget"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Forecast]"
+                      dataType="numeric"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[Forecast]"
+                      name="Forecast"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Dev Matla Production"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"production"."MatlaProduction"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1]"
+                  connectionManagerRefId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace1]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[Date]"
+                      cachedDataType="dbDate"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Date]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[Mine]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Mine"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Mine]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Mine]" />
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="LoadDate"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[LoadDate]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[LoadDate]" />
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[Tonnes]"
+                      cachedDataType="numeric"
+                      cachedName="Tonnes"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Tonnes]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Tonnes]" />
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[Budget]"
+                      cachedDataType="numeric"
+                      cachedName="Budget"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Budget]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Budget]" />
+                    <inputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].Columns[Forecast]"
+                      cachedDataType="numeric"
+                      cachedName="Forecast"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Forecast]"
+                      lineageId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output].Columns[Forecast]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[ID]"
+                      dataType="i4"
+                      name="ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Date]"
+                      dataType="dbTimeStamp"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Mine]"
+                      dataType="wstr"
+                      length="100"
+                      name="Mine" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Tonnes]"
+                      dataType="numeric"
+                      name="Tonnes"
+                      precision="38"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Budget]"
+                      dataType="numeric"
+                      name="Budget"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[Forecast]"
+                      dataType="numeric"
+                      name="Forecast"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Production Matla From MATQDPV07.Paths[OLE DB Source Output]"
+              endId="Package\Load Production Matla From MATQDPV07\Dev Matla Production.Inputs[ADO NET Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Qualities Matla From MATQDPV07"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{3FAD6170-A0F6-436D-B6B8-D2948A4D0DEC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Qualities Matla From MATQDPV07"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Dev Production Qualities"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"production"."MatlaQualities"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[RDM_Finance]"
+                  connectionManagerRefId="Package.ConnectionManagers[RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[QualitySK]"
+                      cachedDataType="i8"
+                      cachedName="QualitySK"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[QualitySK]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualitySK]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[QualityDate]"
+                      cachedDataType="dbDate"
+                      cachedName="QualityDate"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[QualityDate]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualityDate]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[ActualTons_AsReceived]"
+                      cachedDataType="numeric"
+                      cachedName="ActualTons_AsReceived"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[ActualTons_AsReceived]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_AsReceived]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[TotalMoisture]"
+                      cachedDataType="numeric"
+                      cachedName="TotalMoisture"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[TotalMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalMoisture]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[InherentMoisture]"
+                      cachedDataType="numeric"
+                      cachedName="InherentMoisture"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[InherentMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[InherentMoisture]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[GCV_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="GCV_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[GCV_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[GCV_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="GCV_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[GCV_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Ash_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="Ash_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Ash_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Ash_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="Ash_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Ash_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[TotalSulphur]"
+                      cachedDataType="numeric"
+                      cachedName="TotalSulphur"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[TotalSulphur]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalSulphur]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[SulphurIntensity_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="SulphurIntensity_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SulphurIntensity_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[SulphurIntensity_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="SulphurIntensity_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SulphurIntensity_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[AI_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="AI_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AI_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[AI_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="AI_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AI_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[VolatileMatter_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="VolatileMatter_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[VolatileMatter_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[VolatileMatter_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="VolatileMatter_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[VolatileMatter_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[AshFusionTemp_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="AshFusionTemp_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AshFusionTemp_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[AshFusionTemp_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="AshFusionTemp_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AshFusionTemp_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_0_60mm_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="Size_0_60mm_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_0_60mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_0_60mm_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="Size_0_60mm_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_0_60mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_5_50mm_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="Size_5_50mm_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_5_50mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_5_50mm_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="Size_5_50mm_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_5_50mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_30_3_35mm_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="Size_30_3_35mm_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_30_3_35mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_30_3_35mm_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="Size_30_3_35mm_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_30_3_35mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_15_1mm_Daily]"
+                      cachedDataType="numeric"
+                      cachedName="Size_15_1mm_Daily"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_15_1mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_Daily]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[Size_15_1mm_7DMA]"
+                      cachedDataType="numeric"
+                      cachedName="Size_15_1mm_7DMA"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_15_1mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_7DMA]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[ActualTons_CorrectedForMoisture]"
+                      cachedDataType="numeric"
+                      cachedName="ActualTons_CorrectedForMoisture"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[ActualTons_CorrectedForMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_CorrectedForMoisture]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[SourceFile]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="SourceFile"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SourceFile]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceFile]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[SourceSheet]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SourceSheet"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SourceSheet]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceSheet]" />
+                    <inputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].Columns[LoadDate]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="LoadDate"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[LoadDate]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[LoadDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[QualitySK]"
+                      dataType="i8"
+                      name="QualitySK" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[QualityDate]"
+                      dataType="dbTimeStamp"
+                      name="QualityDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[ActualTons_AsReceived]"
+                      dataType="numeric"
+                      name="ActualTons_AsReceived"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[TotalMoisture]"
+                      dataType="numeric"
+                      name="TotalMoisture"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[InherentMoisture]"
+                      dataType="numeric"
+                      name="InherentMoisture"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[GCV_Daily]"
+                      dataType="numeric"
+                      name="GCV_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[GCV_7DMA]"
+                      dataType="numeric"
+                      name="GCV_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Ash_Daily]"
+                      dataType="numeric"
+                      name="Ash_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Ash_7DMA]"
+                      dataType="numeric"
+                      name="Ash_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[TotalSulphur]"
+                      dataType="numeric"
+                      name="TotalSulphur"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SulphurIntensity_Daily]"
+                      dataType="numeric"
+                      name="SulphurIntensity_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SulphurIntensity_7DMA]"
+                      dataType="numeric"
+                      name="SulphurIntensity_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AI_Daily]"
+                      dataType="numeric"
+                      name="AI_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AI_7DMA]"
+                      dataType="numeric"
+                      name="AI_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[VolatileMatter_Daily]"
+                      dataType="numeric"
+                      name="VolatileMatter_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[VolatileMatter_7DMA]"
+                      dataType="numeric"
+                      name="VolatileMatter_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AshFusionTemp_Daily]"
+                      dataType="numeric"
+                      name="AshFusionTemp_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[AshFusionTemp_7DMA]"
+                      dataType="numeric"
+                      name="AshFusionTemp_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_0_60mm_Daily]"
+                      dataType="numeric"
+                      name="Size_0_60mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_0_60mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_0_60mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_5_50mm_Daily]"
+                      dataType="numeric"
+                      name="Size_5_50mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_5_50mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_5_50mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_30_3_35mm_Daily]"
+                      dataType="numeric"
+                      name="Size_30_3_35mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_30_3_35mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_30_3_35mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_15_1mm_Daily]"
+                      dataType="numeric"
+                      name="Size_15_1mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[Size_15_1mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_15_1mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[ActualTons_CorrectedForMoisture]"
+                      dataType="numeric"
+                      name="ActualTons_CorrectedForMoisture"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SourceFile]"
+                      dataType="wstr"
+                      length="500"
+                      name="SourceFile" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[SourceSheet]"
+                      dataType="wstr"
+                      length="255"
+                      name="SourceSheet" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Matla Qualities"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[production].[MatlaQualities]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Matqdpv07]"
+                  connectionManagerRefId="Package.ConnectionManagers[Matqdpv07]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualitySK]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[QualitySK]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualitySK]"
+                      name="QualitySK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualityDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[QualityDate]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[QualityDate]"
+                      name="QualityDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_AsReceived]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[ActualTons_AsReceived]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_AsReceived]"
+                      name="ActualTons_AsReceived"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalMoisture]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[TotalMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalMoisture]"
+                      name="TotalMoisture"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[InherentMoisture]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[InherentMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[InherentMoisture]"
+                      name="InherentMoisture"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[GCV_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_Daily]"
+                      name="GCV_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[GCV_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[GCV_7DMA]"
+                      name="GCV_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Ash_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_Daily]"
+                      name="Ash_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Ash_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Ash_7DMA]"
+                      name="Ash_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalSulphur]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[TotalSulphur]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[TotalSulphur]"
+                      name="TotalSulphur"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SulphurIntensity_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_Daily]"
+                      name="SulphurIntensity_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SulphurIntensity_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SulphurIntensity_7DMA]"
+                      name="SulphurIntensity_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AI_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_Daily]"
+                      name="AI_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AI_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AI_7DMA]"
+                      name="AI_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[VolatileMatter_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_Daily]"
+                      name="VolatileMatter_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[VolatileMatter_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[VolatileMatter_7DMA]"
+                      name="VolatileMatter_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AshFusionTemp_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_Daily]"
+                      name="AshFusionTemp_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AshFusionTemp_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[AshFusionTemp_7DMA]"
+                      name="AshFusionTemp_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_0_60mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_Daily]"
+                      name="Size_0_60mm_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_0_60mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_0_60mm_7DMA]"
+                      name="Size_0_60mm_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_5_50mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_Daily]"
+                      name="Size_5_50mm_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_5_50mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_5_50mm_7DMA]"
+                      name="Size_5_50mm_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_30_3_35mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_Daily]"
+                      name="Size_30_3_35mm_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_30_3_35mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_30_3_35mm_7DMA]"
+                      name="Size_30_3_35mm_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_Daily]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_15_1mm_Daily]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_Daily]"
+                      name="Size_15_1mm_Daily"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_7DMA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_15_1mm_7DMA]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[Size_15_1mm_7DMA]"
+                      name="Size_15_1mm_7DMA"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_CorrectedForMoisture]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[ActualTons_CorrectedForMoisture]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[ActualTons_CorrectedForMoisture]"
+                      name="ActualTons_CorrectedForMoisture"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceFile]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SourceFile]"
+                      length="500"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceFile]"
+                      name="SourceFile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceSheet]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SourceSheet]"
+                      length="255"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[SourceSheet]"
+                      name="SourceSheet"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[QualitySK]"
+                      dataType="i8"
+                      name="QualitySK" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[QualityDate]"
+                      dataType="dbDate"
+                      name="QualityDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[ActualTons_AsReceived]"
+                      dataType="numeric"
+                      name="ActualTons_AsReceived"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[TotalMoisture]"
+                      dataType="numeric"
+                      name="TotalMoisture"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[InherentMoisture]"
+                      dataType="numeric"
+                      name="InherentMoisture"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[GCV_Daily]"
+                      dataType="numeric"
+                      name="GCV_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[GCV_7DMA]"
+                      dataType="numeric"
+                      name="GCV_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Ash_Daily]"
+                      dataType="numeric"
+                      name="Ash_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Ash_7DMA]"
+                      dataType="numeric"
+                      name="Ash_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[TotalSulphur]"
+                      dataType="numeric"
+                      name="TotalSulphur"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SulphurIntensity_Daily]"
+                      dataType="numeric"
+                      name="SulphurIntensity_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SulphurIntensity_7DMA]"
+                      dataType="numeric"
+                      name="SulphurIntensity_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AI_Daily]"
+                      dataType="numeric"
+                      name="AI_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AI_7DMA]"
+                      dataType="numeric"
+                      name="AI_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[VolatileMatter_Daily]"
+                      dataType="numeric"
+                      name="VolatileMatter_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[VolatileMatter_7DMA]"
+                      dataType="numeric"
+                      name="VolatileMatter_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AshFusionTemp_Daily]"
+                      dataType="numeric"
+                      name="AshFusionTemp_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[AshFusionTemp_7DMA]"
+                      dataType="numeric"
+                      name="AshFusionTemp_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_0_60mm_Daily]"
+                      dataType="numeric"
+                      name="Size_0_60mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_0_60mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_0_60mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_5_50mm_Daily]"
+                      dataType="numeric"
+                      name="Size_5_50mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_5_50mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_5_50mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_30_3_35mm_Daily]"
+                      dataType="numeric"
+                      name="Size_30_3_35mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_30_3_35mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_30_3_35mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_15_1mm_Daily]"
+                      dataType="numeric"
+                      name="Size_15_1mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[Size_15_1mm_7DMA]"
+                      dataType="numeric"
+                      name="Size_15_1mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[ActualTons_CorrectedForMoisture]"
+                      dataType="numeric"
+                      name="ActualTons_CorrectedForMoisture"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SourceFile]"
+                      dataType="wstr"
+                      length="500"
+                      name="SourceFile" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[SourceSheet]"
+                      dataType="wstr"
+                      length="255"
+                      name="SourceSheet" />
+                    <externalMetadataColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp2"
+                      name="LoadDate"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[QualitySK]"
+                      dataType="i8"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[QualitySK]"
+                      name="QualitySK" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[QualityDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[QualityDate]"
+                      name="QualityDate" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ActualTons_AsReceived]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ActualTons_AsReceived]"
+                      name="ActualTons_AsReceived"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[TotalMoisture]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[TotalMoisture]"
+                      name="TotalMoisture"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[InherentMoisture]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[InherentMoisture]"
+                      name="InherentMoisture"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[GCV_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[GCV_Daily]"
+                      name="GCV_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[GCV_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[GCV_7DMA]"
+                      name="GCV_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Ash_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Ash_Daily]"
+                      name="Ash_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Ash_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Ash_7DMA]"
+                      name="Ash_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[TotalSulphur]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[TotalSulphur]"
+                      name="TotalSulphur"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SulphurIntensity_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SulphurIntensity_Daily]"
+                      name="SulphurIntensity_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SulphurIntensity_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SulphurIntensity_7DMA]"
+                      name="SulphurIntensity_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AI_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AI_Daily]"
+                      name="AI_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AI_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AI_7DMA]"
+                      name="AI_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[VolatileMatter_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[VolatileMatter_Daily]"
+                      name="VolatileMatter_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[VolatileMatter_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[VolatileMatter_7DMA]"
+                      name="VolatileMatter_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AshFusionTemp_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AshFusionTemp_Daily]"
+                      name="AshFusionTemp_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AshFusionTemp_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[AshFusionTemp_7DMA]"
+                      name="AshFusionTemp_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_0_60mm_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_0_60mm_Daily]"
+                      name="Size_0_60mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_0_60mm_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_0_60mm_7DMA]"
+                      name="Size_0_60mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_5_50mm_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_5_50mm_Daily]"
+                      name="Size_5_50mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_5_50mm_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_5_50mm_7DMA]"
+                      name="Size_5_50mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_30_3_35mm_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_30_3_35mm_Daily]"
+                      name="Size_30_3_35mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_30_3_35mm_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_30_3_35mm_7DMA]"
+                      name="Size_30_3_35mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_15_1mm_Daily]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_15_1mm_Daily]"
+                      name="Size_15_1mm_Daily"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_15_1mm_7DMA]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[Size_15_1mm_7DMA]"
+                      name="Size_15_1mm_7DMA"
+                      precision="18"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ActualTons_CorrectedForMoisture]"
+                      dataType="numeric"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ActualTons_CorrectedForMoisture]"
+                      name="ActualTons_CorrectedForMoisture"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SourceFile]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SourceFile]"
+                      name="SourceFile" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SourceSheet]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[SourceSheet]"
+                      name="SourceSheet" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[LoadDate]"
+                      name="LoadDate"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Qualities Matla From MATQDPV07.Paths[OLE DB Source Output]"
+              endId="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities.Inputs[ADO NET Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Qualities Matla From MATQDPV07\Matla Qualities.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate Matla Qualities and Production"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A02F6425-0C8A-4C13-B181-CF8B1DFB74C5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate Matla Qualities and Production"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B3253B74-B000-406C-A3C2-9F79E6B0DE54}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [production].[MatlaProduction]&#xA;TRUNCATE TABLE [production].[MatlaQualities]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{D8D5D9E8-4D85-431E-AA7D-7AF9EECCC865}"
+      DTS:From="Package\Truncate Matla Qualities and Production"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Production Matla From MATQDPV07" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{215C7E22-215B-480D-8BF4-17E2145130C2}"
+      DTS:From="Package\Load Production Matla From MATQDPV07"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load Qualities Matla From MATQDPV07" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="305.6,41.6"
+          Id="Package\Load Production Matla From MATQDPV07"
+          TopLeft="41.9999946866715,84.9798296885515" />
+        <NodeLayout
+          Size="305.6,41.6"
+          Id="Package\Load Qualities Matla From MATQDPV07"
+          TopLeft="43.2857100331051,150.415124415361" />
+        <NodeLayout
+          Size="305.6,41.6"
+          Id="Package\Truncate Matla Qualities and Production"
+          TopLeft="38.2857149377163,19.8386557404146" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="192.942854812194,61.4386557404146">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.541173948137"
+              Start="0,0"
+              End="0,16.041173948137">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.041173948137" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="195.442852359888,126.579829688552">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.8352947268095"
+              Start="0,0"
+              End="0,16.3352947268095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.3352947268095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Production Matla From MATQDPV07">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="206.4,41.6"
+          Id="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary"
+          TopLeft="28,20.5" />
+        <NodeLayout
+          Size="206.4,41.6"
+          Id="Package\Load Production Matla From MATQDPV07\Dev Matla Production"
+          TopLeft="28.671428921758,85.0823540222274" />
+        <EdgeLayout
+          Id="Package\Load Production Matla From MATQDPV07.Paths[OLE DB Source Output]"
+          TopLeft="131.535714460879,62.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,22.9823540222274"
+              Start="0,0"
+              End="0,15.4823540222274">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.4823540222274" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Production Matla From MATQDPV07\core uvw_Recon_Summary">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">View</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Production Matla From MATQDPV07\Dev Matla Production">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Qualities Matla From MATQDPV07">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Load Qualities Matla From MATQDPV07\Matla Qualities"
+          TopLeft="44.4,29" />
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities"
+          TopLeft="44.4,94.4" />
+        <EdgeLayout
+          Id="Package\Load Qualities Matla From MATQDPV07.Paths[OLE DB Source Output]"
+          TopLeft="141.2,70.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.7999999999999"
+              Start="0,0"
+              End="0,16.2999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.2999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Qualities Matla From MATQDPV07\Dev Production Qualities">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Qualities Matla From MATQDPV07\Matla Qualities">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
