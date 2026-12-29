@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.37327.16
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "CPRD - 01 - Ingest HFM Excel Data", "CPRD - 01 - Ingest HFM Excel Data\CPRD - 01 - Ingest HFM Excel Data.dtproj", "{C74703A4-A3D5-4FF6-B9BD-99953239CA7F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C74703A4-A3D5-4FF6-B9BD-99953239CA7F}.Development|Default.ActiveCfg = Development
+		{C74703A4-A3D5-4FF6-B9BD-99953239CA7F}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6E0C5F6F-1F9F-4372-8D7E-C1824EDE4799}
+	EndGlobalSection
+EndGlobal
