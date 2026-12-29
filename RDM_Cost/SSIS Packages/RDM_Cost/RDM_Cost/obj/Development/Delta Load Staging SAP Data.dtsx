@@ -1,0 +1,606 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/9/2026 8:49:42 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{D343BB46-801B-4709-92D0-92B6F11C7DAD}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Delta Load Staging SAP Data"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{113A585F-B262-433A-872F-4DD89B8A8730}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load COSP"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load COSP Table"
+      DTS:DTSID="{1462215C-381B-4C38-9B1E-D5967BF343FA}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load COSP"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 01 - COSP.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load COSP_VTYPE"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load COSP_VTYPE Table"
+      DTS:DTSID="{5c1d65c5-aeda-4714-979a-1e22ae67b889}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load COSP_VTYPE"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 02 - COSP_VTYPE.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load COSS"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load COSS Table"
+      DTS:DTSID="{e3e339fd-2d28-4cf5-8bb1-4d950f003bee}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load COSS"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 03 - COSS.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load CSKA"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load CSKA Table"
+      DTS:DTSID="{9abb8d71-031f-4213-a7a7-3c8aa10cb2d8}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load CSKA"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 04 - CSKA.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load CSKS"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load CSKS Table"
+      DTS:DTSID="{84c3c482-d8e0-4908-ab70-3244bdc10b1b}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load CSKS"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 05 - CSKS.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load CSKT"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load CSKT Table"
+      DTS:DTSID="{7de8a606-6461-4221-9616-1626925fda69}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load CSKT"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 06 - CSKT.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load CSKU"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load CSKU Table"
+      DTS:DTSID="{ad04c27a-5844-4f04-9c41-a8d3690de7a2}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load CSKU"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 07 - CSKU.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load SETHEADERT"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load SETHEADERT Table"
+      DTS:DTSID="{c70c55c9-aca7-4046-80cc-4a3e127f64ab}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load SETHEADERT"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 08 - SETHEADERT.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load SETLEAF"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load SETLEAF Table"
+      DTS:DTSID="{432f38e9-fc74-4aae-ab8b-50594eaa5340}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load SETLEAF"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 09 - SETLEAF.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load SETNODE"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load SETNODE Table"
+      DTS:DTSID="{cf5b4249-1798-44b5-b55e-2aa406930c83}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load SETNODE"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 10 - SETNODE.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Delta Load TKA09"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Truncate and Load TKA09 Table"
+      DTS:DTSID="{ad7e85b9-6267-4e5a-92d4-9ecd07750be6}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Delta Load TKA09"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>Delta Load Staging 11 - TKA09.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{BF8F6D75-C876-4276-8AB5-62DE424C6A2B}"
+      DTS:From="Package\Delta Load COSP"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Delta Load COSP_VTYPE" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{C1DCAA34-5B20-4A6D-A285-5800D9089B79}"
+      DTS:From="Package\Delta Load COSP_VTYPE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Delta Load COSS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{9e03417c-5d9a-4dd1-b4d4-fc1e8758bbc5}"
+      DTS:From="Package\Delta Load CSKU"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1 1"
+      DTS:To="Package\Delta Load SETHEADERT" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{D73B1A82-9F2F-458A-B2EA-B51AB6B6D5EF}"
+      DTS:From="Package\Delta Load COSS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Delta Load CSKA" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{d33c6efe-08cf-4cd7-9fdf-17b76c1efb7b}"
+      DTS:From="Package\Delta Load SETHEADERT"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2 1"
+      DTS:To="Package\Delta Load SETLEAF" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{40891936-4924-4E65-9E70-C50B0F96AF7D}"
+      DTS:From="Package\Delta Load CSKA"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Delta Load CSKS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{eb3feb51-5ee3-4cc9-abbb-c8ddfa9e46b6}"
+      DTS:From="Package\Delta Load SETLEAF"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3 1"
+      DTS:To="Package\Delta Load SETNODE" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{ed94f9dc-da23-4727-8f8c-4381c5c35827}"
+      DTS:From="Package\Delta Load CSKT"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Delta Load CSKU" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{FA09ED36-6818-4F58-9652-7B3300B63338}"
+      DTS:From="Package\Delta Load CSKS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Delta Load CSKT" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
+      DTS:CreationName=""
+      DTS:DTSID="{4128AD17-4998-4F37-82B8-C0A2E05A792A}"
+      DTS:From="Package\Delta Load SETNODE"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 6"
+      DTS:To="Package\Delta Load TKA09" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Delta Load COSP"
+          TopLeft="78.3333302206465,44.2000003512701" />
+        <NodeLayout
+          Size="241.6,41.6"
+          Id="Package\Delta Load COSP_VTYPE"
+          TopLeft="379.166651599938,46.7333331198163" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="323.133330220646,66.2666667355432">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="56.0333213792912,0"
+              Start="0,0"
+              End="48.5333213792912,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="48.5333213792912,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="240.8,41.6"
+          Id="Package\Delta Load COSS"
+          TopLeft="664.166640275056,47.2666658883625" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="620.766651599938,67.7999995040894">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43.3999886751182,0"
+              Start="0,0"
+              End="35.8999886751182,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="35.8999886751182,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="239.2,41.6"
+          Id="Package\Delta Load CSKA"
+          TopLeft="79.1666635208662,123.199999256134" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="784.566640275056,88.8666658883625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-585.79997675419,34.3333333677715"
+              Start="0,0"
+              End="-585.79997675419,26.8333333677715">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.1666666838858" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.1666666838858"
+                    Point2="0,17.1666666838858"
+                    Point3="-4,17.1666666838858" />
+                  <mssgle:LineSegment
+                    End="-581.79997675419,17.1666666838858" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-581.79997675419,17.1666666838858"
+                    Point2="-585.79997675419,17.1666666838858"
+                    Point3="-585.79997675419,21.1666666838858" />
+                  <mssgle:LineSegment
+                    End="-585.79997675419,26.8333333677715" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="241.6,41.6"
+          Id="Package\Delta Load CSKS"
+          TopLeft="379.999984900157,128.599998698234" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="318.366663520866,146.699998977184">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="61.633321379291,0"
+              Start="0,0"
+              End="54.133321379291,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="54.133321379291,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="236,41.6"
+          Id="Package\Delta Load CSKT"
+          TopLeft="668.966652195984,129.133334359593" />
+        <NodeLayout
+          Size="236.8,41.6"
+          Id="Package\Delta Load CSKU"
+          TopLeft="79.8000089406964,201.000001012484" />
+        <NodeLayout
+          Size="240.8,41.6"
+          Id="Package\Delta Load SETHEADERT"
+          TopLeft="381.466663620207,204.133333801693" />
+        <NodeLayout
+          Size="239.2,41.6"
+          Id="Package\Delta Load SETLEAF"
+          TopLeft="670.966656566991,205.533333243794" />
+        <NodeLayout
+          Size="229.6,41.6"
+          Id="Package\Delta Load SETNODE"
+          TopLeft="82.3000088413553,276.799999876022" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="786.966652195984,170.733334359593">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-588.766643255288,30.2666666528913"
+              Start="0,0"
+              End="-588.766643255288,22.7666666528913">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.1333333264457" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.1333333264457"
+                    Point2="0,15.1333333264457"
+                    Point3="-4,15.1333333264457" />
+                  <mssgle:LineSegment
+                    End="-584.766643255288,15.1333333264457" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-584.766643255288,15.1333333264457"
+                    Point2="-588.766643255288,15.1333333264457"
+                    Point3="-588.766643255288,19.1333333264457" />
+                  <mssgle:LineSegment
+                    End="-588.766643255288,22.7666666528913" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1 1]"
+          TopLeft="316.600008940696,220.566667407089">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.8666546795108,0"
+              Start="0,0"
+              End="57.3666546795108,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="57.3666546795108,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2 1]"
+          TopLeft="622.266663620207,225.633333522744">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="48.6999929467839,0"
+              Start="0,0"
+              End="41.1999929467839,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="41.1999929467839,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3 1]"
+          TopLeft="790.566656566991,247.133333243794">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-593.466647725636,29.6666666322284"
+              Start="0,0"
+              End="-593.466647725636,22.1666666322284">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.8333333161142" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.8333333161142"
+                    Point2="0,14.8333333161142"
+                    Point3="-4,14.8333333161142" />
+                  <mssgle:LineSegment
+                    End="-589.466647725636,14.8333333161142" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-589.466647725636,14.8333333161142"
+                    Point2="-593.466647725636,14.8333333161142"
+                    Point3="-593.466647725636,18.8333333161142" />
+                  <mssgle:LineSegment
+                    End="-593.466647725636,22.1666666322284" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="621.599984900157,149.666666528914">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47.3666672958268,0"
+              Start="0,0"
+              End="39.8666672958268,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="39.8666672958268,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="231.2,41.6"
+          Id="Package\Delta Load TKA09"
+          TopLeft="385.833318001695,274.399999049505" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 6]"
+          TopLeft="311.900008841355,296.399999462763">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="73.9333091603395,0"
+              Start="0,0"
+              End="66.4333091603395,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="66.4333091603395,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

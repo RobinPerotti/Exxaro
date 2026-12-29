@@ -1,0 +1,787 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/28/2026 12:34:20 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="EZNENTDEVASQ001"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{93702E88-8CEB-42FE-85CF-000C2B6D65A6}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.150"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Delta Load Staging 07 - CSKU"
+  DTS:PackageType="5"
+  DTS:VersionBuild="11"
+  DTS:VersionGUID="{04021F77-E1FE-4AA7-87DD-4EA68C7A855D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[001 LAKE_SAP_ECC.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{14D4EB3B-FBAC-45AC-9A48-0F0CB9C05571}"
+      DTS:ObjectName="001 LAKE_SAP_ECC.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=001 LAKE_SAP_ECC;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAADDqJM6lUyqtCMHfExwYZygAAAAAASAAACgAAAAEAAAAB7wp7WsqM4JqjAOD6gxbzwYAAAASiVUP8upH+zMmwLudOj0Hk6p12T8fftMFAAAADqXJ0zG6LJLFCq+LAAkFhAS7sjn</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace]"
+      DTS:CreationName="ODBC"
+      DTS:DTSID="{0C504DE0-0673-4A21-ACA0-A1A76AE67356}"
+      DTS:ObjectName="003 RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAAdlVevjm/6CwwlUNvJRCYPAAAAAASAAACgAAAAEAAAAGCb81aiH9UImgijyJWv30oYAAAAChZFnpo0/jytuzb7s4wqRAlbC2k+7CFXFAAAANcEhc/03jIziUjwxTSGnortTC7r</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_Finance.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{FC68AE91-7F9F-47E6-9D63-2DBDD468B295}"
+      DTS:ObjectName="003 RDM_Finance.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_Finance;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAACxMdY6p0b6Nyx/eo83q5L4AAAAAASAAACgAAAAEAAAAODYtV7jaZxCgFg5K9bCZCoYAAAAAwog1Q89aOjrr9f4VD7ULSeY01lQpEpGFAAAAD6Wv5a15shRdm8QnYjwn/KKIMYx</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[003 RDM_SAP_BW.exxace 1]"
+      DTS:CreationName="ADO.NET:System.Data.Odbc.OdbcConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{CF9DBC7F-8C03-42C1-B307-E6BEF0456A59}"
+      DTS:ObjectName="003 RDM_SAP_BW.exxace 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="uid=exxace;Dsn=003 RDM_SAP_BW;">
+          <DTS:Password
+            DTS:Name="pwd"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABvfO93X7DMD9H57mV8RMyWAAAAAASAAACgAAAAEAAAAGZ/9HUX2A8giGIES6KiH48YAAAAB2x9xHqNrC2s2yrKDBMH+h+eM4XA/5TLFAAAAGSoIM0Okp1VKk9DrVfTnGkqHdz2</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1]"
+      DTS:CreationName="ADO.NET:System.Data.OleDb.OleDbConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{BBD8440E-3F40-42E5-A117-7ED62AF9C94A}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-001.database.windows.net.LAKE_SAP_ECC.exxace1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-001.database.windows.net;User ID=exxace;Initial Catalog=LAKE_SAP_ECC;Provider=SQLNCLI11.1;Persist Security Info=True;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAABGmxD7lgGRuJyrx5pcCkO5AAAAAASAAACgAAAAEAAAAE5KC37Khdpu+B46+yQEPv8YAAAARzgx5OIIBPqDPp6XMcQP+UdOQf4y3QVqFAAAAESvfE24UcO9HYmBRaw50T3bAbh2</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{DACBD6A9-3D39-4B48-80BD-1EBC45BC8CA1}"
+      DTS:ObjectName="exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Finance.exxace">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=exxaroen-ent-prd-ssv-003.database.windows.net;User ID=exxace;Initial Catalog=RDM_Finance;Persist Security Info=True;Application Name=SSIS-01 RDM_Finance Cost Center-{DACBD6A9-3D39-4B48-80BD-1EBC45BC8CA1}exxaroen-ent-prd-ssv-003.database.windows.net.RDM_Financ;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAA2nqumCEoZ0+EjP3uY9n7qQAAAAAIAAAARABUAFMAAAADZgAAwAAAABAAAAAkXSn0ML+y7hkJhNo06NpeAAAAAASAAACgAAAAEAAAAKqvzTrJ2oxqvJqCwruJBX8YAAAAwc7SuT+jYmanZYdkXBQ0mJGhotewHtqKFAAAAEBGIOk2xNR96qenIZXmCkDJN50o</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load staging CSKU from LAKE_SAP_ECC"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7048549C-4B1E-403D-ADCD-5023A65C6D51}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load staging CSKU from LAKE_SAP_ECC"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Create Column LOAD_DATE_STAGING"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]"
+                      name="LOAD_DATE_STAGING"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="Load CSKT from LAKE_SAP_ECC"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from dbo.CSKU
+where SPRAS = 'E'</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."CSKS"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">2</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Connections[IDbConnection]"
+                  connectionManagerID="{2BBFBB3E-1B02-4B04-BA0D-3C1204ECF88B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Prod LAKE_SAP_ECC]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      length="3"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]"
+                      name="MANDT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SPRAS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SPRAS]"
+                      length="1"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SPRAS]"
+                      name="SPRAS"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTOPL]"
+                      length="4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]"
+                      name="KTOPL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTAR]"
+                      length="10"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]"
+                      name="KSTAR"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTEXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTEXT]"
+                      length="20"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTEXT]"
+                      name="KTEXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LTEXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LTEXT]"
+                      length="40"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LTEXT]"
+                      name="LTEXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MCTXT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MCTXT]"
+                      length="20"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MCTXT]"
+                      name="MCTXT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      name="SPRAS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="KTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      name="LTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="MCTXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MANDT]"
+                      name="MANDT" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[SPRAS]"
+                      name="SPRAS" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTOPL]"
+                      name="KTOPL" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KSTAR]"
+                      name="KSTAR" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[KTEXT]"
+                      name="KTEXT" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LTEXT]"
+                      name="LTEXT" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[MCTXT]"
+                      name="MCTXT" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[LOAD_DATE]"
+                      name="LOAD_DATE" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+              name="Load Into Staging CSKU"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="The Destination database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"staging"."CSKU"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                  expressionType="Notify"
+                  name="BatchSize">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                  expressionType="Notify"
+                  name="CommandTimeout">88888888</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                  expressionType="Notify"
+                  name="UseBulkInsertWhenPossible">true</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Connections[IDbConnection]"
+                  connectionManagerID="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dev RDM_Finance]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input]"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="ADO NET Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[MANDT]"
+                      cachedDataType="wstr"
+                      cachedLength="3"
+                      cachedName="MANDT"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MANDT]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[SPRAS]"
+                      cachedDataType="wstr"
+                      cachedLength="1"
+                      cachedName="SPRAS"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[SPRAS]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[SPRAS]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[KTOPL]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="KTOPL"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KTOPL]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTOPL]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[KSTAR]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="KSTAR"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KSTAR]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KSTAR]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[KTEXT]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="KTEXT"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KTEXT]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[KTEXT]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[LTEXT]"
+                      cachedDataType="wstr"
+                      cachedLength="40"
+                      cachedName="LTEXT"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[LTEXT]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[LTEXT]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[MCTXT]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="MCTXT"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[MCTXT]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output].Columns[MCTXT]" />
+                    <inputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].Columns[LOAD_DATE_STAGING]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LOAD_DATE_STAGING"
+                      externalMetadataColumnId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output].Columns[LOAD_DATE_STAGING]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[MANDT]"
+                      dataType="wstr"
+                      length="3"
+                      name="MANDT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[SPRAS]"
+                      dataType="wstr"
+                      length="1"
+                      name="SPRAS" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KTOPL]"
+                      dataType="wstr"
+                      length="4"
+                      name="KTOPL" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KSTAR]"
+                      dataType="wstr"
+                      length="10"
+                      name="KSTAR" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[KTEXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="KTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[LTEXT]"
+                      dataType="wstr"
+                      length="40"
+                      name="LTEXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[MCTXT]"
+                      dataType="wstr"
+                      length="20"
+                      name="MCTXT" />
+                    <externalMetadataColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input].ExternalColumns[LOAD_DATE]"
+                      dataType="dbTimeStamp"
+                      name="LOAD_DATE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Outputs[ADO NET Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="ADO NET Destination Error Output"
+                  synchronousInputId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load staging CSKU from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+              endId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Inputs[Derived Column Input]"
+              name="ADO NET Source Output"
+              startId="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC.Outputs[ADO NET Source Output]" />
+            <path
+              refId="Package\Load staging CSKU from LAKE_SAP_ECC.Paths[Derived Column Output]"
+              endId="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU.Inputs[ADO NET Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate staging Table CSKU"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1FE6D4D6-D379-4ED6-B254-F9D7C59BB40C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate staging Table CSKU"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2017; © 2017 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FCF11016-C6D3-41F7-B295-D642BDFC59E4}"
+          SQLTask:SqlStatementSource="truncate table staging.CSKU" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{A2BA7509-EC32-40E4-AD01-636076EBBB69}"
+      DTS:From="Package\Truncate staging Table CSKU"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load staging CSKU from LAKE_SAP_ECC" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="276.8,41.6"
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC"
+          TopLeft="72.4999971191089,139.73333363639" />
+        <NodeLayout
+          Size="276,41.6"
+          Id="Package\Truncate staging Table CSKU"
+          TopLeft="72.4999971191089,38.1333336363899" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="210.699997119109,79.7333336363899">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load staging CSKU from LAKE_SAP_ECC">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="264,41.6"
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC"
+          TopLeft="109,62" />
+        <NodeLayout
+          Size="265.6,41.6"
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC\Create Column LOAD_DATE_STAGING"
+          TopLeft="109.166662328773,145.600001157125" />
+        <NodeLayout
+          Size="264,41.6"
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU"
+          TopLeft="108.333333598243,233.400000495911" />
+        <EdgeLayout
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC.Paths[Derived Column Output]"
+          TopLeft="241.149997963508,187.200001157125">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.199999338786"
+              Start="0,0"
+              End="0,38.699999338786">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.699999338786" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load staging CSKU from LAKE_SAP_ECC.Paths[ADO NET Source Output]"
+          TopLeft="241.483331164386,103.6">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.000001157125"
+              Start="0,0"
+              End="0,34.500001157125">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.500001157125" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging CSKU from LAKE_SAP_ECC\Load Into Staging CSKU">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load staging CSKU from LAKE_SAP_ECC\Load CSKT from LAKE_SAP_ECC">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
