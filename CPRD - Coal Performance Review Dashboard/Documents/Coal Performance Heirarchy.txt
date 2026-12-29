@@ -1,0 +1,63 @@
+Revenue Per Market		Domestic
+						Export
+						Service			(All Except Domestic and Export)
+Revenue Per Area		Waterberg Commercial
+                       		Mpumalanga Commercial
+                       		Mpumalanga Tied
+                       		Other
+Revenue Waterberg		Grootegeluk		No Split
+                       		Reductants		No Split
+                       		Coaladj			No Split
+Revenue MP Commercial 	Belfast
+                       		Mafube
+                       		Leeuwpan
+                       		ECC
+Revenue MP Tied        	Matla
+Revenue Other          	Moranbah
+                       		Mines in Closure
+Mines in Closure         	Arnot
+                       		Tshikondeni
+                       		Coal MIC adj
+                       		DNC
+Sales per Market         	Eskom
+                       		AMSA
+                       		Domestic
+                       		Export
+Sales AMSA             	Grootegeluk
+                       		Leeuwpan
+Sales Eskom            	Grootegeluk
+                       		Matla
+                       		Belfast
+                       		Leeuwpan
+                       		ECC
+Sales ECC              	FZON
+                       		DCME
+                       		DCMW
+                       		FZOS
+                       		Other
+Sales Export             	Grootegeluk
+                       		Belfast
+                       		Leeuwpan
+                       		Mafube Coal
+                       		Stock Movement
+Sales Export ECC        	FZON
+                       		DCME
+                       		DCMW
+                       		FZOS
+                       		Other
+Coal Product            	Metallurgical
+                       		Thermal Production
+                       		Buy-Ins
+Product Per Region       Waterberg
+                       		Mpumalanga Commercial
+                       		Mpumalanga Tied
+Product Waterberg       	Grootegeluk
+                       		Reductants
+Product MP Commercial  	Belfast
+                       		Mafube
+                       		Leeuwpan
+                       		ECC
+Product MP Tied         	Matla
+
+corlea
+
