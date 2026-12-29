@@ -1,0 +1,17 @@
+﻿Consumables,CostElement,CostElementDescription
+Blasting,405120,Blasting products
+Blasting,405121,Blasting Accessories
+Blasting,484936,Capitalisation Blasting
+Diesel,406105,Diesel
+Drilling,404180,Ground Engaging Tool
+Drilling,405165,Production drillbits
+Drilling,405170,Drilling accessories
+Drilling,405310,Drilling Equipment
+Drilling,419030,Prospecting drilling
+Energy,416100,Electricity (fixed portion) - Purchased
+Energy,416200,Electricity (variable portion) - Purchased
+Energy,416210,Electricity (variable portion) - Standard
+Energy,416220,Electricity (variable portion) - Peak
+Energy,416230,Electricity - Other
+Flocculant,405264,Flocculant
+Magnetite,405002,Magnetite

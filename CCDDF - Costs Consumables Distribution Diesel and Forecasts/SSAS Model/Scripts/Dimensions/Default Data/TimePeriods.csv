@@ -1,0 +1,19 @@
+﻿PeriodLabel,PeriodSort,Date Is In Selected Period,TimePeriodType
+Apr,4,1,Month
+Aug,8,1,Month
+Dec,12,1,Month
+Feb,2,1,Month
+H1,1,1,Half year
+H2,2,1,Half year
+Jan,1,1,Month
+Jul,7,1,Month
+Jun,6,1,Month
+Mar,3,1,Month
+May,5,1,Month
+Nov,11,1,Month
+Oct,10,1,Month
+Q1,1,1,Quarter
+Q2,2,1,Quarter
+Q3,3,1,Quarter
+Q4,4,1,Quarter
+Sep,9,1,Month

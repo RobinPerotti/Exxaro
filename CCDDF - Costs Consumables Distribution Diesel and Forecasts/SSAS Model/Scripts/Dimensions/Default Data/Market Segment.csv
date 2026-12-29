@@ -1,0 +1,10 @@
+﻿Market,MarketSegment
+Domestic,AMSA
+Domestic,FCA
+Domestic,Metals
+Domestic,Power generation
+Domestic,Steam
+Domestic,Steam-AMSA
+Domestic,Steam-Metals
+Domestic,Steam-Metals-AMSA
+Export,International
