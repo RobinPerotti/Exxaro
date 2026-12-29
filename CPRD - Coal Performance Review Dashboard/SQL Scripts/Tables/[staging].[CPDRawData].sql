@@ -1,0 +1,68 @@
+set ansi_nulls on
+go
+
+set quoted_identifier on
+go
+--drop table [staging].[CPDRawData]
+create table [staging].[CPDRawData](
+	[CPDRawDataID]	bigint identity(1,1) primary key,
+	[Header]			nvarchar(500)	NULL,
+	[KPI]				nvarchar(500)	NULL,
+	[KPI_Sub]		nvarchar(500)	NULL,
+	[KPI_Sub2]		nvarchar(500)	NULL,
+	[KPI_Sub3]		nvarchar(500)	NULL,
+	[KPI_Sub4]		nvarchar(500)	NULL,
+	[KPI_Sub5]		nvarchar(500)	NULL,
+	[Year]			nvarchar(4)		NULL,
+	[Scenario]		nvarchar(25)	NULL,
+	[ScenarioSub]	nvarchar(25)	NULL,
+	[ColumnA]		nvarchar(500)	NULL,
+	[ColumnB]		nvarchar(30)	NULL,
+	[ColumnC]		nvarchar(30)	NULL,
+	[ColumnD]		nvarchar(30)	NULL,
+	[ColumnE]		nvarchar(30)	NULL,
+	[ColumnF]		nvarchar(30)	NULL,
+	[ColumnG]		nvarchar(30)	NULL,
+	[ColumnH]		nvarchar(30)	NULL,
+	[ColumnI]		nvarchar(30)	NULL,
+	[ColumnJ]		nvarchar(30)	NULL,
+	[ColumnK]		nvarchar(30)	NULL,
+	[ColumnL]		nvarchar(30)	NULL,
+	[ColumnM]		nvarchar(30)	NULL,
+	[ColumnN]		nvarchar(10)	NULL,
+	[ColumnO]		nvarchar(30)	NULL,
+	[ColumnP]		nvarchar(30)	NULL,
+	[ColumnQ]		nvarchar(30)	NULL,
+	[ColumnR]		nvarchar(30)	NULL,
+	[ColumnS]		nvarchar(30)	NULL,
+	[ColumnT]		nvarchar(30)	NULL,
+	[ColumnU]		nvarchar(30)	NULL,
+	[ColumnV]		nvarchar(30)	NULL,
+	[ColumnW]		nvarchar(255)	NULL,
+	[ColumnX]		nvarchar(255)	NULL,
+	[ColumnY]		nvarchar(255)	NULL,
+	[ColumnZ]		nvarchar(255)	NULL,
+	[ColumnAA]		nvarchar(255)	NULL,
+	[ColumnAB]		nvarchar(255)	NULL,
+	[ColumnAC]		nvarchar(255)	NULL,
+	[ColumnAD]		nvarchar(255)	NULL,
+	[ColumnAE]		nvarchar(255)	NULL,
+	[ColumnAF]		nvarchar(255)	NULL,
+	[ColumnAG]		nvarchar(255)	NULL,
+	[ColumnAH]		nvarchar(255)	NULL,
+	[ColumnAI]		nvarchar(255)	NULL,
+	[ColumnAJ]		nvarchar(255)	NULL,
+	[ColumnAK]		nvarchar(255)	NULL,
+	[ColumnAL]		nvarchar(255)	NULL,
+	[ColumnAM]		nvarchar(255)	NULL,
+	[ColumnAN]		nvarchar(255)	NULL,
+	[SourceFile]	nvarchar(1000)	NULL,
+	[SourceURL]		nvarchar(1000) NULL,
+	[Worksheet]		nvarchar(1000)	NULL,
+	[TemplateCode] nvarchar(1000)	NULL,
+	[LoadDate]		datetime			default getdate(),
+) on [PRIMARY]
+go
+
+create unique index idx_CPDRawData_unique_cpdrawdataid
+on [staging].[CPDRawData] ([CPDRawDataID])
