@@ -1,0 +1,2657 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/16/2026 9:39:14 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELB-NB41354"
+  DTS:CreatorName="EXXARO\Robin.Perotti"
+  DTS:DTSID="{2430A85D-DA98-4A54-A7B6-1FB6DFC2ABA2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="7177"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{3365D281-9CE8-4803-AF3A-BA23BA2D788F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{4B78CA63-C632-40E1-8524-B0B3BC802321}"
+      DTS:ObjectName="Excel Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\FC8.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{B626E08F-097D-4A55-AEFF-84F9DC63E358}"
+      DTS:ObjectName="Excel Connection Manager 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\FC8.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 2]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{D0657CE4-1A43-4A7D-897D-09CC3C58A727}"
+      DTS:ObjectName="Excel Connection Manager 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\08 Coal Performance Dashboard data August 2026 (incl FC8) values.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 3]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{61E15C05-35AE-4DDF-B782-8FF796E78EA4}"
+      DTS:ObjectName="Excel Connection Manager 3">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard data December 2024 (incl FC12) values.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 4]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{95BA933C-C30A-4246-A471-47FB3688955F}"
+      DTS:ObjectName="Excel Connection Manager 4">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard data December 2024 (incl FC12) values.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 5]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{7436EE24-7C76-4BEE-8835-CC0A2A34392A}"
+      DTS:ObjectName="Excel Connection Manager 5">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard data December 2024 (incl FC12) values.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 6]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{2CBB576F-E40D-49DD-A8DF-C9AC76726159}"
+      DTS:ObjectName="Excel Connection Manager 6">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\2024xls.xls;Extended Properties=&quot;Excel 8.0;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 7]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{71993704-475B-4903-9423-57A1EC08184E}"
+      DTS:ObjectName="Excel Connection Manager 7">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard Data December 2024 (incl FC10) values.xls;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Excel Connection Manager 8]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{F79163B7-434A-498C-A876-367DE1BD914A}"
+      DTS:ObjectName="Excel Connection Manager 8">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard Data December 2024 (incl FC10) values.xls;Extended Properties=&quot;Excel 8.0;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{7188B1B0-5483-4A7F-A8FE-A58FD2FA5470}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="7177"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\robin.perotti\OneDrive - Exxaro Resources Limited\Robin\Projects\Coal Performance Review\12 Coal Performance Dashboard data December 2024 (incl FC12) values.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Header"
+              DTS:DTSID="{E556B7FB-4B28-432E-8E19-B03BED0526CB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI"
+              DTS:DTSID="{86D73C74-73FA-4FB0-BDEB-7741976E8312}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI_Sub"
+              DTS:DTSID="{3C1B26F7-002E-4A9E-BFBB-F26A3F0EC04D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI_Sub2"
+              DTS:DTSID="{4E17E71A-0642-49A5-AC43-C06F362A421D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI_Sub3"
+              DTS:DTSID="{12FD630F-15C9-4BF6-8E7E-231DEF61615A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI_Sub4"
+              DTS:DTSID="{93560DEF-E400-4C3E-A274-1FC4D98164D2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="KPI_Sub5"
+              DTS:DTSID="{F181A734-1671-4274-B425-44226952F4F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year"
+              DTS:DTSID="{6D11D740-5B83-4C6A-B79C-8B275C684B64}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Scenario"
+              DTS:DTSID="{18794484-9067-4185-B9AA-B9F6174A63AC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ScenarioSub"
+              DTS:DTSID="{E6476623-1C67-4627-B0D4-D448C2820D56}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SheetDetail"
+              DTS:DTSID="{497F5813-E3D2-4DE1-871D-4887E1FD0C05}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="January"
+              DTS:DTSID="{74F69011-C493-40F3-8432-F0174D6A3890}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="February"
+              DTS:DTSID="{FE25B212-5FAC-4C3A-94A2-6D229387F506}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="March"
+              DTS:DTSID="{88063F18-3054-4D84-A146-2952D2DBF57B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="April"
+              DTS:DTSID="{B82AB72F-01C2-485B-9F30-66516B89F1F6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="May"
+              DTS:DTSID="{332B73E5-6397-4895-AE3C-6C82E5A999ED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="June"
+              DTS:DTSID="{6B1CED0C-A3C5-4979-98D0-B373C3A42D67}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="July"
+              DTS:DTSID="{67715C7C-229D-48B0-A2D6-BC676DC2F335}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="August"
+              DTS:DTSID="{77B1D56F-2CDF-463D-BCAD-ECDC939D0C28}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="September"
+              DTS:DTSID="{9C21BF01-32BB-49A7-8C7F-BE394EEA82C5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="October"
+              DTS:DTSID="{48BA95B2-4EB1-4BDD-ABBD-A6692631AA69}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="November"
+              DTS:DTSID="{699B801E-B65D-4945-A78C-6C622CD17F75}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="December"
+              DTS:DTSID="{6C96810B-E21F-4A1A-9D99-566DB7704A67}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RowNumber"
+              DTS:DTSID="{BC43F4F5-6CBA-4232-B132-FE3104360770}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Q1"
+              DTS:DTSID="{9EAFA38A-5692-4337-9054-7F4295A8A967}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Q2"
+              DTS:DTSID="{E4478A71-BCE0-4C35-A1CD-899B63AFE06C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Q3"
+              DTS:DTSID="{D241AF0A-666E-4E03-A0B3-3A897B662578}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Q4"
+              DTS:DTSID="{45F04E3C-6F86-4539-A7B4-FEFBE02FF6F9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="1to6"
+              DTS:DTSID="{566E3551-3A10-4A04-BF97-F0CEFFEF281B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="7to12"
+              DTS:DTSID="{71EF50C4-848F-4834-B8C1-6BE594696E3F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="YTD Current Month"
+              DTS:DTSID="{6229FB46-1AFC-4FD7-95E0-8C0DB00569F8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Full Year"
+              DTS:DTSID="{042E657D-ABF5-427E-B505-8246A0FEDFE6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="W"
+              DTS:DTSID="{0DB2A7E6-1F1A-4FCB-B14F-70943DFC610A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 33"
+              DTS:DTSID="{63A5D760-A736-42D8-80FB-C990FAA7B153}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="X"
+              DTS:DTSID="{EC9C7B14-D3EF-4FE0-AD3D-9666F15BD893}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Y"
+              DTS:DTSID="{D7732749-0AC0-463E-AACB-263DDA68E5CC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Z"
+              DTS:DTSID="{42C92049-8743-4BF3-BBC8-0ED9F7BCC88F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AA"
+              DTS:DTSID="{4A87BFE9-603F-4324-80E5-AD34AF40584E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AB"
+              DTS:DTSID="{36EE2A9F-A7D8-49EC-9CE3-8E12DCFD408A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AC"
+              DTS:DTSID="{71E86D61-AAF3-479A-934D-B9EBE24AFA98}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AD"
+              DTS:DTSID="{2B03F4B9-C820-44D3-ABD3-0D3EFC1F651B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AE"
+              DTS:DTSID="{D566947E-DF72-47E4-AF78-D8C61036D654}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AF"
+              DTS:DTSID="{DF9C8769-1799-4138-A04F-5BB7D6440A38}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AG"
+              DTS:DTSID="{C51A1DCF-6823-48A5-9A1A-A13A7E1BE202}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AH"
+              DTS:DTSID="{79943937-7FA0-4FB6-9B07-431EC35D1D40}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AI"
+              DTS:DTSID="{AFD5328F-64BC-4173-9BB2-0FA779E802DD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AJ"
+              DTS:DTSID="{AC70A0E9-AF0F-494D-A606-00CE11D00454}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AK"
+              DTS:DTSID="{AF8FEB16-C8ED-4C7A-97CD-D73237DE40A7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AL"
+              DTS:DTSID="{08F58453-9D02-4BED-BF30-ECB94B165C67}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AM"
+              DTS:DTSID="{3108251B-8CA1-4D8C-8D3B-30DB5F2ED4BF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AN"
+              DTS:DTSID="{C94418A6-44B7-4B8E-8331-F3B1E296F0C3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load Actual Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{57693CCB-7B41-4B85-83C6-CB54D22BD0E0}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Actual Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Actual Data\Coal Performance Data"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Coal Performance Data"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">Actual$</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Actual Data\Coal Performance Data.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Excel Connection Manager 8]"
+                  connectionManagerRefId="Package.ConnectionManagers[Excel Connection Manager 8]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Header]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Header]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Header]"
+                      name="Header"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI]"
+                      name="KPI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub]"
+                      name="KPI_Sub"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub2]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub2]"
+                      name="KPI_Sub2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub3]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub3]"
+                      name="KPI_Sub3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub4]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub4]"
+                      name="KPI_Sub4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub5]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub5]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub5]"
+                      name="KPI_Sub5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Year]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Scenario]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Scenario]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Scenario]"
+                      name="Scenario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[ScenarioSub]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[ScenarioSub]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[ScenarioSub]"
+                      name="ScenarioSub"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SheetDetail]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[SheetDetail]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SheetDetail]"
+                      name="SheetDetail"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[January]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[January]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[January]"
+                      name="January"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[February]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[February]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[February]"
+                      name="February"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[March]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[March]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[March]"
+                      name="March"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[April]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[April]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[April]"
+                      name="April"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[May]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[May]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[May]"
+                      name="May"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[June]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[June]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[June]"
+                      name="June"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[July]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[July]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[July]"
+                      name="July"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[August]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[August]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[August]"
+                      name="August"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[September]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[September]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[September]"
+                      name="September"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[October]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[October]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[October]"
+                      name="October"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[November]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[November]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[November]"
+                      name="November"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[December]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[December]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[December]"
+                      name="December"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[RowNumber]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[RowNumber]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[RowNumber]"
+                      name="RowNumber"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q1]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q1]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q1]"
+                      name="Q1"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q2]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q2]"
+                      name="Q2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q3]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q3]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q3]"
+                      name="Q3"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q4]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q4]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q4]"
+                      name="Q4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[1to6]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[1to6]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[1to6]"
+                      name="1to6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[7to12]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[7to12]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[7to12]"
+                      name="7to12"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[YTD Current Month]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[YTD Current Month]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[YTD Current Month]"
+                      name="YTD Current Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Full Year]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Full Year]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Full Year]"
+                      name="Full Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[W]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[W]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[W]"
+                      name="W"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[F34]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[F34]"
+                      name="F34"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[X]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[X]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[X]"
+                      name="X"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Y]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Y]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Y]"
+                      name="Y"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Z]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Z]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Z]"
+                      name="Z"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AA]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AA]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AA]"
+                      name="AA"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AB]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AB]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AB]"
+                      name="AB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AC]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AC]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AC]"
+                      name="AC"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AD]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AD]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AD]"
+                      name="AD"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AE]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AE]"
+                      name="AE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AF]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AF]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AF]"
+                      name="AF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AG]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AG]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AG]"
+                      name="AG"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AH]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AH]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AH]"
+                      name="AH"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AI]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AI]"
+                      name="AI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AJ]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AJ]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AJ]"
+                      name="AJ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AK]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AK]"
+                      name="AK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceFile]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AL]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceFile]"
+                      name="SourceFile"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceURL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AM]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceURL]"
+                      name="SourceURL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[WorkSheet]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AN]"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[WorkSheet]"
+                      name="WorkSheet"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      name="Header" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub3" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub5" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      name="Scenario" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      name="ScenarioSub" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[SheetDetail]"
+                      dataType="wstr"
+                      length="255"
+                      name="SheetDetail" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[January]"
+                      dataType="wstr"
+                      length="255"
+                      name="January" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[February]"
+                      dataType="wstr"
+                      length="255"
+                      name="February" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[March]"
+                      dataType="wstr"
+                      length="255"
+                      name="March" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[April]"
+                      dataType="wstr"
+                      length="255"
+                      name="April" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[May]"
+                      dataType="wstr"
+                      length="255"
+                      name="May" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[June]"
+                      dataType="wstr"
+                      length="255"
+                      name="June" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[July]"
+                      dataType="wstr"
+                      length="255"
+                      name="July" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[August]"
+                      dataType="wstr"
+                      length="255"
+                      name="August" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[September]"
+                      dataType="wstr"
+                      length="255"
+                      name="September" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[October]"
+                      dataType="wstr"
+                      length="255"
+                      name="October" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[November]"
+                      dataType="wstr"
+                      length="255"
+                      name="November" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[December]"
+                      dataType="wstr"
+                      length="255"
+                      name="December" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[RowNumber]"
+                      dataType="r8"
+                      name="RowNumber" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q1]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q1" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q2]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q3]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q3" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Q4]"
+                      dataType="wstr"
+                      length="255"
+                      name="Q4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[1to6]"
+                      dataType="wstr"
+                      length="255"
+                      name="1to6" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[7to12]"
+                      dataType="wstr"
+                      length="255"
+                      name="7to12" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[YTD Current Month]"
+                      dataType="wstr"
+                      length="255"
+                      name="YTD Current Month" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Full Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Full Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[W]"
+                      dataType="wstr"
+                      length="255"
+                      name="W" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      name="F34" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[X]"
+                      dataType="wstr"
+                      length="255"
+                      name="X" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Y]"
+                      dataType="wstr"
+                      length="255"
+                      name="Y" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[Z]"
+                      dataType="wstr"
+                      length="255"
+                      name="Z" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AA]"
+                      dataType="wstr"
+                      length="255"
+                      name="AA" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AB]"
+                      dataType="wstr"
+                      length="255"
+                      name="AB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AC]"
+                      dataType="wstr"
+                      length="255"
+                      name="AC" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AD]"
+                      dataType="wstr"
+                      length="255"
+                      name="AD" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AE]"
+                      dataType="wstr"
+                      length="255"
+                      name="AE" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AF]"
+                      dataType="wstr"
+                      length="255"
+                      name="AF" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AG]"
+                      dataType="wstr"
+                      length="255"
+                      name="AG" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AH]"
+                      dataType="wstr"
+                      length="255"
+                      name="AH" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AI]"
+                      dataType="wstr"
+                      length="255"
+                      name="AI" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="AJ" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AK]"
+                      dataType="wstr"
+                      length="255"
+                      name="AK" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AL]"
+                      dataType="wstr"
+                      length="255"
+                      name="AL" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AM]"
+                      dataType="wstr"
+                      length="255"
+                      name="AM" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].ExternalColumns[AN]"
+                      dataType="wstr"
+                      length="255"
+                      name="AN" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Header]"
+                      name="Header" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI]"
+                      name="KPI" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub]"
+                      name="KPI_Sub" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub2]"
+                      name="KPI_Sub2" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub3]"
+                      name="KPI_Sub3" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub4]"
+                      name="KPI_Sub4" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[KPI_Sub5]"
+                      name="KPI_Sub5" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Scenario]"
+                      name="Scenario" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ScenarioSub]"
+                      name="ScenarioSub" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[SheetDetail]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[SheetDetail]"
+                      name="SheetDetail" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[January]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[January]"
+                      name="January" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[February]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[February]"
+                      name="February" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[March]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[March]"
+                      name="March" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[April]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[April]"
+                      name="April" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[May]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[May]"
+                      name="May" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[June]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[June]"
+                      name="June" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[July]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[July]"
+                      name="July" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[August]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[August]"
+                      name="August" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[September]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[September]"
+                      name="September" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[October]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[October]"
+                      name="October" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[November]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[November]"
+                      name="November" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[December]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[December]"
+                      name="December" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[RowNumber]"
+                      dataType="r8"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[RowNumber]"
+                      name="RowNumber" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q1]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q1]"
+                      name="Q1" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q2]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q2]"
+                      name="Q2" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q3]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q3]"
+                      name="Q3" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q4]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Q4]"
+                      name="Q4" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[1to6]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[1to6]"
+                      name="1to6" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[7to12]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[7to12]"
+                      name="7to12" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[YTD Current Month]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[YTD Current Month]"
+                      name="YTD Current Month" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Full Year]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Full Year]"
+                      name="Full Year" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[W]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[W]"
+                      name="W" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[F34]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[F34]"
+                      name="F34" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[X]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[X]"
+                      name="X" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Y]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Y]"
+                      name="Y" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Z]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[Z]"
+                      name="Z" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AA]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AA]"
+                      name="AA" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AB]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AB]"
+                      name="AB" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AC]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AC]"
+                      name="AC" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AD]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AD]"
+                      name="AD" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AE]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AE]"
+                      name="AE" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AF]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AF]"
+                      name="AF" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AG]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AG]"
+                      name="AG" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AH]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AH]"
+                      name="AH" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AI]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AI]"
+                      name="AI" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AJ]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AJ]"
+                      name="AJ" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AK]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AK]"
+                      name="AK" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AL]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AL]"
+                      name="AL" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AM]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AM]"
+                      name="AM" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AN]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[AN]"
+                      name="AN" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Actual Data\Manual Capture CPDRawData"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Manual Capture CPDRawData"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[staging].[CPDRawData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Actual Data\Manual Capture CPDRawData.Connections[OleDbConnection]"
+                  connectionManagerID="{B907A7E3-3684-4780-B607-2E0667559CF6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ELB-NB41354.ManualCapture]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Header]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Header"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Header]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Header]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI_Sub]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI_Sub2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub2"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub2]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub2]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI_Sub3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub3"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub3]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub3]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI_Sub4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub4"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub4]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub4]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[KPI_Sub5]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="KPI_Sub5"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub5]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[KPI_Sub5]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Year]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Scenario]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Scenario"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Scenario]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Scenario]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[ScenarioSub]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="ScenarioSub"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioSub]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[ScenarioSub]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[SourceFile]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SourceFile"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceFile]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceFile]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[SourceURL]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SourceURL"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceURL]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SourceURL]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[WorkSheet]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="WorkSheet"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Worksheet]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[WorkSheet]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[SheetDetail]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="SheetDetail"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnA]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[SheetDetail]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[January]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="January"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnB]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[January]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[February]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="February"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnC]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[February]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[March]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="March"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnD]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[March]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[April]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="April"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnE]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[April]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[May]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="May"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnF]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[May]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[June]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="June"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnG]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[June]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[July]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="July"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnH]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[July]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[August]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="August"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnI]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[August]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[September]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="September"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnJ]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[September]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[October]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="October"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnK]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[October]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[November]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="November"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnL]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[November]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[December]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="December"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnM]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[December]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[RowNumber]"
+                      cachedDataType="r8"
+                      cachedName="RowNumber"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnN]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[RowNumber]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Q1]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q1"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnO]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q1]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Q2]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q2"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnP]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q2]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Q3]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q3"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnQ]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q3]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Q4]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Q4"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnR]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Q4]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[1to6]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="1to6"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnS]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[1to6]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[7to12]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="7to12"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnT]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[7to12]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[YTD Current Month]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="YTD Current Month"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnU]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[YTD Current Month]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Full Year]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Full Year"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnV]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Full Year]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[W]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="W"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnW]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[W]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[X]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="X"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnX]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[X]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Y]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Y"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnY]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Y]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[Z]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Z"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnZ]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[Z]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AA]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AA"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAA]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AA]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AB]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AB"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAB]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AB]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AC]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AC"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAC]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AC]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AD]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AD"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAD]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AD]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AE]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AE"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAE]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AE]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AF]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AF"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAF]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AF]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AG]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AG"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAG]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AG]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AH]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AH"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAH]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AH]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AI]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AI"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAI]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AI]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AJ]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AJ"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAJ]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AJ]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[AK]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="AK"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAK]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[AK]" />
+                    <inputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].Columns[F34]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="F34"
+                      externalMetadataColumnId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAL]"
+                      lineageId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output].Columns[F34]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[CPDRawDataID]"
+                      dataType="i4"
+                      name="CPDRawDataID" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Header]"
+                      dataType="wstr"
+                      length="255"
+                      name="Header" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub2]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub3]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub3" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub4]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub4" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[KPI_Sub5]"
+                      dataType="wstr"
+                      length="255"
+                      name="KPI_Sub5" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Year]"
+                      dataType="wstr"
+                      length="255"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Scenario]"
+                      dataType="wstr"
+                      length="255"
+                      name="Scenario" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ScenarioSub]"
+                      dataType="wstr"
+                      length="255"
+                      name="ScenarioSub" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnA" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnC" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnD" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnE" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnF" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnG" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnH" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnI" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnJ" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnK" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnL" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnM" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnO]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnO" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnP]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnP" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnQ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnQ" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnR]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnR" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnS]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnS" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnT]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnT" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnU]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnU" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnV]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnV" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnW]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnW" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnX]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnX" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnY]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnY" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnZ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnZ" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAA]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAA" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAB]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAB" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAC]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAC" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAD]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAD" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAE]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAE" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAF]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAF" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAG]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAG" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAH]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAH" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAI]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAI" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAJ]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAJ" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAK]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAK" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAL]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAL" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAM]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAM" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[ColumnAN]"
+                      dataType="wstr"
+                      length="255"
+                      name="ColumnAN" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceFile]"
+                      dataType="wstr"
+                      length="100"
+                      name="SourceFile" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[SourceURL]"
+                      dataType="wstr"
+                      length="1000"
+                      name="SourceURL" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[Worksheet]"
+                      dataType="wstr"
+                      length="100"
+                      name="Worksheet" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[TemplateCode]"
+                      dataType="wstr"
+                      length="100"
+                      name="TemplateCode" />
+                    <externalMetadataColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input].ExternalColumns[LoadDate]"
+                      dataType="dbTimeStamp"
+                      name="LoadDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Actual Data\Manual Capture CPDRawData.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Actual Data\Manual Capture CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Actual Data\Manual Capture CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Actual Data\Manual Capture CPDRawData.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Actual Data.Paths[Excel Source Output]"
+              endId="Package\Load Actual Data\Manual Capture CPDRawData.Inputs[OLE DB Destination Input]"
+              name="Excel Source Output"
+              startId="Package\Load Actual Data\Coal Performance Data.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate CPDRawData"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{54104E65-C841-4541-9E74-A47BDC89AB07}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate CPDRawData"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B907A7E3-3684-4780-B607-2E0667559CF6}"
+          SQLTask:SqlStatementSource="truncate table [staging].[CPDRawData]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{FB320C94-8307-4264-BCF4-79E6E9AE5E34}"
+      DTS:From="Package\Truncate CPDRawData"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load Actual Data" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\Truncate CPDRawData"
+          TopLeft="106.428573241039,42.8235300123485" />
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Load Actual Data"
+          TopLeft="108.571430420389,124.647060571657" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="210.100001830714,84.4235300123485">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.2235305593088"
+              Start="0,0"
+              End="0,32.7235305593088">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.7235305593088" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Actual Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="218.4,41.6"
+          Id="Package\Load Actual Data\Coal Performance Data"
+          TopLeft="177.142860159582,71.1176480562217" />
+        <NodeLayout
+          Size="217.6,41.6"
+          Id="Package\Load Actual Data\Manual Capture CPDRawData"
+          TopLeft="177.142860159582,165.941178797851" />
+        <EdgeLayout
+          Id="Package\Load Actual Data.Paths[Excel Source Output]"
+          TopLeft="286.142860159582,112.717648056222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.2235307416289"
+              Start="0,0"
+              End="0,45.7235307416289">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.7235307416289" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Actual Data\Coal Performance Data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Actual Data\Manual Capture CPDRawData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
