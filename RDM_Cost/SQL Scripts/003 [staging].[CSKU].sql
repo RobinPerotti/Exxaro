@@ -1,0 +1,17 @@
+set ansi_nulls on
+go
+
+set quoted_identifier on
+go
+
+create table [staging].[CSKU](
+	[MANDT]		[nvarchar](3)	null,
+	[SPRAS]		[nvarchar](1)	null,
+	[KTOPL]		[nvarchar](4)	null,
+	[KSTAR]		[nvarchar](10)	null,
+	[KTEXT]		[nvarchar](20)	null,
+	[LTEXT]		[nvarchar](40)	null,
+	[MCTXT]		[nvarchar](20)	null,
+	[LOAD_DATE] [datetime]		null
+) on [PRIMARY]
+go
