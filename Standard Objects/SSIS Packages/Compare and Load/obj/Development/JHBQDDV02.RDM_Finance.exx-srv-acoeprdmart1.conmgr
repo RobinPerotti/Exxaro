@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart1"
+  DTS:DTSID="{070892C2-E7A2-4DA2-BCFD-48CE8B481B44}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=JHBQDDV02;User ID=exx-srv-acoeprdmart;Initial Catalog=RDM_Finance;Provider=SQLNCLI11.1;Persist Security Info=True;Application Name=SSIS-Compare and Load-{070892C2-E7A2-4DA2-BCFD-48CE8B481B44}JHBQDDV02.RDM_Finance.exx-srv-acoeprdmart1;Auto Translate=False;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAACBO+ifySkUOCe2099ssrZgAAAAACAAAAAAAQZgAAAAEAACAAAADhCAtuudXXjpji+CLugY4o/baGVCs5+ZcBktrEZ/IyKwAAAAAOgAAAAAIAACAAAAAmIjIhNZwBEXskKXqLVeGq0GFl5JWPPz4GCRsp0SO8d5AAAAClHBWbtNMSH0cpLgWkc8scGgrsFQG9e5e95WFZDBpQhHhYx8DtQ1vdPXaeLVhOpbK2EyE64xYnC/shOeiocG5XSK1PoJBd3kvNVUCXtbZxLRNV1v12SlCC2aYeFO8TaKjuvUMrqEE/YH7B8T3AUC9WCeydYA0s4QAQ9CEQ+scR4tvk2nkWw+D3pkcQBszNgr9AAAAAaxm4xlKcz4TDFcBt7u2r2VPnGV0MFvLOuykcLcZSKIqLk4pA3rCPQSO2xp2dpOdMEcyolHzxj12F2KzMg7Ti4g==</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

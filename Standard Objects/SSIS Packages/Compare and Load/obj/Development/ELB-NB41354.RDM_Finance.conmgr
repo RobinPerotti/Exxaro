@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ELB-NB41354.RDM_Finance"
+  DTS:DTSID="{060D6F5F-9522-48F1-B12A-3E4D4484C952}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=ELB-NB41354;Initial Catalog=RDM_Finance;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Compare and Load-{060D6F5F-9522-48F1-B12A-3E4D4484C952}ELB-NB41354.RDM_Finance;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
