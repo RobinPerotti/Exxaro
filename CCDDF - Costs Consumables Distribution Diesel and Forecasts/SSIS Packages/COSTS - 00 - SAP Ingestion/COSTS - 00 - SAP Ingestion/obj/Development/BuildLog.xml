@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<BuildLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ProjectInfo>
+    <Name>COSTS - SAP Ingestion</Name>
+    <LastWriteTime>2026-12-13T18:59:36.2340697Z</LastWriteTime>
+    <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+  </ProjectInfo>
+  <LastBuildInfos>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 01 - COSP_VTYPE.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.0078028Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 01 - COBK.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.0658024Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 04 - CSKS.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.1198029Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 03 - CSKB.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.1688014Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 02 - CSKA.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.2118051Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 05 - CSKT.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.2578059Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 06 - CSKU.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.2978054Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 07 - TKA09.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.3438038Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 08 - T001.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.4058025Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 09 - SETLEAF.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.4548019Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 10 - SETNODE.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.4968052Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 11 - SETHEADER.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.5438016Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 12 - SETHEADERT.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.5858013Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 02 - COEJ.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.8098023Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 13 - COBK.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:49.9258006Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 14 - COEJ.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.1864163Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 03 - COEP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.3054153Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 15 - COEP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.4174141Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 04 - COSP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.5444153Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 16 - COSP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.6754159Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 05 - COSS.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:50.9354141Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 17 - COSS.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.1424139Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 18 - COVP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.2754137Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 20 - BSEG.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.4664121Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Full Load Staging - 19- BKPF.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.6254116Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 06 - COVP.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.8154117Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 07 - BKPF.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:51.9384102Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>Cont Sync Staging - 08 - BSEG.dtsx</Name>
+      <LastWriteTime>2026-12-13T18:58:52.1174099Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+  </LastBuildInfos>
+</BuildLog>

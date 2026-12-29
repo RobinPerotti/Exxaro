@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<SSIS:Parameters xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+  <SSIS:Parameter
+    SSIS:Name="SQLSERVER_SAP_ECC_OLEDB">
+    <SSIS:Properties>
+      <SSIS:Property
+        SSIS:Name="ID">{090a2544-ac0c-4fd2-b3e8-f10bdec22b41}</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Description"></SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Value">Provider=SQLNCLI11;Data Source=JHBQDDV01;Initial Catalog=LAKE_SAP_ECC;User ID=exx-srv-acoelake;Password=L@ke@ccount23)(*&amp;^%$#@!;</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+  <SSIS:Parameter
+    SSIS:Name="AzureSQL_ADONET_ADM_GG">
+    <SSIS:Properties>
+      <SSIS:Property
+        SSIS:Name="ID">{51da422e-befb-4866-859d-874dc8db6ac8}</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="CreationName"></SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Description"></SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Required">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Sensitive">0</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="Value">Server=tcp:exxaroen-ent-prd-ssv-003.database.windows.net,1433;Initial Catalog=ADM_GG;User ID=exxace;Password=Nunnas@31;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;</SSIS:Property>
+      <SSIS:Property
+        SSIS:Name="DataType">18</SSIS:Property>
+    </SSIS:Properties>
+  </SSIS:Parameter>
+</SSIS:Parameters>
