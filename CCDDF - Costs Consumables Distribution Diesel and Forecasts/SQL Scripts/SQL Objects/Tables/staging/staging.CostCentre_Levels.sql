@@ -1,0 +1,31 @@
+USE [RDM_Finance]
+GO
+
+/****** Object:  Table [staging].[CostCentre_Levels]    Script Date: 2026/12/19 02:35:59 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [staging].[CostCentre_Levels](
+	[CCLevelsID] [bigint] IDENTITY(1,1) NOT NULL,
+	[MANDT] [nvarchar](256) NULL,
+	[CompanyCode] [nvarchar](100) NULL,
+	[Parent] [nvarchar](256) NULL,
+	[GroupNode] [nvarchar](256) NULL,
+	[CostCentre] [nvarchar](256) NULL,
+	[Level] [nvarchar](256) NULL,
+	[ControllingArea] [nvarchar](256) NULL,
+	[LoadDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CCLevelsID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [staging].[CostCentre_Levels] ADD  DEFAULT ((0)) FOR [LoadDate]
+GO
+
+
