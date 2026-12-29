@@ -1,0 +1,7 @@
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\bin\Model.asdatabase
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\bin\Model.deploymenttargets
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\bin\Model.deploymentoptions
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\obj\Development\ExxaroCostModel.smproj.CoreCompileInputs.cache
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\obj\Development\Model.asdatabase
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\obj\Development\Model.deploymentoptions
+C:\Users\robin.perotti\source\repos\ExxaroCostModel\obj\Development\Model.deploymenttargets
